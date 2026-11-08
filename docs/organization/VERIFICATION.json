@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "date": "2026-10-26",
+  "root": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE",
+  "documents_physically_moved": 3,
+  "old_path_compatibility_entries": 3,
+  "protected_file_hashes_unchanged": 286,
+  "active_markdown_files_checked": 18,
+  "local_link_targets_checked": 398,
+  "markdown_tables_checked": 43,
+  "original_root_entries_mapped": 94,
+  "code_groups_indexed": 20,
+  "test_suites_indexed": 21,
+  "result_folders_indexed": 64,
+  "V14_source_input_bindings_verified": 218,
+  "V13_and_parent_locks_verified": true,
+  "supplied25_and_extracted89_dataset_checksums_unchanged": true,
+  "current_model_paths_unchanged": true,
+  "training_or_inference_started": false,
+  "preexisting_historical_document_hash_differences": [
+    {
+      "path": "README.md",
+      "recorded_sha256": "374ddee7c775eafcddb9bf55cb45c73f342a11fcdaf25e2e4092b01e97b99ae2",
+      "current_before_organization_sha256": "9c72513d4e34a7be364864b08dd4db96664e6823c74fcdb4946ca0401009fb9a"
+    },
+    {
+      "path": "BUILD_STATUS_TH.md",
+      "recorded_sha256": "6e1bc8e2b03648a42a3646a1999bf4bc5a2ff14f39c80847df95cdb77a6c7135",
+      "current_before_organization_sha256": "5293f40e859f0243c7ee4c5c20f5e406fa9236140f0139fc10c14b4aac89b121"
+    },
+    {
+      "path": "IMPLEMENTATION_CHECKLIST.md",
+      "recorded_sha256": "d9b74d72d29f1beb805674fbebfb9bc53f6d40de053a9a201cb09428bd16fd79",
+      "current_before_organization_sha256": "637d35190be3518ae8f42ff5457f5fdd4762a15ebfa8b402849f1ad8e1ca0ef8"
+    }
+  ]
+}

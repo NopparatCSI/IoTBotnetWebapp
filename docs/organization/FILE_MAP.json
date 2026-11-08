@@ -1,0 +1,660 @@
+[
+  {
+    "original_path": ".gitignore",
+    "category": "สภาพแวดล้อมและmetadata",
+    "kind": "file",
+    "canonical_path": ".gitignore",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "__pycache__",
+    "category": "cacheของPython",
+    "kind": "directory",
+    "canonical_path": "__pycache__",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "BENCHMARK_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "BENCHMARK_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "BUILD_STATUS_TH.md",
+    "category": "สถานะและreference",
+    "kind": "file",
+    "canonical_path": "BUILD_STATUS_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "configs",
+    "category": "ค่าตั้ง",
+    "kind": "directory",
+    "canonical_path": "configs",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "coverage_diagnostics_v14",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "coverage_diagnostics_v14",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "CURRENT_RESEARCH_REFERENCE.json",
+    "category": "สถานะและreference",
+    "kind": "file",
+    "canonical_path": "CURRENT_RESEARCH_REFERENCE.json",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "data_header_inventory.csv",
+    "category": "ข้อมูลและค่าตั้ง",
+    "kind": "file",
+    "canonical_path": "data_header_inventory.csv",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "DatasetsIoTBotnet",
+    "category": "ข้อมูลต้นฉบับ",
+    "kind": "directory",
+    "canonical_path": "DatasetsIoTBotnet",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "experiment_plan.json",
+    "category": "ข้อมูลและค่าตั้ง",
+    "kind": "file",
+    "canonical_path": "experiment_plan.json",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "feature_diagnostics_v9",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "feature_diagnostics_v9",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "fit_device_comparison_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "fit_device_comparison_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "GLOSSARY_TH.md",
+    "category": "คู่มือเริ่มต้น",
+    "kind": "file",
+    "canonical_path": "docs/getting_started/GLOSSARY_TH.md",
+    "action": "moved_with_compatibility_entry"
+  },
+  {
+    "original_path": "IMPLEMENTATION_CHECKLIST.md",
+    "category": "สถานะและreference",
+    "kind": "file",
+    "canonical_path": "IMPLEMENTATION_CHECKLIST.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "measurements_4_6_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "measurements_4_6_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "measurements_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "measurements_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MODEL_ASSESSMENT_TH.md",
+    "category": "ประวัติที่ผูกกับหลักฐาน",
+    "kind": "file",
+    "canonical_path": "MODEL_ASSESSMENT_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MODEL_DEVELOPMENT_HISTORY_TH.md",
+    "category": "ประวัติ",
+    "kind": "file",
+    "canonical_path": "docs/history/MODEL_DEVELOPMENT_HISTORY_TH.md",
+    "action": "moved_with_compatibility_entry"
+  },
+  {
+    "original_path": "MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MULTICLASS_PLAN_TH.md",
+    "category": "แผน",
+    "kind": "file",
+    "canonical_path": "MULTICLASS_PLAN_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "multidevice_batch_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "multidevice_batch_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "category": "แผน",
+    "kind": "file",
+    "canonical_path": "MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "multidevice_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "multidevice_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "NEXT_STEP_AFTER_V12_TH.md",
+    "category": "ประวัติที่ผูกกับหลักฐาน",
+    "kind": "file",
+    "canonical_path": "NEXT_STEP_AFTER_V12_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "PILOT_OVERLAP_ADDENDUM_TH.md",
+    "category": "แผน",
+    "kind": "file",
+    "canonical_path": "PILOT_OVERLAP_ADDENDUM_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "PLAN_TH.md",
+    "category": "แผน",
+    "kind": "file",
+    "canonical_path": "PLAN_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "README.md",
+    "category": "ทางเข้าโครงการ",
+    "kind": "file",
+    "canonical_path": "README.md",
+    "action": "updated_navigation"
+  },
+  {
+    "original_path": "requirements.txt",
+    "category": "สภาพแวดล้อมและmetadata",
+    "kind": "file",
+    "canonical_path": "requirements.txt",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "results",
+    "category": "ผลทดลองและข้อมูลที่ตรวจแล้ว",
+    "kind": "directory",
+    "canonical_path": "results",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf11_transfer_v11",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf11_transfer_v11",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_group_mask_v10",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_group_mask_v10",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_inner_device_v4",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_inner_device_v4",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_leaf_v7",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_leaf_v7",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_LEAF_V7_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_LEAF_V7_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_masked_weights_v13",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_masked_weights_v13",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_max_features_v12",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_max_features_v12",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_multical_v5",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_multical_v5",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_pattern_v3",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_pattern_v3",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_PATTERN_V3_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_PATTERN_V3_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "rf_rotation_v6",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "rf_rotation_v6",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "RF_ROTATION_V6_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "RF_ROTATION_V6_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_experiment.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_experiment.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_multiclass_pilot.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_multiclass_pilot.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_multidevice.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_multidevice.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_multidevice_batch.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_multidevice_batch.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_pilot.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_pilot.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "run_smoke.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "run_smoke.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "score_shift_v8",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "score_shift_v8",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "split_plan.csv",
+    "category": "ข้อมูลและค่าตั้ง",
+    "kind": "file",
+    "canonical_path": "split_plan.csv",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "src",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "src",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "TEAM_GUIDE_TH.md",
+    "category": "คู่มือเริ่มต้น",
+    "kind": "file",
+    "canonical_path": "docs/getting_started/TEAM_GUIDE_TH.md",
+    "action": "moved_with_compatibility_entry"
+  },
+  {
+    "original_path": "tests",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_coverage_diagnostics_v14",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_coverage_diagnostics_v14",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_feature_diagnostics_v9",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_feature_diagnostics_v9",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_fit_device_comparison_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_fit_device_comparison_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_measurements_4_6_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_measurements_4_6_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_measurements_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_measurements_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_multidevice_analysis_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_multidevice_analysis_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_multidevice_batch_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_multidevice_batch_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_multidevice_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_multidevice_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf11_transfer_v11",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf11_transfer_v11",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_group_mask_v10",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_group_mask_v10",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_inner_device_v4",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_inner_device_v4",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_leaf_v7",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_leaf_v7",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_masked_weights_v13",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_masked_weights_v13",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_max_features_v12",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_max_features_v12",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_multical_v5",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_multical_v5",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_pattern_v3",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_pattern_v3",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_rf_rotation_v6",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_rf_rotation_v6",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_score_shift_v8",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_score_shift_v8",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_threshold_transfer_v2",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_threshold_transfer_v2",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "tests_transfer_diagnostics_v1",
+    "category": "ชุดทดสอบ",
+    "kind": "directory",
+    "canonical_path": "tests_transfer_diagnostics_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "threshold_transfer_v2",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "threshold_transfer_v2",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "category": "protocol",
+    "kind": "file",
+    "canonical_path": "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "TOPIC1_STATUS_TH.md",
+    "category": "สถานะและreference",
+    "kind": "file",
+    "canonical_path": "TOPIC1_STATUS_TH.md",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "transfer_diagnostics_v1",
+    "category": "โค้ดและการทดลอง",
+    "kind": "directory",
+    "canonical_path": "transfer_diagnostics_v1",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "verify_pilot_artifacts.py",
+    "category": "entry point",
+    "kind": "file",
+    "canonical_path": "verify_pilot_artifacts.py",
+    "action": "indexed_in_place"
+  },
+  {
+    "original_path": "WEBAPP_PLAN_TH.md",
+    "category": "แผน",
+    "kind": "file",
+    "canonical_path": "WEBAPP_PLAN_TH.md",
+    "action": "indexed_in_place"
+  }
+]

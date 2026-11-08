@@ -1,0 +1,693 @@
+{
+  "date": "2026-10-26",
+  "root": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE",
+  "original_items": [
+    {
+      "name": ".gitignore",
+      "is_directory": false
+    },
+    {
+      "name": "__pycache__",
+      "is_directory": true
+    },
+    {
+      "name": "BENCHMARK_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "BUILD_STATUS_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "configs",
+      "is_directory": true
+    },
+    {
+      "name": "coverage_diagnostics_v14",
+      "is_directory": true
+    },
+    {
+      "name": "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "CURRENT_RESEARCH_REFERENCE.json",
+      "is_directory": false
+    },
+    {
+      "name": "data_header_inventory.csv",
+      "is_directory": false
+    },
+    {
+      "name": "DatasetsIoTBotnet",
+      "is_directory": true
+    },
+    {
+      "name": "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "experiment_plan.json",
+      "is_directory": false
+    },
+    {
+      "name": "feature_diagnostics_v9",
+      "is_directory": true
+    },
+    {
+      "name": "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "fit_device_comparison_v1",
+      "is_directory": true
+    },
+    {
+      "name": "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "GLOSSARY_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "IMPLEMENTATION_CHECKLIST.md",
+      "is_directory": false
+    },
+    {
+      "name": "MEASUREMENTS_1_3_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MEASUREMENTS_4_6_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "measurements_4_6_v1",
+      "is_directory": true
+    },
+    {
+      "name": "measurements_v1",
+      "is_directory": true
+    },
+    {
+      "name": "MODEL_ASSESSMENT_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MODEL_DEVELOPMENT_HISTORY_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MULTICLASS_PILOT_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MULTICLASS_PLAN_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "multidevice_batch_v1",
+      "is_directory": true
+    },
+    {
+      "name": "MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "multidevice_v1",
+      "is_directory": true
+    },
+    {
+      "name": "NEXT_STEP_AFTER_V12_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "PILOT_OVERLAP_ADDENDUM_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "PLAN_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "README.md",
+      "is_directory": false
+    },
+    {
+      "name": "requirements.txt",
+      "is_directory": false
+    },
+    {
+      "name": "results",
+      "is_directory": true
+    },
+    {
+      "name": "rf11_transfer_v11",
+      "is_directory": true
+    },
+    {
+      "name": "RF11_TRANSFER_V11_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_group_mask_v10",
+      "is_directory": true
+    },
+    {
+      "name": "RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_inner_device_v4",
+      "is_directory": true
+    },
+    {
+      "name": "RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_leaf_v7",
+      "is_directory": true
+    },
+    {
+      "name": "RF_LEAF_V7_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_masked_weights_v13",
+      "is_directory": true
+    },
+    {
+      "name": "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_max_features_v12",
+      "is_directory": true
+    },
+    {
+      "name": "RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_multical_v5",
+      "is_directory": true
+    },
+    {
+      "name": "RF_MULTICAL_V5_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_pattern_v3",
+      "is_directory": true
+    },
+    {
+      "name": "RF_PATTERN_V3_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "rf_rotation_v6",
+      "is_directory": true
+    },
+    {
+      "name": "RF_ROTATION_V6_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "run_experiment.py",
+      "is_directory": false
+    },
+    {
+      "name": "run_multiclass_pilot.py",
+      "is_directory": false
+    },
+    {
+      "name": "run_multidevice.py",
+      "is_directory": false
+    },
+    {
+      "name": "run_multidevice_batch.py",
+      "is_directory": false
+    },
+    {
+      "name": "run_pilot.py",
+      "is_directory": false
+    },
+    {
+      "name": "run_smoke.py",
+      "is_directory": false
+    },
+    {
+      "name": "score_shift_v8",
+      "is_directory": true
+    },
+    {
+      "name": "SCORE_SHIFT_V8_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "split_plan.csv",
+      "is_directory": false
+    },
+    {
+      "name": "src",
+      "is_directory": true
+    },
+    {
+      "name": "TEAM_GUIDE_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "tests",
+      "is_directory": true
+    },
+    {
+      "name": "tests_coverage_diagnostics_v14",
+      "is_directory": true
+    },
+    {
+      "name": "tests_feature_diagnostics_v9",
+      "is_directory": true
+    },
+    {
+      "name": "tests_fit_device_comparison_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_measurements_4_6_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_measurements_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_multidevice_analysis_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_multidevice_batch_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_multidevice_v1",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf11_transfer_v11",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_group_mask_v10",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_inner_device_v4",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_leaf_v7",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_masked_weights_v13",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_max_features_v12",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_multical_v5",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_pattern_v3",
+      "is_directory": true
+    },
+    {
+      "name": "tests_rf_rotation_v6",
+      "is_directory": true
+    },
+    {
+      "name": "tests_score_shift_v8",
+      "is_directory": true
+    },
+    {
+      "name": "tests_threshold_transfer_v2",
+      "is_directory": true
+    },
+    {
+      "name": "tests_transfer_diagnostics_v1",
+      "is_directory": true
+    },
+    {
+      "name": "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "threshold_transfer_v2",
+      "is_directory": true
+    },
+    {
+      "name": "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "TOPIC1_STATUS_TH.md",
+      "is_directory": false
+    },
+    {
+      "name": "transfer_diagnostics_v1",
+      "is_directory": true
+    },
+    {
+      "name": "verify_pilot_artifacts.py",
+      "is_directory": false
+    },
+    {
+      "name": "WEBAPP_PLAN_TH.md",
+      "is_directory": false
+    }
+  ],
+  "document_moves": {
+    "TEAM_GUIDE_TH.md": "docs/getting_started/TEAM_GUIDE_TH.md",
+    "GLOSSARY_TH.md": "docs/getting_started/GLOSSARY_TH.md",
+    "MODEL_DEVELOPMENT_HISTORY_TH.md": "docs/history/MODEL_DEVELOPMENT_HISTORY_TH.md"
+  },
+  "protected_file_hashes": {
+    ".gitignore": "999e82286c96e471f185ae69914892898393435c8af4e45593a26024329cc4a0",
+    "BENCHMARK_PROTOCOL_TH.md": "4c074911c74f1d3627846af8218a6c6f93d9fd73de000d71cf2432fdfe46d796",
+    "BUILD_STATUS_TH.md": "5293f40e859f0243c7ee4c5c20f5e406fa9236140f0139fc10c14b4aac89b121",
+    "configs\\benchmark_binary_v1.json": "2cf31b698498979b710561529cfa8df7b75c530ba6935491f32e77f4cda74197",
+    "configs\\multidevice_batch_v1.json": "75fff24a0c432739c0184320ba0c79e032c2affecfda3721eac3d96c56c0582a",
+    "configs\\multidevice_runner_v1.json": "d21dc29e0834399e7f22e53b1904ac8985915f4ca30f1d3a8b9a97ab70cfa9e3",
+    "configs\\pilot_binary_v1.json": "11fdf256c22a5561d6112d00b26b1e48e9fffed83626001027af444b21d8ab56",
+    "configs\\pilot_multiclass_v1.json": "aaae540094abfef3dd8b47356cb2f80ca6408b0f895b228b0e2925270f848f65",
+    "coverage_diagnostics_v14\\__init__.py": "caf01e0e70f9ac4cda06cebfb7b6958fb3ce15f0505d5948e20d08e93722af61",
+    "coverage_diagnostics_v14\\main.py": "471e8e7a824acc43f808b866a58279fc1a9156e50342953a6caab69c7e62ae4b",
+    "coverage_diagnostics_v14\\methods.py": "eac31454a15162b2c1c803886c51a8e6bdf7a8886a043caf92308136021e6e3d",
+    "coverage_diagnostics_v14\\render.py": "20af6992854d69b6b2e2c6325c4d050c588205a124ba537c0fe17afcd36246fa",
+    "coverage_diagnostics_v14\\report.py": "028d024848f7b5e870308315a54d94d0100d89b93c84cfe2298b20e07a64055f",
+    "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md": "95f28835d4d1e143fb409b5ea80e866cc202a37f5dc86111dbbe177157ff0e82",
+    "CURRENT_RESEARCH_REFERENCE.json": "ac2205cd9d3f0eec40fd994e6686a4e65f047aefcc54ec117511dca703ae3c2d",
+    "data_header_inventory.csv": "0fe65e8e7d82dea78677ffff0a0709242d514e17783bc50834972906055c20bd",
+    "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md": "49dd542efb22bdfc18dd4cc29cdc49fe176374bff13c9cb2c9e638d388feb3b6",
+    "experiment_plan.json": "47275687453e23c1d3364e1c53bcd650567e252036200929255d9b30dc315eb5",
+    "feature_diagnostics_v9\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "feature_diagnostics_v9\\export_repair.py": "83d1d8a89f35d563345fe5eee32da06ee849813cba5ff18f49af3953e0dbc4a8",
+    "feature_diagnostics_v9\\methods.py": "1712d97e31dec427528520ceebc9f83a5f9d53029b7e574194f5f110bcb26b56",
+    "feature_diagnostics_v9\\render.py": "a482528e681679b4c8c631f23ab3cedd9dc1ea7a74431dd5f16cd95bbd526453",
+    "feature_diagnostics_v9\\render_focus.py": "61e241d1657c8694091fdd737092ab9d37a3c78fae4b029ea9d4f50829d29e9b",
+    "feature_diagnostics_v9\\report.py": "135cfcf70892291e749297139053216fa16eda7168928901bc40f2e70ce0eace",
+    "feature_diagnostics_v9\\run.py": "6514f20c62c57e7b4f5ac8291d0d2616b5def9f9c419e52b77eecaba186af85d",
+    "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md": "6eda1024cbe94764669b6d2cac5fca02cf409ca161c378c673b9ef2d5a3c8797",
+    "fit_device_comparison_v1\\__init__.py": "a96b6e104240f26e2a7d7a80ff9fd6767d01d93b579750a179946a5137c6b634",
+    "fit_device_comparison_v1\\audit.py": "8fb2212ff8ba43c90c7cd029a54d834eb674df256c081d4b479a72a3fffa1c89",
+    "fit_device_comparison_v1\\common.py": "9b76beed5e31a819b47fa932bca4c27f4a7f0d547d3e8e0fb83a46bcfe871904",
+    "fit_device_comparison_v1\\methods.py": "c7bc295d42a2b8e940344b624062067d7bdf21ee838bd36f53c97dd3e20e8fc1",
+    "fit_device_comparison_v1\\render.py": "9f992a15c17c92b77cae8636ac6563f660b8975b92e979c6131f018ba5d37972",
+    "fit_device_comparison_v1\\report.py": "fb1968dcc892a9cc39073f8e7f3329e7bf02a2e20d0df5d8a96e026a75402758",
+    "fit_device_comparison_v1\\run.py": "4eb2825d692e56f44235319f83eb52ade369239bf6da14c85e98ea96ef1b835c",
+    "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md": "903a411812844c74e273ff61287ed53f1c033be29c91a6754b86da9d0c2c0fe0",
+    "IMPLEMENTATION_CHECKLIST.md": "637d35190be3518ae8f42ff5457f5fdd4762a15ebfa8b402849f1ad8e1ca0ef8",
+    "MEASUREMENTS_1_3_PROTOCOL_TH.md": "640246d5ee8f3d07a1ebc0558fc2b8d26c93520134dff22e2da5540889dd421f",
+    "MEASUREMENTS_4_6_PROTOCOL_TH.md": "a6aa7dd2b1a1472e91c3dee014cc5c1a2f025bef59b07ccc1ab0fe659bc638fa",
+    "measurements_4_6_v1\\__init__.py": "ed1d0cf479153bea43d62aaec76a6e4749e1885c9b0a458f76d6046cef51600b",
+    "measurements_4_6_v1\\audit.py": "da8e4599522df134e9c27c1cc6c067378c2ac37a5196a2eed830fd956ee0121d",
+    "measurements_4_6_v1\\ranking.py": "5977f708e888f7ae5f8f2fbe5c3cc9096c00ff4bfb9d3e0a656456667aa9ba0a",
+    "measurements_4_6_v1\\render.py": "e631c94a8f408a18d632adfa446770481024c26e16ad637f216dd2c3071c75e5",
+    "measurements_4_6_v1\\report.py": "a22653abc3a5d3bbc8f53b2c4e934eeb09f0b96f63b647010330a3b1343d3085",
+    "measurements_4_6_v1\\run.py": "3b93301041ff1c867ede7650c83df3126c20d641b601ab63107fb1cd448f5f11",
+    "measurements_4_6_v1\\training.py": "bfdbde263a07cd7eaf2bc83e6b1534ff7c0421aad0377b44adfc3877149cd502",
+    "measurements_4_6_v1\\uncertainty.py": "773896a8f08c3f1f5524cd3e61bf2daa70ffcb90aafc4bd3887d502f053d0e57",
+    "measurements_v1\\__init__.py": "66a6150c92008447a128b1e70838969c3229af299d53314aca11d60a09048e68",
+    "measurements_v1\\hashes.py": "ec72c2760d3e33163600835855f215fd5aa886ccc3ae09000deae365523e7c20",
+    "measurements_v1\\metrics.py": "89c5cc7d37a818f76d941918a19c1a51de3066cb7b11634ff9662ae259725142",
+    "measurements_v1\\render.py": "45d89f5bf5d7fd402852db524c383f84f875c675c42c746da327b15ffc0eb34a",
+    "measurements_v1\\render_reviewed.py": "05334d660b73d9e886d471ff5102db8e3469b328734fc65421504d2e677774c2",
+    "measurements_v1\\report.py": "c8c9c1b9e9dccffb1884e54a2dee82f439d82460a4cbe61ebda6537511c130a2",
+    "measurements_v1\\run.py": "c7592f2f4e237f0b96d9759aee13807e740771d7adba8871e16872cfc8ce4fe3",
+    "MODEL_ASSESSMENT_TH.md": "b5e0a5207ece84d03457eae3300463fde4cc9e80ce8032fe0700997e11400127",
+    "MULTICLASS_PILOT_PROTOCOL_TH.md": "39eb09d11f7434ff1f33f499fda8241136aa832adc0409b9f92156efd619ead3",
+    "MULTICLASS_PLAN_TH.md": "e53c0b2bdda63646eaf9c1f82c99f9cf2f7c60bac74ac65c4f9b7a55d320c54f",
+    "MULTIDEVICE_BATCH_PROTOCOL_TH.md": "4b2773733826d792254ced901d8f31148209205eeef7f39a8877601666c9473d",
+    "multidevice_batch_v1\\__init__.py": "1bd957d96bf7b0cc68af048e34a69ac98585163b83f51467d81ed203f761bac3",
+    "multidevice_batch_v1\\aggregate.py": "76ceaf8c276f39b73a42070756c7ea475b21159efaf65ce50f8d137b69063450",
+    "multidevice_batch_v1\\job.py": "17ba7498f12c6d7fbdb9d5fc0f12eb20632c446c6bf4608f0732bf01fbd2637c",
+    "multidevice_batch_v1\\outer.py": "72736aed65bf6fc62704f5c3793134d1f1208be6d54d099d7ef03862e142b92c",
+    "multidevice_batch_v1\\protocol.py": "adb1cffe1713b814833f470d4a46cc9ea07deb87333426052a3acc2f8701db8b",
+    "multidevice_batch_v1\\queue.py": "510be6ee208473fa39ef0af38c65fb0135123afd6ae54eeb7b1fb0d3e481ab10",
+    "multidevice_batch_v1\\storage.py": "dc0fccfda4b3e392173832b407520b433c3cdd0c9940ac4b93e2adaabd5619ca",
+    "MULTIDEVICE_CALIBRATION_PLAN_TH.md": "1de88d8348f6213d6296f711239699154728f4bb54c97a3b5e1ee56f43fd20ed",
+    "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md": "b31e1aa4cf312485eeb389e02da85eb6f8399c5c52d1d68481e2fda464bf7f88",
+    "multidevice_v1\\__init__.py": "25175c138cc5e8a48884663c7849a5cc91016e06812c23472ff1ae6b93573595",
+    "multidevice_v1\\calibration.py": "c964e3eac5ae347af9929f85a7758f2b0b5a9fa244870cd49288fe238a551a70",
+    "multidevice_v1\\data.py": "9e7dfdf9ecab8b900b91146482d4a421c279101be02fd4aa4dc7001a7f163185",
+    "multidevice_v1\\pipeline.py": "e1bcd47607d1537ebd373fc560cf48b5cff245ff5a73cdea922b1789620c7576",
+    "multidevice_v1\\protocol.py": "35229fc00c885bc31646272347ff8d40a86f84d5d4b5b3818d645756bb233cea",
+    "multidevice_v1\\verification.py": "404796d1da6b605b4ea2b1e702e5f8c3876643cd5b73cdddaab00bee06b1b589",
+    "NEXT_STEP_AFTER_V12_TH.md": "0a92557f51f434d26c3030f72bd4ffe53a1bf599607b088283c34afeb6692d65",
+    "PILOT_OVERLAP_ADDENDUM_TH.md": "fbe3c0d19d81b58019ad59eeb824a3389e62df3c5e5522e5452fa1c7462dcc05",
+    "PLAN_TH.md": "4cb592f6b71a81a615217d1decc0bff907dca56d0e4bfc555aca05cce7a9c029",
+    "requirements.txt": "903fd5733c939d929d53394e4c5539eb6e06df6951e1588987f7cface135c45c",
+    "results\\coverage_diagnostics_v14\\experiment_lock.json": "e89921dced2fa3112edc3597d7c21f4d420399b20563f40794f608ddff27501e",
+    "results\\coverage_diagnostics_v14\\REPORT_MANIFEST.json": "19773d11f77db1860dbbd125749e0c2601cb92e5034e47e5fac54e815b67a765",
+    "results\\feature_diagnostics_v9\\REPORT_MANIFEST.json": "a6ceffee2c85864894597d0d40010df56ca40478db5b3351758b1927bc8784a6",
+    "results\\fit_device_comparison_v1\\REPORT_MANIFEST.json": "547705f7c4f0c94c6a7be6d9e7abf1b856668d3a9586709fd00955003513cb28",
+    "results\\model_assessment_20261025_v1\\REPORT_MANIFEST.json": "95ed35f8402d104de54dcedfe82249fc2601cad898cbc0850eb552d204400872",
+    "results\\multidevice_batch_checks_v1\\REPORT_MANIFEST.json": "669a21cb681e0a61b9717c4fba8c8e91b0bc5253c5bf719fa8758689c7e7705d",
+    "results\\multidevice_development_analysis_v1\\REPORT_MANIFEST.json": "d69367080c9932deeee01f0a4a68439e31e95cc7bdd0ae8c3084edf8497f3abe",
+    "results\\multidevice_measurements_4_6_v1\\REPORT_MANIFEST.json": "9161b866f231df603846d1e888a9ffea56c58fc34f109f3bc89ca0c8319dcddc",
+    "results\\multidevice_measurements_v1\\REPORT_MANIFEST.json": "58ce939a078051674828ae7c79e2772350afa17d88c9ce126307de74649611e9",
+    "results\\pilot_multidevice_v1\\REPORT_MANIFEST.json": "a900b130330a12d60ad9d9651aab6e56dcf911f526e83879a6182e80442143b1",
+    "results\\rf11_transfer_v11\\REPORT_MANIFEST.json": "a620d644d43af356b2efc5f731f0cbd9fadf1c0326b2053668a64b9ee5d941a2",
+    "results\\rf_group_mask_v10\\experiment_lock.json": "8f5662874da16684edb074a651ba7f499705f7af464386a1983518046b476e41",
+    "results\\rf_group_mask_v10\\models\\fit_00\\multiclass_mask_mih\\model.joblib": "9287018bd775a49b047c4d98ee2f38209f0b3e1354d6d4eab4527cc3b9faa1f8",
+    "results\\rf_group_mask_v10\\models\\fit_00\\multiclass_mask_mih\\reference.json": "43239cb791d7272b500b4b9b5f958b3a2683bae49c14f3e4a8d98e3fd7f6de9d",
+    "results\\rf_group_mask_v10\\models\\fit_01\\multiclass_mask_mih\\model.joblib": "1b84663a40c3e67556cea7b5ea1016b23b7c4e2fbd503ad631426686f9e99f68",
+    "results\\rf_group_mask_v10\\models\\fit_01\\multiclass_mask_mih\\reference.json": "e7c7f2011fc8fb563a089378ffdf9a4d522627c08716fd285f52066f9971c667",
+    "results\\rf_group_mask_v10\\models\\fit_02\\multiclass_mask_mih\\model.joblib": "46f0d0d267beb3bf1a641ed3c53a65c9fec26cad538c5ca17c2320d08d189875",
+    "results\\rf_group_mask_v10\\models\\fit_02\\multiclass_mask_mih\\reference.json": "6246c81e7b2679addeaf56e87fb3ef0ac5c477585cfb00bb4282b45e1b677d63",
+    "results\\rf_group_mask_v10\\models\\fit_03\\multiclass_mask_mih\\model.joblib": "9e79d5a8791814cc5264f26cc03b8d7f58932248cfcceacf00f0f5ef1f489043",
+    "results\\rf_group_mask_v10\\models\\fit_03\\multiclass_mask_mih\\reference.json": "801204a4c03b83a8e3a409ef6e9e1ee5c87cda1b58cde76df18c703a3c768f92",
+    "results\\rf_group_mask_v10\\models\\fit_04\\multiclass_mask_mih\\model.joblib": "8e4272d79bf0e94dfec51f37913f010bcbb952bdf408ace0348f980741a236be",
+    "results\\rf_group_mask_v10\\models\\fit_04\\multiclass_mask_mih\\reference.json": "a7dc8e8a2502b39f19e6145969b5dafa63127ea26274d088c228946f2beefe57",
+    "results\\rf_group_mask_v10\\models\\fit_05\\multiclass_mask_mih\\model.joblib": "5d9b929b36e750a898b973eff809cfb4a89e303721e6d6aad709fdd95527f220",
+    "results\\rf_group_mask_v10\\models\\fit_05\\multiclass_mask_mih\\reference.json": "19d16b414e984a5cdf04fb7f32cd8500238880d858c74342f82ea2e41f78b262",
+    "results\\rf_group_mask_v10\\models\\fit_06\\multiclass_mask_mih\\model.joblib": "9cc18816d586047d173af3e1f08841699cfcc8728f10d1798129125553ce0623",
+    "results\\rf_group_mask_v10\\models\\fit_06\\multiclass_mask_mih\\reference.json": "178f7d909254f6ecfe2cde542915d331f79a99e1cad86662d42f1c0adb64312e",
+    "results\\rf_group_mask_v10\\models\\fit_07\\multiclass_mask_mih\\model.joblib": "0e9b173f7e176f12d3960291a9872a2ade21fd5937514647f989797cfabe56be",
+    "results\\rf_group_mask_v10\\models\\fit_07\\multiclass_mask_mih\\reference.json": "80fa00a5f3fdce13619e82a189a18615b2e882d7e1ba8c755ee9ec0a0b7429fc",
+    "results\\rf_group_mask_v10\\models\\fit_08\\multiclass_mask_mih\\model.joblib": "ce3409f1e0eb377b137f8d89e118e99db26672a58fecc50c6bf37220c8dce60b",
+    "results\\rf_group_mask_v10\\models\\fit_08\\multiclass_mask_mih\\reference.json": "9431d54129eb59ee4164201def80bbf199b3ebd72ac574cc079f755f5041fb83",
+    "results\\rf_group_mask_v10\\models\\fit_09\\multiclass_mask_mih\\model.joblib": "d4c186ceffc1d011d148d4b7b1dd2b5e7155c8e41213346078ff8a430b05c78b",
+    "results\\rf_group_mask_v10\\models\\fit_09\\multiclass_mask_mih\\reference.json": "8b45d52cfef062f01f166af8281e30d800391937c9a5d8a92208802c6c9db752",
+    "results\\rf_group_mask_v10\\REPORT_MANIFEST.json": "b220e46a6cc947a33bfcf2c7fc10e265b145c550ae49acaa9f7da121b19a2357",
+    "results\\rf_inner_device_v4\\experiment_lock.json": "54bd711700367f7fee238c51749891008cf6a62f70543a8400ac26a568e3a668",
+    "results\\rf_inner_device_v4\\REPORT_MANIFEST.json": "de1fe150db645a8d72286d502ef68885748176e3a95999b8b101d1eda26f25ab",
+    "results\\rf_leaf_v7\\experiment_lock.json": "9108f6d8d5ec335f2cbea15bfaf316eedccb1467312d7adb7de211b408b1911e",
+    "results\\rf_leaf_v7\\REPORT_MANIFEST.json": "39704baad205761c1718075d6121a00e1dc504412589aacb49af26d461084854",
+    "results\\rf_masked_weights_v13\\experiment_lock.json": "d1631e9741e9253b4a85dcc312021c8b4c65462adfe8d80c5714ff2fa6d0a265",
+    "results\\rf_masked_weights_v13\\REPORT_MANIFEST.json": "54124a7c8f635899f09f69e16e636db261b7630e16f3700c534eee212981542a",
+    "results\\rf_max_features_v12\\experiment_lock.json": "db876d9b380cd87c6aec206aec18fdcccbdff68cf5eb5c7a2af37b4a262b7ed2",
+    "results\\rf_max_features_v12\\REPORT_MANIFEST.json": "30de8d0e111d4746c8b8df6194896af6a996266855dd006a7176f4b820ff3cae",
+    "results\\rf_multical_v5\\experiment_lock.json": "791b88115796e23b6ad84a5ea258caeca123f7708728bd7ecfb859242502bb91",
+    "results\\rf_multical_v5\\REPORT_MANIFEST.json": "21c4d35d08d567d4804bb2d03b18628c59d41dec4a150fe16412992b025fbd30",
+    "results\\rf_pattern_v3\\experiment_lock.json": "4c4ac3c6bc3445360768e8790f709a93668c1f5b73d3542e6a5cd49a6ef06a25",
+    "results\\rf_pattern_v3\\REPORT_MANIFEST.json": "7f75cb2dfc105bc463dcf4a911c498171bc8620fa73978618832c47af03421ed",
+    "results\\rf_rotation_v6\\experiment_lock.json": "49de8e6b4a60c861cc31dd04a3afa2ba83585c2fa96f1f2fd60f9c0847d46ead",
+    "results\\rf_rotation_v6\\REPORT_MANIFEST.json": "d337695abed779d31dbccc19a2df4fd15566629d58bff7e369d2433a31f431fc",
+    "results\\score_shift_v8\\REPORT_MANIFEST.json": "79c2731b2744413594f868b2b8cdd2e6547e1938f5d0dd5dbdd679d598216ea6",
+    "results\\threshold_transfer_diagnostics_v1\\REPORT_MANIFEST.json": "1d4ea82d4487a1b3d2dff04e4de3bd65dae9c799e920b0167d26168a09090724",
+    "results\\threshold_transfer_v2\\experiment_lock.json": "c9bd0dc6392967f0ca6020a4554a2ac1b1c85ce89baef330306b1b214e780545",
+    "results\\threshold_transfer_v2\\REPORT_MANIFEST.json": "f48825cb53278dcbaa8a87f89c9b04b26d61ffb7242e09fe1068f0624d7bc4ee",
+    "rf11_transfer_v11\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "rf11_transfer_v11\\methods.py": "a78adf6b5d28390e5664ecee5addd7ef9b23e95cb95b82c538c3f9eeaa0612f1",
+    "rf11_transfer_v11\\render.py": "994abb6d77774c30a2f243d43b0c846f483095a7e3253bd9d658598278f3ee8b",
+    "rf11_transfer_v11\\report.py": "86bede59dc7d2d1f4eceee15e1d03bcb6b56b7efbc3ac6233ad088ecd6fdbd49",
+    "rf11_transfer_v11\\run.py": "1b64745b635687903a0064f368a92b97b532fb67736bff49d074a464fa9ceb8c",
+    "RF11_TRANSFER_V11_PROTOCOL_TH.md": "768541c0f440ccb3851ef89ec2fc28327899706b7ee66dd95bb971f3df40c65b",
+    "rf_group_mask_v10\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "rf_group_mask_v10\\audit.py": "b16e681fceb736037bdd8d0f348394aed922ac89fc9c72b5a06ab50f262f8d9e",
+    "rf_group_mask_v10\\common.py": "5c6114c1c2769c1378cfb66cc5bd21b8a088116c680bd8795bf30c3a14cb0d0b",
+    "rf_group_mask_v10\\methods.py": "9fd56f62963e342b22ff002e266978f59cd2771166e8ca17c75f4189fa1d322c",
+    "rf_group_mask_v10\\pipeline.py": "5c652faba21ed44a38a7d53003e97fd543f09ec6a0ea60af0b57b89b512259dd",
+    "rf_group_mask_v10\\render.py": "102c5c3285a61ee0c21f7c8ddfefb5ee5e529f0ea9848ec2aec9f477a9b2f387",
+    "rf_group_mask_v10\\report.py": "597efa13db545b65e742e57ffa8452fe3b770e3723b214ce28b8f8ab22a3197e",
+    "rf_group_mask_v10\\run.py": "f30822277391836fef7704829e79c7c3e7b3f4624d1c76f346537adee23b358e",
+    "RF_GROUP_MASK_V10_PROTOCOL_TH.md": "068eea83dd8600e6a235f11031b3db44867ef35933208b7c80ae222f633dd4a8",
+    "rf_inner_device_v4\\__init__.py": "8932172043ac1f93e2657e0fc56da7291b854603b720be1493acc3351f59237b",
+    "rf_inner_device_v4\\audit.py": "f36dc097bb35a37854f86d1eba91f63a47df1c2c2d570f81d018ad2c0e30ed81",
+    "rf_inner_device_v4\\common.py": "c0f026da68e750235c7bfd813bbe6e58ddf5ef39c1f5c51f677724d1df9d7dc0",
+    "rf_inner_device_v4\\data.py": "2a4e26329ca4b4663ea0abe13c73b7d9a6d5084109ceafd8c121d5daac5fb085",
+    "rf_inner_device_v4\\methods.py": "4ecf15cf8755436354c0fdceea24ed9b8376225611afea70991a039b23e566b2",
+    "rf_inner_device_v4\\render.py": "66d710e1db54017ec1cc2d2b1cff8e4e4c382a6e1b68ac2be78b7858cf4216fa",
+    "rf_inner_device_v4\\replay.py": "143303ca172589309339a81190f36bd847da279f09b6149cacb4619e89c1a717",
+    "rf_inner_device_v4\\report.py": "48fdc25210cd87d698dddb47a64b2fe3dc7a622dd97e9a2ec3f11d2c27b2e81b",
+    "rf_inner_device_v4\\run.py": "0fc33d2d88a9b197c8ced29aed71ce799c4ad8f72dec129ce8512685b7145ce2",
+    "RF_INNER_DEVICE_V4_PROTOCOL_TH.md": "481184235be94b7a14094888e4946db8260877a8c2fb6b87f904d21c447c6bb6",
+    "rf_leaf_v7\\__init__.py": "4b5ae7681dab2dca2af0d9b298b0daffe9c4acaa27b8062707fd30823e6d7133",
+    "rf_leaf_v7\\audit.py": "8c0ecdd27f3c35e635846c1a6c39fe8ccb2317564f62e133d45145e794292bac",
+    "rf_leaf_v7\\common.py": "6d0115647a91df61ecde0e628024a081e0c8d3fa7d39d71506dc22bb2f84e6a5",
+    "rf_leaf_v7\\methods.py": "6a59295fdc8317ae716b711a6f1fa8feca0c789fea6700a3e3400099f1054baa",
+    "rf_leaf_v7\\render.py": "cba5c1f0b22b27374c59543f444f2b335a881a60ed43a5455e97db61ecd49597",
+    "rf_leaf_v7\\report.py": "718226e9cb649b16e302e67bbcde60ae6519f0c56f0f612627c50fdd6259aac3",
+    "rf_leaf_v7\\run.py": "3e7ba608821ca3b0450c1a294b618128f0db6df1f59f239299a5d9614dc11c31",
+    "RF_LEAF_V7_PROTOCOL_TH.md": "6a89a720e186ac6a671e69286e2d217db4a975cd2d4ea52e56b30631b6ad69ea",
+    "rf_masked_weights_v13\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rf_masked_weights_v13\\audit.py": "084973f10ec09f2eb8e739b66e6da0d82a7ae6249e489bc4c374a3c9d2408be4",
+    "rf_masked_weights_v13\\common.py": "05b497fa3e40c4fe3c7aa0ccfc376035daff54980425933704393a4fdca83a79",
+    "rf_masked_weights_v13\\methods.py": "f6511cb3e13b5710bd17138a6a32a0d9582f4f0d77a626fb3a0b9f613767c162",
+    "rf_masked_weights_v13\\render.py": "e1b313db74542b0e6b3fff4dc35d7f167a03b2318ca5300342f16809957a7cc8",
+    "rf_masked_weights_v13\\report.py": "857522079cd4890d5a29cb834ac9e5a1199b6821a5bcec88b2ce83d071cbfd15",
+    "rf_masked_weights_v13\\run.py": "fedfa0888e40dd565c3ed79b97284965ef309ce5636a8730433981d7533b6471",
+    "rf_masked_weights_v13\\weights.py": "f31d01af861dae7ef7f7808e2477911ef541d1747c2ce5fb9163012c26999a6a",
+    "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md": "1692b6353ae4b55bc2560e900ee14fd2422d740cac252f3f5ff1a16e1cf20ee3",
+    "rf_max_features_v12\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "rf_max_features_v12\\audit.py": "04dd5ad4668764bc1796c3c99b70c7b89543c36d1b9e29d3ab39e8b84d157e8b",
+    "rf_max_features_v12\\common.py": "9871367f3e6c8ce8d3727bf12fe4fd6d6bceee98d3de1ad73294f35164b40d2f",
+    "rf_max_features_v12\\methods.py": "5af05e42b7c0d713915a453acc057673ccbbcfdf1cca96cabb40ec8e0126ceb3",
+    "rf_max_features_v12\\render.py": "4f389fb56aae080c3a1278846e3fc59747778cad27488c53c2b943a93da7b74f",
+    "rf_max_features_v12\\report.py": "d4446d338deadaef2e783e625d1ca44c4173d4d45b5385cce16f6cbe89e0bfa0",
+    "rf_max_features_v12\\run.py": "e149307b7379f660da0c68ea7f451b67e6e3f5dc01822a6bf5494b323f6b144c",
+    "RF_MAX_FEATURES_V12_PROTOCOL_TH.md": "0d2be608e814d9670e7f7e0159d9316c51e0a4c21735ed64fddd55079b8f2937",
+    "rf_multical_v5\\__init__.py": "f148b0a3a7584ffe70fa794e3f3ce8389a83d22e087f184a0de6b65be9a2b830",
+    "rf_multical_v5\\audit.py": "21be78dc604ea29527fb137b9cb0dc593d23f128628e92a381d089453d37464e",
+    "rf_multical_v5\\common.py": "3e047bc0c375ce5a946f53670b0832d03e1342f1d65f4abdb97db145c258ba7d",
+    "rf_multical_v5\\methods.py": "d433ad4596b0055ba9a191144cfde86298d7626fc6a80db9592d2b5585b94ee7",
+    "rf_multical_v5\\render.py": "d90f7d119f5001a1aada79e0600d2a41e1572678da54606750e7243a0bdb6d12",
+    "rf_multical_v5\\report.py": "2c4bd649f486b96d96db4ce23f7657b1dc5193d8fdc2fe8db08fd4e57bac99fa",
+    "rf_multical_v5\\run.py": "28e3c533dbf96cb23b31b080553aecd4aa0c001e23d2c4f482ef539a4a23ea97",
+    "RF_MULTICAL_V5_PROTOCOL_TH.md": "300455bda170e96c846cf508ef2d1af4dd46447c853d6ac79e2aa25a260b2c8b",
+    "rf_pattern_v3\\__init__.py": "10dbda7c5e013ad172c0c681ddd3d0cb8c6688494bc9c487673c905779a980b6",
+    "rf_pattern_v3\\audit.py": "c87f681fd336ccae554e115fe0f16e365cdf2d87f64e94e0bbe7e436bea9717f",
+    "rf_pattern_v3\\common.py": "bffc6c810aba0f3f0258eb81384eeaeb97bf243e053b0760fa9f9bda7a8d280e",
+    "rf_pattern_v3\\data.py": "654579e54101937d7151cd545b2b95a385f9d2962d6eea58a6f062a585b22758",
+    "rf_pattern_v3\\evaluate.py": "e304051779d8cf6e3b56d1e788919fd53749daaeb437f950311a80c77544d6ae",
+    "rf_pattern_v3\\methods.py": "444173bc0f4ae6dcedd8482f6d7c4d4a476ab69294ad3d77da2055c68b480453",
+    "rf_pattern_v3\\render.py": "78279b3b0a8d35ae968927d4a50287332f5c51fc7c3456d19c66d8ff46914498",
+    "rf_pattern_v3\\report.py": "0cf94c38ac05566d1e16485435f99f7fce10d1c0aa950ff88d621a9ccb935931",
+    "rf_pattern_v3\\run.py": "1dea908fd34cb4eb3b7429cbb9d35874abf3d14fa8448dff267259da9a29a735",
+    "rf_pattern_v3\\train.py": "ec8581ce26d3b190172a7a9ac722ec2cd5a02596f96a78f04333bbad33a36670",
+    "rf_pattern_v3\\workflow.py": "910204523cf8c067f069031a65849f4b51b78fcd5b6141cf26f4c33b7cae65da",
+    "RF_PATTERN_V3_PROTOCOL_TH.md": "0ad7358eea88848ea5e564add5727bfca38f638976e81d74cc52e5dca2197c00",
+    "rf_rotation_v6\\__init__.py": "4eb44c43c0557a89d40540844439e4961c2adf9cc1d9c5c5e24d1456f6a3cc49",
+    "rf_rotation_v6\\audit.py": "2cd83af4461fc57d40ea44321a34d5ea34fa6223807fc3e809973a10d556d065",
+    "rf_rotation_v6\\common.py": "22d1ac1154f475465d2c5016ec86c614b7ede93ab3dd7ebcdb841d19a122ca98",
+    "rf_rotation_v6\\methods.py": "bd12fbfb158e9719491f2a5fbd07e0be8803e07e2b8d6d58432158a28ab25339",
+    "rf_rotation_v6\\render.py": "e76178f7dc3e04776c763cc610d728a0aaaa83c972bc88ee6ab5931d46649f5c",
+    "rf_rotation_v6\\report.py": "aae3560d6395ea82c3f1ee755d66370bbf367bf8c9d13bc9d00cf60de76acace",
+    "rf_rotation_v6\\run.py": "68320bad8b60cc9a955ef83b7311670dfb720c0497fe2a11afd42cbf1baefca9",
+    "RF_ROTATION_V6_PROTOCOL_TH.md": "48fdc6a4778f2a5987fa15d43083448e70a0f9549149bf78b9ecec2cab0dbaee",
+    "run_experiment.py": "63b1978839f43e9647f2ddb0d4a08d128023e35869f6ffaa039f455171dfea3b",
+    "run_multiclass_pilot.py": "e6d8d5b1190e7e6c95e920442770ddc321d1c4871f7287fbbd4c6c0387830fab",
+    "run_multidevice.py": "90ebd6e7d86c78c60d5b645041994f92bafd8867906f88c8492982e5114049f3",
+    "run_multidevice_batch.py": "ea4bd108e1c5b82d672fd113cacbbae3851f41e69b0f27db698c3b13c3ec5ca6",
+    "run_pilot.py": "4f32864b0e02ed1ca8f410146892468c2b8bc7d4d9b098e0c6594d16879a3a67",
+    "run_smoke.py": "ac47df30347aa2bdd04c1acca44cd6bf66f5c014237f2f1f4545413e35330beb",
+    "score_shift_v8\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "score_shift_v8\\methods.py": "d85ca19804559a1e75fabb4669285c62a2d52c81af34a84ddc0903231372c052",
+    "score_shift_v8\\render.py": "3bedb24d1c629045241c6b0a8417bd10bb0abd3aba0a581a649f24ffd4defedd",
+    "score_shift_v8\\run.py": "7067176264ceb16594ccef50de764d5ff7ed5d4fd480696936a3149e450eaa8e",
+    "SCORE_SHIFT_V8_PROTOCOL_TH.md": "abefc0e895d261166c226e5ab23927c158903e5c6b42034a8963c693c963f2b3",
+    "split_plan.csv": "1d3a5b1b271d365551f3735aa957aac7b24660b95a2abe00ee215bfd28944331",
+    "src\\__init__.py": "323b5075310da8ad226aa8d942ddbe1ccb24fc15359a447f5ca20dc62d4913ff",
+    "src\\analyze_duplicate_extent.py": "ba5fcc55112b44beba4065f311b0fb6a38de9bd09dcb577e6ccc6c5f25c13c3f",
+    "src\\benchmark_data.py": "d4fc91e5bff7cd34dc3f25d62ee2181090a91c36ae7cdbec27a840741b31ae39",
+    "src\\benchmark_protocol.py": "51bf98cc01a3c03843863e0c0eb56bb55601a1f94352ab0f637f98d275f210f1",
+    "src\\benchmark_reporting.py": "0ffc30ce35309d9c07eebc9f424258b71c2663d65c24ba38290d21f78659c515",
+    "src\\benchmark_training.py": "de9cd9f8570073a53c349b60ca49dee41cec9bef9f322af0ef6cf14836e60386",
+    "src\\calibrate_thresholds.py": "96340a278958f02d11cfb9e60ed74a1bf5b4f67561e83836638d442e64d79abb",
+    "src\\check_provenance.py": "c89f6f7b43a0132f62d375ea1997efc05a1d463a80c771aa221ddfb2ac67ecd0",
+    "src\\common.py": "c8e06625d7a6ce875a88b01dccdc041351e8035600af93fcbd92fd0914d60549",
+    "src\\data_inventory.py": "7ff7584dcb6d26e7a8683ee559e1c1d5b380b15f52eb5e9d92092e134c32d280",
+    "src\\decision_policy.py": "2a9e9371c67f456d65d0d3a831ab7e8b3121da346d8fd9ff1566cbb8b4cba7a4",
+    "src\\evaluate.py": "2f08bf75917928bdff58570281a269be9d963a8438627dfdfac13117b26626a9",
+    "src\\export_duplicate_example.py": "8b804221f66b0ef3ad1734f91dd47fc44420abb00af41e86e0a60b6a0c6f5535",
+    "src\\multiclass.py": "3326ffd25c259a352737b4c9b3bd887d8df26fe26b6b08b27707a4077c82030e",
+    "src\\overlap.py": "e9ba42f234b44b25522e8268c3e5dc1685ef12ec87dd5ca28b92520441e3f744",
+    "src\\pilot_data.py": "bef79f50a919ecb5ffa3cc8d04d7c2e5de24d410ca24c3dbebc5fbb7ae657830",
+    "src\\prepare_splits.py": "7ffa5d38f3b836fe1f64ac4932b80b735b7580c7a599aee0084e9cb02f6d03dd",
+    "src\\preprocessing.py": "ab48149b5361d1ec17614a54ed60474bd826251efaf06b2e33feac0d65fdb1a3",
+    "src\\recheck_dataset_archives.py": "e95f14666cbe78e581e1f103c9ef3713f1e8c6fef86ca76d7974a00ec05aa644",
+    "src\\train_ae.py": "78f00d50eab5c07b6b6b81d67f5f059a90b3bfda220d49129e0ce75d9aa2c497",
+    "src\\train_rf.py": "e27b83e5a9f5305e1dd42a4b1faf2f6b9867aba87c529dd02e0d0e4b872374ee",
+    "tests\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests\\test_benchmark.py": "c6fb73aa862490a6fc1f9dba30e38a32a46d5aeb6b985077e8953276321408f0",
+    "tests\\test_calibration.py": "6d92468601d8abf8bf523a044d4a29c0c0906e166846ff34598cee4084a60958",
+    "tests\\test_data_protocol.py": "87852ea3650ee50db633307a9a6b4d38cacfdc9d125c3126820ae128aa91e416",
+    "tests\\test_duplicate_extent.py": "95739d83fcd81f03c8281c18a970ac7824cca4bb9a74811bec74d6eb9ad010c9",
+    "tests\\test_model_pipeline.py": "efed4f97a579363a86f97eb4093b842538cac8cca408b1f67cfe4ddfe60dd4f3",
+    "tests\\test_multiclass.py": "b15c1618e0bbddb01a05ff02da63d50207e68ca78b2d4ffddac039e1d76dc1bd",
+    "tests_coverage_diagnostics_v14\\test_methods.py": "4ce029fb4efc51b0bf3874edb0e3324e7ed67dbc3abecb3313338a7af7d86a00",
+    "tests_feature_diagnostics_v9\\test_methods.py": "99eff3b9c77985235829c909af80332a24381bdb0bfdf02a7624d46b31762dd6",
+    "tests_fit_device_comparison_v1\\test_paired.py": "aab4b9143132b49454186dcf1e26219a18403d7b41bdc6d97845cd7a818c79f2",
+    "tests_measurements_4_6_v1\\test_measurements.py": "9a538060980d4a7bda69bdb496857d38cc8f6c114edfdd7c73bdded637e6bdc3",
+    "tests_measurements_v1\\test_measurements.py": "42ae69f7059a8fc154e22ee270020f2be337e456fbf0be9fa4f6b80d652c9eb7",
+    "tests_multidevice_analysis_v1\\test_diagnostics.py": "4fac7b50af26f0cec12c14f5efde7d8ce866e5291b97db508bd7d209a4cd4455",
+    "tests_multidevice_batch_v1\\__init__.py": "16527c40e8a3f9e33900710c3e09c4da22e3a005eec01a3baf9f8c1f9a0ed9e9",
+    "tests_multidevice_batch_v1\\test_batch.py": "ee60a324db9d4c6ec2ba65fccde52b196035fa5b68fd582b0bb84f5a67a622cc",
+    "tests_multidevice_batch_v1\\test_storage.py": "fe6efc0069948103bf83f8ed646c79bdce3c6be764fee36e2d6cc86c22187d36",
+    "tests_multidevice_v1\\__init__.py": "b3dc29c3558071a633265e8b2640dc4ef0371df265deddc26bf2c0134b3de076",
+    "tests_multidevice_v1\\fixtures.py": "66ade9a5ce5d12e7b7cde85e18fcf70970cfb00bf5a7194278d7c75124bf80ea",
+    "tests_multidevice_v1\\test_calibration.py": "6dc488367877d3eabff67e129f4b0708f27149983f02c416b3d371d021941fa0",
+    "tests_multidevice_v1\\test_pipeline.py": "dea0f5da3d1662e2e6e55534c60e07b4ad035d91f8516250596daf1ffe174342",
+    "tests_rf11_transfer_v11\\test_methods.py": "efc7c5ced7d04eda3c767693de3ce6138e7abb23c460bc1769af152ca12c872e",
+    "tests_rf_group_mask_v10\\test_mask.py": "8b6bd62b605c591894afdca0651b7fbf468d9eaa545fe21bf8fc8bdbeb0d1cd0",
+    "tests_rf_inner_device_v4\\test_inner.py": "f127bf135a16847b415eb2cd17be26479dd900f9e8a666f6aa3197d3a4078794",
+    "tests_rf_leaf_v7\\test_leaf.py": "7fc58b39ed46ddf0e4b484d82e328e770412dfd5f492bb59df99fcff1fc22eeb",
+    "tests_rf_masked_weights_v13\\test_weights.py": "8ebf333261b65c2dcfdba29f37a189334a16b0ce3a02852c2d81c0371b2ec849",
+    "tests_rf_max_features_v12\\test_trial.py": "30fa6e9a2978e5b71e40c016aa5e9f14f2209635c64bc1a773fae0edf081534c",
+    "tests_rf_multical_v5\\test_multical.py": "4800797f19005c25a425bae09346a395dac6df848e560ce817d0be0ce459bf92",
+    "tests_rf_pattern_v3\\test_methods.py": "04aa7fa07ab746b1612df41a9c963dc15020102620f7aa3d2cf3599fd38b9619",
+    "tests_rf_rotation_v6\\test_rotation.py": "e0dbf043bcd16180c9532292141834e150aca54ef4d8bf508165c05fff2f7b4e",
+    "tests_score_shift_v8\\test_methods.py": "f57b4d7fe77facf123271838625c4a6e2fa82bd163b27d4a9c06126001a064d2",
+    "tests_threshold_transfer_v2\\test_selection.py": "0fc20f173af34c8e4b5bef9e8859a1ddb556ee1fbd71a7044c65ab7965c94cb3",
+    "tests_transfer_diagnostics_v1\\test_methods.py": "6c42532ddfb2d2673a645b6867c4fe9d30edc744582e057d52e8b06fb786fc97",
+    "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md": "e70601ddca7c6ab4fdad93f53afcf3397a7247a90760bb6258bfce5907b74ef8",
+    "threshold_transfer_v2\\__init__.py": "53c57cc1d6c08d3fabd6fcf0cdb9305bf095b3baf135c52fa46f691da31b5ae2",
+    "threshold_transfer_v2\\audit.py": "123d83eb7a45a33b62c0d652562f6af7497e92df43e270c2bcb2cb03d7301ff0",
+    "threshold_transfer_v2\\render.py": "e0663fdd9b192afaf39d787c6f542a3df03e8e8c5471776e55cdaf3c76f88a14",
+    "threshold_transfer_v2\\report.py": "94d29d6ba4b37646d75450560788d783afe0f9633b0d09dc8ea5cf6ac4e554b0",
+    "threshold_transfer_v2\\run.py": "c448481594fb9919c29f4f4677d200b840622535e788f7e52be0498eae687ab0",
+    "threshold_transfer_v2\\selection.py": "36e26bfa3adfb096bd88c802b46f6bc133b3b95804dc027bc3830923f56eba0d",
+    "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md": "4adc5542eff6e1473f4eadac6ca4d1e9b4eb879cfe3a8f430a8fc4b7df9f4e6d",
+    "TOPIC1_STATUS_TH.md": "2a67675baac077448a15d514705cd4f38c9642639da676724e3341a148850df6",
+    "transfer_diagnostics_v1\\__init__.py": "57516127477381eead91aab955cf42e18e6cfdc158868230f4f3cf44597a645e",
+    "transfer_diagnostics_v1\\audit.py": "f09362ae0f166c9051e4e262f2946efc378f4ff344b497360ae74e31902a9fbf",
+    "transfer_diagnostics_v1\\methods.py": "c5c020c11978988fbdeffd7a647e8943000a198e857502c95c9305abeeccb190",
+    "transfer_diagnostics_v1\\render.py": "15aa6dbd89baa20b0cc70df6378468c6317ade434374cfc8b9b1b3350d1500bb",
+    "transfer_diagnostics_v1\\report.py": "2e566c66d3d5c67d9b95eaa4bcacad6e522cfaed99646cf3f26f95093721caa2",
+    "transfer_diagnostics_v1\\run.py": "ce3de025bc1051dfc6b653b8e3c6bc2046586b2af06b012044fe648aa7bd76a5",
+    "verify_pilot_artifacts.py": "6522f738be3f9479c4af239b323bdf8e6ee071d255ce4b4eabf6754e1ad99a83",
+    "WEBAPP_PLAN_TH.md": "ffab2b3457edb7dd90ee039aeb91eb9c179067d0114cf42f21e35cb1ab53526e"
+  },
+  "preexisting_historical_status_hash_differences": [
+    {
+      "path": "README.md",
+      "recorded_sha256": "374ddee7c775eafcddb9bf55cb45c73f342a11fcdaf25e2e4092b01e97b99ae2",
+      "current_before_organization_sha256": "9c72513d4e34a7be364864b08dd4db96664e6823c74fcdb4946ca0401009fb9a"
+    },
+    {
+      "path": "BUILD_STATUS_TH.md",
+      "recorded_sha256": "6e1bc8e2b03648a42a3646a1999bf4bc5a2ff14f39c80847df95cdb77a6c7135",
+      "current_before_organization_sha256": "5293f40e859f0243c7ee4c5c20f5e406fa9236140f0139fc10c14b4aac89b121"
+    },
+    {
+      "path": "IMPLEMENTATION_CHECKLIST.md",
+      "recorded_sha256": "d9b74d72d29f1beb805674fbebfb9bc53f6d40de053a9a201cb09428bd16fd79",
+      "current_before_organization_sha256": "637d35190be3518ae8f42ff5457f5fdd4762a15ebfa8b402849f1ad8e1ca0ef8"
+    }
+  ],
+  "recursive_code_or_data_moves": false
+}

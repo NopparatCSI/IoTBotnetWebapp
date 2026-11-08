@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "user_confirmed_research_reference",
+  "family": "mask_mih",
+  "parent_version": 10,
+  "arm": "multiclass",
+  "max_features": "sqrt",
+  "mask_groups": [
+    "MI_dir",
+    "H"
+  ],
+  "input_columns": 115,
+  "informative_columns_after_mask": 85,
+  "fold": "fold_04",
+  "seed": 44,
+  "purpose": "control for the next development experiment",
+  "models": [
+    {
+      "fit_id": "fit_00",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_00\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "43239cb791d7272b500b4b9b5f958b3a2683bae49c14f3e4a8d98e3fd7f6de9d",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_00\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "9287018bd775a49b047c4d98ee2f38209f0b3e1354d6d4eab4527cc3b9faa1f8"
+    },
+    {
+      "fit_id": "fit_01",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_01\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "e7c7f2011fc8fb563a089378ffdf9a4d522627c08716fd285f52066f9971c667",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_01\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "1b84663a40c3e67556cea7b5ea1016b23b7c4e2fbd503ad631426686f9e99f68"
+    },
+    {
+      "fit_id": "fit_02",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_02\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "6246c81e7b2679addeaf56e87fb3ef0ac5c477585cfb00bb4282b45e1b677d63",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_02\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "46f0d0d267beb3bf1a641ed3c53a65c9fec26cad538c5ca17c2320d08d189875"
+    },
+    {
+      "fit_id": "fit_03",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_03\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "801204a4c03b83a8e3a409ef6e9e1ee5c87cda1b58cde76df18c703a3c768f92",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_03\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "9e79d5a8791814cc5264f26cc03b8d7f58932248cfcceacf00f0f5ef1f489043"
+    },
+    {
+      "fit_id": "fit_04",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_04\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "a7dc8e8a2502b39f19e6145969b5dafa63127ea26274d088c228946f2beefe57",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_04\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "8e4272d79bf0e94dfec51f37913f010bcbb952bdf408ace0348f980741a236be"
+    },
+    {
+      "fit_id": "fit_05",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_05\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "19d16b414e984a5cdf04fb7f32cd8500238880d858c74342f82ea2e41f78b262",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_05\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "5d9b929b36e750a898b973eff809cfb4a89e303721e6d6aad709fdd95527f220"
+    },
+    {
+      "fit_id": "fit_06",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_06\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "178f7d909254f6ecfe2cde542915d331f79a99e1cad86662d42f1c0adb64312e",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_06\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "9cc18816d586047d173af3e1f08841699cfcc8728f10d1798129125553ce0623"
+    },
+    {
+      "fit_id": "fit_07",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_07\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "80fa00a5f3fdce13619e82a189a18615b2e882d7e1ba8c755ee9ec0a0b7429fc",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_07\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "0e9b173f7e176f12d3960291a9872a2ade21fd5937514647f989797cfabe56be"
+    },
+    {
+      "fit_id": "fit_08",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_08\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "9431d54129eb59ee4164201def80bbf199b3ebd72ac574cc079f755f5041fb83",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_08\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "ce3409f1e0eb377b137f8d89e118e99db26672a58fecc50c6bf37220c8dce60b"
+    },
+    {
+      "fit_id": "fit_09",
+      "reference_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_09\\multiclass_mask_mih\\reference.json",
+      "reference_sha256": "8b45d52cfef062f01f166af8281e30d800391937c9a5d8a92208802c6c9db752",
+      "model_path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_group_mask_v10\\models\\fit_09\\multiclass_mask_mih\\model.joblib",
+      "model_sha256": "d4c186ceffc1d011d148d4b7b1dd2b5e7155c8e41213346078ff8a430b05c78b"
+    }
+  ],
+  "source_recommendation": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\rf_max_features_v12\\research_recommendation.json",
+  "source_recommendation_sha256": "56ffe56672a2cb8e6b444f716277e9c8fc3b8437a6313fc13be7cdd23979a792",
+  "selected_for_deployment": false,
+  "qualified_for_deployment": false,
+  "outer_test_evaluated_for_this_candidate": false,
+  "dataset_modified": false,
+  "sha256": "d8f53c692b5cbb4043cfa3ea68c31e1bc3c7ec8a75dbd30e0e54a417219ea19a"
+}

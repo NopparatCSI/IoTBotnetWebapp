@@ -1,0 +1,15 @@
+{
+  "base_preparation": "results/multidevice_preparation_v1",
+  "passed_pilot": "results/pilot_multidevice_v1",
+  "protocol_document": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+  "preparation_output": "results/multidevice_batch_preparation_v1",
+  "output_root": "results/benchmark_multidevice_v1",
+  "work_root": "results/multidevice_batch_work_v1",
+  "max_parallel_jobs": 1,
+  "max_attempts": 3,
+  "reserve_bytes": 2147483648,
+  "scratch_factor": 1.75,
+  "archive_factor": 2.0,
+  "archive_bytes_per_job": 201326592,
+  "storage_probe_manifest": "results/multidevice_batch_checks_v1/pilot_storage_probe.tar.gz.json"
+}

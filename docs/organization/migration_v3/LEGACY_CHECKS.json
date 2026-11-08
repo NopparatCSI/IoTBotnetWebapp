@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "runtime_source_files_checked": 204,
+  "immutable_source_metadata_files_unchanged": 201,
+  "maintenance_test_files_updated": [
+    "tests/tooling/test_document_compat.py",
+    "tests/tooling/test_layout_compat.py"
+  ],
+  "original_protected_hashes_unchanged": 286,
+  "V14_bindings_verified": 218,
+  "V13_and_parents_verified": true,
+  "V13_experiment_sha256": "d7ae0dac775737878e1713b4842c469a812770f76f2c31f78434f1c257157b46",
+  "dataset_supplied25_extracted89_unchanged": true,
+  "legacy_src_ROOT_preserved": true,
+  "current_model_loaded_without_retraining": true,
+  "loaded_pipeline_class": "rf_group_mask_v10.pipeline.MaskMIH",
+  "legacy_module_names_preserved": true,
+  "training_or_prediction_started": false
+}

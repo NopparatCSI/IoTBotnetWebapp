@@ -1,0 +1,45 @@
+{
+  "status": "complete_verified_physical_document_migration",
+  "root_markdown_files": [
+    "README.md"
+  ],
+  "root_file_count_before": 49,
+  "root_file_count_after": 15,
+  "documents_physically_moved_this_run": 32,
+  "old_root_redirects_removed": 3,
+  "primary_documents_now_in_docs": 35,
+  "reading_editions": 106,
+  "active_Markdown_files_checked": 123,
+  "local_links_checked": 1180,
+  "tables_checked": 228,
+  "table_separator_fixes_in_reading_editions": 1,
+  "protected_file_hashes_verified_at_final_physical_paths": 286,
+  "previous_organization_manifest_verified_against_snapshot": true,
+  "previous_snapshot_files_verified": 27,
+  "unit_tests_passed": 13,
+  "CLI_checks": {
+    "status": "passed",
+    "legacy_help_entrypoints": 3,
+    "nonzero_child_exit_preserved": 7,
+    "runtime_document_copies_cleaned_after_success_and_failure": true,
+    "root_only_README_after_commands": true,
+    "unit_tests_passed": 13,
+    "existing_preparation_verification_entrypoints": [
+      "run_multidevice.py",
+      "run_multidevice_batch.py"
+    ]
+  },
+  "ML_and_dataset_checks": {
+    "status": "passed",
+    "frozen_original_documents_byte_exact": 32,
+    "protected_before_migration_hashes_unchanged": 286,
+    "V14_source_input_bindings_verified": 218,
+    "V13_and_parent_locks_verified": true,
+    "V13_experiment_sha256": "d7ae0dac775737878e1713b4842c469a812770f76f2c31f78434f1c257157b46",
+    "supplied25_and_extracted89_dataset_checksums_unchanged": true,
+    "current_models_and_source_code_unchanged": true,
+    "training_or_inference_started": false
+  },
+  "root_runtime_copies_cleaned": true,
+  "training_or_inference_started": false
+}

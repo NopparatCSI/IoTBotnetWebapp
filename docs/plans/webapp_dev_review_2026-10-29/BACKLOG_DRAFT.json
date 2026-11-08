@@ -1,0 +1,1321 @@
+{
+  "document_version": "dev-review-v1",
+  "date_local": "2026-10-29",
+  "timezone": "Asia/Bangkok",
+  "status": "draft_for_review_no_implementation",
+  "effort_basis": "1 person-day = 6 focused hours; estimates include task review and relevant tests. Exclude waiting, hardware, data collection, pilot observation duration, model training and new extractor research. No delivery date committed.",
+  "role_legend": {
+    "PO": "Product/system owner",
+    "FE": "Frontend",
+    "BE": "Backend",
+    "M": "ML/feature-extractor",
+    "O": "Operations",
+    "QA": "Quality/acceptance",
+    "Network": "Network administrator",
+    "Analyst": "Human reviewer"
+  },
+  "source_task_count": 28,
+  "traceability_addition_count": 12,
+  "original_checklist_count": 30,
+  "task_count": 38,
+  "phase_effort": {
+    "P0": {
+      "min": 11,
+      "max": 19,
+      "tasks": 4
+    },
+    "P1": {
+      "min": 62,
+      "max": 103,
+      "tasks": 16
+    },
+    "P2": {
+      "min": 28,
+      "max": 54,
+      "tasks": 5
+    },
+    "P3": {
+      "min": 36,
+      "max": 63,
+      "tasks": 7
+    },
+    "P4-preparation": {
+      "min": 3,
+      "max": 6,
+      "tasks": 1
+    },
+    "P4": {
+      "min": 12,
+      "max": 20,
+      "tasks": 2
+    },
+    "P5": {
+      "min": 18,
+      "max": 34,
+      "tasks": 3
+    }
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "phase": "P0",
+      "title": "ตรึงขอบเขต CSV, decision register และเกณฑ์ล่วงหน้า",
+      "owner_role": "PO",
+      "contributors": [
+        "M",
+        "BE",
+        "QA"
+      ],
+      "depends_on": [],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A01",
+        "B01",
+        "D01"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC01",
+        "AC28",
+        "AC30"
+      ],
+      "acceptance": "Scope/decision register; ML owner ระบุ bundle ทดลองและเหตุผลก่อน inference; ตั้งเป้าหมาย CSV/load และแผนสำรวจ capture โดยไม่เลือกจาก EVAL; ไม่มีการ activate ในงานเอกสาร",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T02",
+      "phase": "P0",
+      "title": "สัญญา API/state/สิทธิ์และจำนวนแถว",
+      "owner_role": "BE",
+      "contributors": [
+        "FE",
+        "M",
+        "QA"
+      ],
+      "depends_on": [
+        "T01"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A01",
+        "A02",
+        "A04",
+        "A05"
+      ],
+      "traceability_additions": [
+        "N03",
+        "N06"
+      ],
+      "acceptance_checks": [
+        "AC02",
+        "AC03",
+        "AC07",
+        "AC09"
+      ],
+      "acceptance": "Reviewed OpenAPI/JSON Schema draft + state/error/counter examples; reference 4 endpoints ไม่เสีย compatibility; full validator ก่อน freeze implement contract",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T03",
+      "phase": "P0",
+      "title": "แผน reuse legacy และ wireframes ทุก state",
+      "owner_role": "FE",
+      "contributors": [
+        "BE",
+        "QA",
+        "PO"
+      ],
+      "depends_on": [
+        "T01"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A07",
+        "A08"
+      ],
+      "traceability_additions": [
+        "N01",
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC08",
+        "AC10",
+        "AC15"
+      ],
+      "acceptance": "Wireframes upload→job→result→review→export และ model/health; loading/empty/error/partial/forbidden; แผนคัดลอก components พร้อม provenance ไม่ใช้ Detector/scaler เดิม",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T04",
+      "phase": "P0",
+      "title": "Storage/retention/backup และ environment design",
+      "owner_role": "O",
+      "contributors": [
+        "BE",
+        "PO"
+      ],
+      "depends_on": [
+        "T01"
+      ],
+      "effort_person_days": {
+        "min": 2,
+        "max": 4
+      },
+      "source_tasks": [
+        "A05",
+        "D03"
+      ],
+      "traceability_additions": [
+        "N09",
+        "N10"
+      ],
+      "acceptance_checks": [
+        "AC09",
+        "AC24"
+      ],
+      "acceptance": "Data classes/quotas/retry window/RPO/RTO/holds/deletion journal และ target environment มี owner/decision; ไม่มีการรับข้อมูลจริงก่อนนโยบายที่จำเป็นตกลง",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T05",
+      "phase": "P1",
+      "title": "โครงแอปใหม่และ build/runtime separation",
+      "owner_role": "O",
+      "contributors": [
+        "BE",
+        "FE",
+        "M"
+      ],
+      "depends_on": [
+        "T02",
+        "T04"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A03",
+        "D03"
+      ],
+      "traceability_additions": [
+        "N02",
+        "N10"
+      ],
+      "acceptance_checks": [
+        "AC04",
+        "AC09",
+        "AC27"
+      ],
+      "acceptance": "แอปใต้ path ที่ตกลง; API/validation/RF worker images แยก; RF exact pins/import path; CI build/typecheck; ไม่มี dependency เว็บปะปน research requirements",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T06",
+      "phase": "P1",
+      "title": "Auth/session และ resource scope",
+      "owner_role": "BE",
+      "contributors": [
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T02",
+        "T05"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A02"
+      ],
+      "traceability_additions": [
+        "N03"
+      ],
+      "acceptance_checks": [
+        "AC09",
+        "AC24"
+      ],
+      "acceptance": "Login/logout/expiry/revoke/CSRF; tests ข้าม job/file/review/export scope ไม่ได้; viewer/analyst/admin แยก; logoutไม่หยุดacceptedjob",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T07",
+      "phase": "P1",
+      "title": "Logical schema สู่ migrations และ private files",
+      "owner_role": "BE",
+      "contributors": [
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T02",
+        "T04",
+        "T05"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A05"
+      ],
+      "traceability_additions": [
+        "N09"
+      ],
+      "acceptance_checks": [
+        "AC06",
+        "AC09",
+        "AC24"
+      ],
+      "acceptance": "Migrations/constraints/indexes; streamed upload+checksum+durable finalize; ไม่มี arbitrary path/static file access; orphan cleanup/retention holds; counters schemaไม่ปัดscore/cut",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T08",
+      "phase": "P1",
+      "title": "RF36 adapter, registry และ readiness",
+      "owner_role": "M",
+      "contributors": [
+        "BE",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T01",
+        "T02",
+        "T05"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 6
+      },
+      "source_tasks": [
+        "A03"
+      ],
+      "traceability_additions": [
+        "N02"
+      ],
+      "acceptance_checks": [
+        "AC01",
+        "AC04",
+        "AC06",
+        "AC25",
+        "AC27"
+      ],
+      "acceptance": "ต้องมี bundle decision ก่อน real inference; target Linux image โหลดคู่ hash/cut/schema/runtime ผ่าน; reference/golden parity; class order/ties/float32/float64/ไม่มีAEscaler",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T09",
+      "phase": "P1",
+      "title": "Full-file CSV validation และ staging",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "QA"
+      ],
+      "depends_on": [
+        "T02",
+        "T07"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A04"
+      ],
+      "traceability_additions": [
+        "N06"
+      ],
+      "acceptance_checks": [
+        "AC02",
+        "AC03",
+        "AC07"
+      ],
+      "acceptance": "Header raw duplicate/mapping/115ครบ; strictก่อนpredict/skipinvalidoptin; allinvalid/headeronly/malformed failed; finitefloat32/negativecovariance/row index ledger; total unknownไม่สร้างเปอร์เซ็นต์",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T10",
+      "phase": "P1",
+      "title": "Outbox, Redis dispatch และ ledger reconciliation",
+      "owner_role": "BE",
+      "contributors": [
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T07"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A05"
+      ],
+      "traceability_additions": [
+        "N04"
+      ],
+      "acceptance_checks": [
+        "AC07",
+        "AC24"
+      ],
+      "acceptance": "Acceptedหลังpayload+DBcommit; publish crashส่งซ้ำได้; Redisหายrebuildจากunfinishedwork; admissionbudget/ack/durablefailure testsผ่าน",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T11",
+      "phase": "P1",
+      "title": "Chunk worker, fencing, checkpoint, cancel/retry",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "QA"
+      ],
+      "depends_on": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 8
+      },
+      "source_tasks": [
+        "A05"
+      ],
+      "traceability_additions": [
+        "N05",
+        "N06"
+      ],
+      "acceptance_checks": [
+        "AC06",
+        "AC07",
+        "AC26"
+      ],
+      "acceptance": "Crashก่อนcommit/หลังcommitก่อนackไม่ซ้ำ; stale lease/generation commitไม่ได้; cancelทุกรัฐพร้อมrace test; retryattemptเดิมsnapshot/ไม่rewritecommittedchunks; counts reconcile",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T12",
+      "phase": "P1",
+      "title": "Results query API และ synchronous gateway",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "QA"
+      ],
+      "depends_on": [
+        "T06",
+        "T11"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A06"
+      ],
+      "traceability_additions": [
+        "N07"
+      ],
+      "acceptance_checks": [
+        "AC05",
+        "AC06",
+        "AC08"
+      ],
+      "acceptance": "GETread-only; filters/keyset snapshot; sync1–1000all-or-nothing422; worker-backed boundedwait503/retrykey; reference response/error schemasผ่าน; boundaryscore>=cut",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T13",
+      "phase": "P1",
+      "title": "Frontend routes, session และภาพรวม",
+      "owner_role": "FE",
+      "contributors": [
+        "BE",
+        "QA"
+      ],
+      "depends_on": [
+        "T03",
+        "T06",
+        "T12"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A07"
+      ],
+      "traceability_additions": [
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC08",
+        "AC09"
+      ],
+      "acceptance": "Deep-link/reload/auth transitions; summaryจากserver/as_of; userไม่เห็นข้อมูลนอกscope; แยกno-alert/invalid/unavailable/stale",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T14",
+      "phase": "P1",
+      "title": "Frontend upload/validation/job history",
+      "owner_role": "FE",
+      "contributors": [
+        "BE",
+        "QA"
+      ],
+      "depends_on": [
+        "T03",
+        "T09",
+        "T11",
+        "T13"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 6
+      },
+      "source_tasks": [
+        "A07"
+      ],
+      "traceability_additions": [
+        "N06",
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC02",
+        "AC03",
+        "AC07"
+      ],
+      "acceptance": "Uploadกับvalidationprogressแยก; Idempotency-Keyป้องกันกดซ้ำ; previewไม่อ้างทั้งไฟล์ผ่าน; cancel/retryตามallowedactions; reloadตามงานเดิม",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T15",
+      "phase": "P1",
+      "title": "Frontend results/detail/review states",
+      "owner_role": "FE",
+      "contributors": [
+        "BE",
+        "QA"
+      ],
+      "depends_on": [
+        "T03",
+        "T12",
+        "T13",
+        "T16"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "A07",
+        "A08"
+      ],
+      "traceability_additions": [
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC05",
+        "AC08",
+        "AC10"
+      ],
+      "acceptance": "Serverpagination/filter; closedbenign+alertแสดงถูก; no-labelไม่มีmetrics; no-timeใช้rowindex; featureexpired/errorไม่0; reviewrevisionconflictและkeyboardflow",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T16",
+      "phase": "P1",
+      "title": "Row review revisions และ audit",
+      "owner_role": "BE",
+      "contributors": [
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T06",
+        "T12"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A08"
+      ],
+      "traceability_additions": [
+        "N07"
+      ],
+      "acceptance_checks": [
+        "AC09",
+        "AC10"
+      ],
+      "acceptance": "Append review revisions/optimistic concurrency; workflowแยกdisposition; immutablepredictions; auditactor/scope/request; feedbackไม่retrain/ปรับcut",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T17",
+      "phase": "P1",
+      "title": "Filtered export พร้อม result snapshot",
+      "owner_role": "BE",
+      "contributors": [
+        "FE",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T07",
+        "T12",
+        "T16"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "A06",
+        "A08"
+      ],
+      "traceability_additions": [
+        "N07"
+      ],
+      "acceptance_checks": [
+        "AC06",
+        "AC08",
+        "AC09"
+      ],
+      "acceptance": "Exportjobตรึงquery/highwatermark/modellineage; ตรวจสิทธิ์ตอนdownload/expiry/revoke; metadataformulaescapedโดยไม่เปลี่ยนfeatureตัวเลข; reportpartial/labelcoverage",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T18",
+      "phase": "P1",
+      "title": "E01a: install/activate/rollback สำหรับ CSV",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T06",
+        "T08",
+        "T11"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 5
+      },
+      "source_tasks": [
+        "E01"
+      ],
+      "traceability_additions": [
+        "N10"
+      ],
+      "acceptance_checks": [
+        "AC25",
+        "AC26",
+        "AC27"
+      ],
+      "acceptance": "Trustedinstall/preload/CASrevision/audit; failedloadactiveเดิม; queued/runningjobsคงsnapshot; rollbackเป็นrevisionใหม่ ผลเก่าไม่ถูกแก้",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T19",
+      "phase": "P1",
+      "title": "CSV health/retention/backup และ restore drill",
+      "owner_role": "O",
+      "contributors": [
+        "BE",
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T04",
+        "T07",
+        "T10",
+        "T11",
+        "T18"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 6
+      },
+      "source_tasks": [
+        "D03"
+      ],
+      "traceability_additions": [
+        "N09",
+        "N10"
+      ],
+      "acceptance_checks": [
+        "AC24",
+        "AC27"
+      ],
+      "acceptance": "Liveness/admission/inference/freshnessแยก; oldestpending/capacity visible; restoreDB+files+bundleบนเครื่องแยก+deletionjournal+reconcileงานผ่านตามRPO/RTOที่ตกลง",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T20",
+      "phase": "P1",
+      "title": "CSV acceptance และ legacy separation regression",
+      "owner_role": "QA",
+      "contributors": [
+        "FE",
+        "BE",
+        "M",
+        "O",
+        "PO"
+      ],
+      "depends_on": [
+        "T14",
+        "T15",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "effort_person_days": {
+        "min": 6,
+        "max": 10
+      },
+      "source_tasks": [
+        "A09"
+      ],
+      "traceability_additions": [
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC24",
+        "AC25",
+        "AC26",
+        "AC27",
+        "AC28",
+        "AC30"
+      ],
+      "acceptance": "End-to-endจริงทุกcriticalcaseในแผนข้อ14; ปิดbrowserแล้วpersistผลต่อ; security/recovery/bundle switch/rollback/restore/countsผ่าน; เก็บevidenceแต่ละAC; POรับscopeprototype",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T21",
+      "phase": "P2",
+      "title": "Capture survey และตรึง extractor recipe",
+      "owner_role": "M",
+      "contributors": [
+        "Network",
+        "O",
+        "BE"
+      ],
+      "depends_on": [
+        "T01"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 10
+      },
+      "source_tasks": [
+        "B01",
+        "B02",
+        "D01"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC11",
+        "AC16",
+        "AC28"
+      ],
+      "acceptance": "Capture scope/สูตร/หน่วย/direction/decay/clock/state/warm-up/toleranceพร้อมreference; สำรวจเริ่มP0ได้; ไม่มีreferenceต้องบันทึกno-goไม่เดา",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T22",
+      "phase": "P2",
+      "title": "Extractor implementation และ numeric golden",
+      "owner_role": "M",
+      "contributors": [
+        "Network",
+        "QA"
+      ],
+      "depends_on": [
+        "T21"
+      ],
+      "effort_person_days": {
+        "min": 10,
+        "max": 20
+      },
+      "source_tasks": [
+        "B03"
+      ],
+      "traceability_additions": [],
+      "acceptance_checks": [
+        "AC11",
+        "AC12",
+        "AC14",
+        "AC21"
+      ],
+      "acceptance": "Golden capture+independentexpectedfeatures; per-featuretoleranceตกลงก่อนดูผล; sharedstate/warm-up/reset/packetorderครบ; effortไม่รวมวิจัยrecipeใหม่",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T23",
+      "phase": "P2",
+      "title": "Replay worker/API/UI ด้วย capture time",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "FE",
+        "O"
+      ],
+      "depends_on": [
+        "T20",
+        "T22"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 8
+      },
+      "source_tasks": [
+        "B04"
+      ],
+      "traceability_additions": [],
+      "acceptance_checks": [
+        "AC13",
+        "AC14"
+      ],
+      "acceptance": "PCAPprivateupload/job isolation/resource limits; virtualclockจากcapturetimestamps; persistedresults/state/epoch; browserไม่เป็นตัวเดินreplay",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T24",
+      "phase": "P2",
+      "title": "Device registry/observations และ metadata provenance",
+      "owner_role": "BE",
+      "contributors": [
+        "FE",
+        "Network"
+      ],
+      "depends_on": [
+        "T21",
+        "T07",
+        "T12"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 6
+      },
+      "source_tasks": [
+        "B01"
+      ],
+      "traceability_additions": [
+        "N01"
+      ],
+      "acceptance_checks": [
+        "AC15"
+      ],
+      "acceptance": "InternaldeviceID/observation source/validity/confidence; unknownได้; no inventedIP/MAC/time; manualmetadataติดlabelและscope",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T25",
+      "phase": "P2",
+      "title": "Extractor/replay/live-path parity gate",
+      "owner_role": "QA",
+      "contributors": [
+        "M",
+        "BE",
+        "O"
+      ],
+      "depends_on": [
+        "T22",
+        "T23",
+        "T24"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 10
+      },
+      "source_tasks": [
+        "B05"
+      ],
+      "traceability_additions": [],
+      "acceptance_checks": [
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "acceptance": "Captureเดียวหลายreplayspeeds/live simulator; numericfeaturesและdecisionตามเกณฑ์; statecheckpoint/restart/gap/warm-up; ไม่ผ่านให้หยุดCSV",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T26",
+      "phase": "P3",
+      "title": "Sensor credentials/session/batch contracts",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T06",
+        "T25"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "C01",
+        "C02"
+      ],
+      "traceability_additions": [],
+      "acceptance_checks": [
+        "AC16",
+        "AC18",
+        "AC19"
+      ],
+      "acceptance": "Serverissuedsessionตรึงbundle/policy/schema/recipe; sensorcredentialsจำกัดscope; digest/sequence/epochidentity; duplicatekeychangedpayload409; rotate/revoke/crosssessiontests",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T27",
+      "phase": "P3",
+      "title": "Continuous sensor service และ bounded spool/state",
+      "owner_role": "M",
+      "contributors": [
+        "Network",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T22",
+        "T26"
+      ],
+      "effort_person_days": {
+        "min": 7,
+        "max": 12
+      },
+      "source_tasks": [
+        "C03"
+      ],
+      "traceability_additions": [
+        "N08"
+      ],
+      "acceptance_checks": [
+        "AC17",
+        "AC20",
+        "AC21"
+      ],
+      "acceptance": "Supervisedcapture/extractorต่อเนื่องปิดbrowser; boundedspool/fsdurability/retrysameIDs; contextowner/statecheckpointหรือnewepochwarm-up; loss/dropcountersไม่เงียบ",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T28",
+      "phase": "P3",
+      "title": "Durable ingest/backpressure/live queue budgets",
+      "owner_role": "BE",
+      "contributors": [
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T10",
+        "T26"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 8
+      },
+      "source_tasks": [
+        "C04"
+      ],
+      "traceability_additions": [
+        "N04",
+        "N08"
+      ],
+      "acceptance_checks": [
+        "AC19",
+        "AC20"
+      ],
+      "acceptance": "Receiptหลังpayload+DBcommit; retryไม่ซ้ำ; ack/admission/reject/quota; live/csv/replayแยกbudgets; queue/spoolfullแจ้งdegraded+gaps",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T29",
+      "phase": "P3",
+      "title": "Stream inference และ session version boundary",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "QA"
+      ],
+      "depends_on": [
+        "T11",
+        "T18",
+        "T27",
+        "T28"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "C05",
+        "E01"
+      ],
+      "traceability_additions": [
+        "N05"
+      ],
+      "acceptance_checks": [
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC26"
+      ],
+      "acceptance": "Livebatchidempotent/pinnedsnapshot; latebatchsessionเก่ายังคู่รุ่นเดิม; workerfencing/epochs; model switchไม่resetextractorhistory",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T30",
+      "phase": "P3",
+      "title": "Incident aggregation และ review workflow",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T16",
+        "T25",
+        "T29",
+        "T33"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 10
+      },
+      "source_tasks": [
+        "C07"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC10",
+        "AC19",
+        "AC23"
+      ],
+      "acceptance": "Validatedtimestampedwindow/cooldown/latenesspolicy; watermark/lateevidence/versionboundary; duplicateไม่เพิ่มincident/evidence; rowvsincidentแยกและreviewไม่เป็นgroundtruthอัตโนมัติ",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T31",
+      "phase": "P3",
+      "title": "Sensors/devices/live health screens",
+      "owner_role": "FE",
+      "contributors": [
+        "BE",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T13",
+        "T24",
+        "T28",
+        "T29"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "C06"
+      ],
+      "traceability_additions": [
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC15",
+        "AC20"
+      ],
+      "acceptance": "Heartbeat/lastcapture/received/processedต่างกัน; warm-up/offline/unknown/degraded/alertแยก; queueage/drops/gaps; ไม่มีcoverage%เมื่อไม่รู้ตัวหาร",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T32",
+      "phase": "P3",
+      "title": "Shadow load/failure/continuous acceptance",
+      "owner_role": "QA",
+      "contributors": [
+        "M",
+        "BE",
+        "O",
+        "Network"
+      ],
+      "depends_on": [
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31"
+      ],
+      "effort_person_days": {
+        "min": 7,
+        "max": 12
+      },
+      "source_tasks": [
+        "C08"
+      ],
+      "traceability_additions": [
+        "N08"
+      ],
+      "acceptance_checks": [
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21",
+        "AC22",
+        "AC23",
+        "AC24"
+      ],
+      "acceptance": "วัดtargetload/peak/p95/RAM/end-to-end; ปิดbrowserทุกเครื่อง; faultinjectloss/restart/duplicates/late/RedisDBstorageunavailable; recoveryและcoverageตามtargetพร้อมevidence",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T33",
+      "phase": "P4-preparation",
+      "title": "Preregister pilot/incident quality protocol และ label plan",
+      "owner_role": "M",
+      "contributors": [
+        "PO",
+        "QA",
+        "Network",
+        "Analyst"
+      ],
+      "depends_on": [
+        "T01",
+        "T21"
+      ],
+      "effort_person_days": {
+        "min": 3,
+        "max": 6
+      },
+      "source_tasks": [
+        "D01"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC23",
+        "AC28",
+        "AC30"
+      ],
+      "acceptance": "เริ่มP0/P2ก่อนเลือกaggregation/evaluate; independentlabels/targetpopulation/recall/falsealertsperdeviceday/delay/support/absence/scope/rolesและstoprulesมีtimestampก่อนดูpilotผล",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T34",
+      "phase": "P4",
+      "title": "Pilot evaluation และ usability",
+      "owner_role": "QA",
+      "contributors": [
+        "M",
+        "Analyst",
+        "PO",
+        "O"
+      ],
+      "depends_on": [
+        "T25",
+        "T32",
+        "T33"
+      ],
+      "effort_person_days": {
+        "min": 7,
+        "max": 12
+      },
+      "source_tasks": [
+        "D02"
+      ],
+      "traceability_additions": [
+        "N11",
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC23",
+        "AC28",
+        "AC30"
+      ],
+      "acceptance": "Independentlabels+support+coverage/worstdevice; reviewedsubsetไม่แทนทั้งtraffic; usabilityผู้ใช้จริง; software/ML/opsผลแยก; ไม่ผ่านจำกัดscopeหรือno-go",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T35",
+      "phase": "P4",
+      "title": "Pilot operations hardening/runbooks/acceptance",
+      "owner_role": "O",
+      "contributors": [
+        "BE",
+        "QA",
+        "PO"
+      ],
+      "depends_on": [
+        "T19",
+        "T34"
+      ],
+      "effort_person_days": {
+        "min": 5,
+        "max": 8
+      },
+      "source_tasks": [
+        "D03"
+      ],
+      "traceability_additions": [
+        "N09",
+        "N10",
+        "N11"
+      ],
+      "acceptance_checks": [
+        "AC09",
+        "AC24",
+        "AC30"
+      ],
+      "acceptance": "Access/rotation/retention/restore/recoverydrillบนtargethost; runbooks/owner/oncall+qualifiedscope sign-off; ไม่มีautomaticblocking",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T36",
+      "phase": "P5",
+      "title": "E01b: rollout/rollback ขั้นสูง",
+      "owner_role": "BE",
+      "contributors": [
+        "M",
+        "O",
+        "QA"
+      ],
+      "depends_on": [
+        "T18",
+        "T29",
+        "T35"
+      ],
+      "effort_person_days": {
+        "min": 4,
+        "max": 7
+      },
+      "source_tasks": [
+        "E01"
+      ],
+      "traceability_additions": [
+        "N10"
+      ],
+      "acceptance_checks": [
+        "AC25",
+        "AC26",
+        "AC27"
+      ],
+      "acceptance": "Preloadหลายruntime/routeตามbundle; sessionboundary+lategrace; currentjobsไม่rewrite; failedrollout/rollbackพร้อมretainedruntime/evidence; ไม่เพิ่มHAโดยนัย",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T37",
+      "phase": "P5",
+      "title": "Candidate adapter/contract/qualification",
+      "owner_role": "M",
+      "contributors": [
+        "BE",
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T36",
+        "T33"
+      ],
+      "effort_person_days": {
+        "min": 6,
+        "max": 12
+      },
+      "source_tasks": [
+        "E02"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC25",
+        "AC27",
+        "AC28",
+        "AC30"
+      ],
+      "acceptance": "Immutablecandidateพร้อมschema/preprocessing/classes/score/cut/runtime/provenance; versionedAPIcompatibility+golden+independentqualitygateก่อนactivate; ไม่รวมฝึก/จัดlabelใหม่ในeffort",
+      "status": "proposed_not_started"
+    },
+    {
+      "id": "T38",
+      "phase": "P5",
+      "title": "AE detector และ combined-policy integration",
+      "owner_role": "M",
+      "contributors": [
+        "BE",
+        "FE",
+        "QA"
+      ],
+      "depends_on": [
+        "T36",
+        "T33"
+      ],
+      "effort_person_days": {
+        "min": 8,
+        "max": 15
+      },
+      "source_tasks": [
+        "E03"
+      ],
+      "traceability_additions": [
+        "N12"
+      ],
+      "acceptance_checks": [
+        "AC25",
+        "AC27",
+        "AC28",
+        "AC29",
+        "AC30"
+      ],
+      "acceptance": "AEartifact/preprocessing/runtime/thresholdต้องมี; detectorcontractsแยก; OR/AND/BOTHvalidation/support+failuresemantics; ไม่ใช้AEscalerกับRF; ไม่รวมวิจัย/ฝึกAE",
+      "status": "proposed_not_started"
+    }
+  ]
+}

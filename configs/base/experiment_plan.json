@@ -1,0 +1,106 @@
+{
+  "status": "planning_only_not_executable_training_config",
+  "protocol_version": "ML1-PlanE-draft-1",
+  "created_date": "2026-10-13",
+  "timezone": "Asia/Bangkok",
+  "data_root_relative": "DatasetsIoTBotnet",
+  "expected_features": 115,
+  "exclude_root_csv": ["demonstrate_structure.csv"],
+  "positive_label": 1,
+  "metadata_is_model_input": false,
+  "split": {
+    "manifest": "split_plan.csv",
+    "unit": "device",
+    "outer_folds": 9,
+    "train_devices": 6,
+    "validation_model_devices": 1,
+    "validation_threshold_devices": 1,
+    "test_devices": 1,
+    "test_index": "i",
+    "validation_threshold_index": "(i + 1) mod 9",
+    "validation_model_index": "(i + 2) mod 9",
+    "refit_on_validation_before_test": false,
+    "test_device_adaptation": false
+  },
+  "seeds": {"pilot": [42], "benchmark": [42, 43, 44]},
+  "data_processing": {
+    "chunk_rows": 50000,
+    "numeric_dtype": "float32",
+    "invalid_row_policy": "quarantine_and_report_coverage",
+    "test_overlap_policy": "report_duplicates_investigate_provenance_do_not_silently_filter",
+    "rf_transform": "none",
+    "ae_transform": "signed_log1p_then_standard_scaler",
+    "ae_scaler_fit_on": "device_balanced_train_benign_fit_only",
+    "clip_unseen_values": false
+  },
+  "ae_early_stopping_split": {
+    "unit": "ordered_rows_within_each_training_device_benign_file",
+    "boundary_fraction": 0.8,
+    "excluded_rows_before_boundary": 1000,
+    "minimum_fit_rows_after_gap": 1000,
+    "minimum_stop_rows": 500,
+    "on_insufficient_rows": "stop_for_protocol_review",
+    "loss_aggregation": "equal_device_mean"
+  },
+  "pilot_sampling_caps": {
+    "rf_train_benign_per_device": 20000,
+    "rf_train_attack_per_file": 2000,
+    "ae_fit_benign_per_device": 20000,
+    "ae_stop_benign_per_device": 5000,
+    "validation": "all_valid_rows",
+    "test": "all_valid_rows",
+    "sample_only_after_split": true
+  },
+  "rf": {
+    "n_estimators": 300,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "max_depth_candidates": [20, null],
+    "min_samples_leaf_candidates": [1, 5]
+  },
+  "ae": {
+    "architecture_candidates": [[115, 64, 32, 64, 115], [115, 64, 16, 64, 115]],
+    "hidden_activation": "relu",
+    "output_activation": "linear",
+    "loss": "mean_squared_error",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "max_epochs": 100,
+    "patience": 10,
+    "restore_best_weights": true,
+    "fit_labels": [0]
+  },
+  "model_selection": {
+    "data": "validation_model",
+    "objective": "maximize_mean_attack_type_recall_under_provisional_fpr_budget",
+    "tie_break": "smaller_model",
+    "thresholds_from_this_stage_are_final": false
+  },
+  "threshold_selection": {
+    "data": "validation_threshold",
+    "comparator": ">=",
+    "primary_fpr_budget_proposal": 0.01,
+    "sensitivity_fpr_budgets": [0.001, 0.005, 0.01],
+    "rf_candidates": {"start": 0.0, "stop_inclusive": 1.0, "step": 0.01},
+    "ae_candidates_benign_error_quantiles": {"start": 0.90, "stop_inclusive": 1.0, "step": 0.001},
+    "include_always_alert_and_never_alert_boundaries": true,
+    "joint_policy_constraint": "OR_false_positive_rate",
+    "joint_objective": "maximize_OR_mean_attack_type_recall",
+    "joint_tie_break": ["lower_OR_fpr", "higher_AND_mean_attack_type_recall", "higher_rf_threshold", "higher_ae_threshold"],
+    "selected_rf_threshold": null,
+    "selected_ae_threshold": null
+  },
+  "high_severity_validation_proposal": {
+    "group": "BOTH_ALERT",
+    "maximum_fpr": 0.001,
+    "minimum_precision": 0.95,
+    "minimum_group_support": 100,
+    "approved_production_requirement": false,
+    "fallback": "both_models_alert_without_validated_high_severity"
+  },
+  "comparisons": ["RF_tuned", "AE_tuned", "OR_joint_tuned", "AND_at_OR_thresholds", "AND_independently_tuned"],
+  "web_decisions": ["BOTH_ALERT", "RF_ONLY", "AE_ONLY", "NO_ALERT"],
+  "separate_input_status": ["valid", "invalid_input", "inference_failed"],
+  "deployment_ready": false
+}

@@ -1,0 +1,381 @@
+{
+  "profile_id": "b_ipv4_common42_draft_v1",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_APPROVED_FOR_ACTUAL",
+  "model_version": null,
+  "feature_count": 42,
+  "features": [
+    {
+      "index_0based": 0,
+      "name": "ip_total_bytes",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "IPv4 Total Length of this fragment/packet, not reassembled original datagram length",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 1,
+      "name": "ip_header_bytes",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "4*IHL of current IPv4 header",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 2,
+      "name": "is_udp",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "definition": "IP Protocol==17; admitted protocols only6 or17",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 3,
+      "name": "is_fragment",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "definition": "MF==1 or fragment_offset_units8>0",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 4,
+      "name": "more_fragments",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "definition": "IPv4 MF bit",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 5,
+      "name": "fragment_offset_bytes",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "8*13bit fragment offset; first fragment offset0",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 6,
+      "name": "source_1s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 7,
+      "name": "source_1s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 8,
+      "name": "source_1s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 9,
+      "name": "source_1s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 10,
+      "name": "source_1s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 11,
+      "name": "conversation_1s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 12,
+      "name": "conversation_1s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 13,
+      "name": "conversation_1s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 14,
+      "name": "conversation_1s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 15,
+      "name": "conversation_1s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 16,
+      "name": "source_1s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "definition": "Distinct destination IP keys among admitted source records in window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 17,
+      "name": "source_1s_fragment_fraction",
+      "dtype": "float64",
+      "unit": "fraction_0_1",
+      "definition": "Number with is_fragment=1 divided by source packet_count; current record included",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 18,
+      "name": "source_10s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 19,
+      "name": "source_10s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 20,
+      "name": "source_10s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 21,
+      "name": "source_10s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 22,
+      "name": "source_10s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 23,
+      "name": "conversation_10s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 24,
+      "name": "conversation_10s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 25,
+      "name": "conversation_10s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 26,
+      "name": "conversation_10s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 27,
+      "name": "conversation_10s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 28,
+      "name": "source_10s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "definition": "Distinct destination IP keys among admitted source records in window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 29,
+      "name": "source_10s_fragment_fraction",
+      "dtype": "float64",
+      "unit": "fraction_0_1",
+      "definition": "Number with is_fragment=1 divided by source packet_count; current record included",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 30,
+      "name": "source_60s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 31,
+      "name": "source_60s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 32,
+      "name": "source_60s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 33,
+      "name": "source_60s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 34,
+      "name": "source_60s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 35,
+      "name": "conversation_60s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "definition": "Number of admitted processed records in this context and open-left window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 36,
+      "name": "conversation_60s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S=sum(ip_total_bytes)",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 37,
+      "name": "conversation_60s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "S/n",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 38,
+      "name": "conversation_60s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "definition": "sqrt((n*Q-S*S)/(n*n));Q=sum(ip_total_bytes**2);exact integer accumulation; population std",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 39,
+      "name": "conversation_60s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "definition": "0 if fewer than2 context records remain in window else current event time minus immediately preceding processed context record time",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 40,
+      "name": "source_60s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "definition": "Distinct destination IP keys among admitted source records in window",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 41,
+      "name": "source_60s_fragment_fraction",
+      "dtype": "float64",
+      "unit": "fraction_0_1",
+      "definition": "Number with is_fragment=1 divided by source packet_count; current record included",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    }
+  ],
+  "record_grain": "one admitted original packet/fragment to one row; no reassembly",
+  "admitted_scope": "Ethernet/valid captured IPv4 common header; IP protocol6 or17; fragments and nonfragments",
+  "source_context": "source IPv4 across admitted TCP/UDP within one sensor/interface/clock epoch and recording",
+  "conversation_context": "(IP protocol,sorted(source_IP,destination_IP)) within same epoch; no ports",
+  "windows_seconds": [
+    1,
+    10,
+    60
+  ],
+  "window_interval": "(t-W,t], only already-processed admitted records plus current, stable ties by raw ordinal",
+  "prohibited_predictors": [
+    "source/destination IP or MAC values",
+    "absolute timestamp",
+    "IP identification",
+    "dataset/scenario/file names",
+    "labels",
+    "raw ordinal",
+    "capture hash",
+    "parse reason",
+    "warmup flag"
+  ],
+  "transport_field_inference": false,
+  "reassembly": false,
+  "zero_imputation_of_ports_flags": false,
+  "existing_B43_changed": false,
+  "RF36_compatible": false,
+  "integer_accumulation": "Exact n/S/Q and counts; reject if integer-to-float64 exact bound2**53-1 exceeded",
+  "state_limits": {
+    "retained_events_max": 1000000,
+    "active_context_keys_max": 100000,
+    "action": "UNAVAILABLE/fault with ledger; no silent eviction except exact expiry beyond60s window"
+  },
+  "scoring_warmup": "Proposal: first60s after epoch reset unavailable to ML; count in end-to-end service availability and episode metrics; warmup not predictor",
+  "ordering": "Reuse frozen 10ms bounded policy at intake; no new lateness tuning; require inherited order tests",
+  "training": false,
+  "predict": false,
+  "CAL": false
+}

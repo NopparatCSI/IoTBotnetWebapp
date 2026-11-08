@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "frozen_original_documents_byte_exact": 32,
+  "protected_before_migration_hashes_unchanged": 286,
+  "V14_source_input_bindings_verified": 218,
+  "V13_and_parent_locks_verified": true,
+  "V13_experiment_sha256": "d7ae0dac775737878e1713b4842c469a812770f76f2c31f78434f1c257157b46",
+  "supplied25_and_extracted89_dataset_checksums_unchanged": true,
+  "current_models_and_source_code_unchanged": true,
+  "training_or_inference_started": false
+}

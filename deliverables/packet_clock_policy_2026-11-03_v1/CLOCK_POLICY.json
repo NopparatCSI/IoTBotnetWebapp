@@ -1,0 +1,81 @@
+{
+  "policy_id": "event_time_buffer_v1",
+  "status": "DESIGN_FROZEN_PENDING_SOFTWARE_TESTS",
+  "date_Asia_Bangkok": "2026-11-03",
+  "initial_authorized_role": "ENGINEERING_ONLY",
+  "pipeline_profile_id": "b_packet_context43_ordered_v1",
+  "legacy_feature_profile": "b_packet_context43_v1",
+  "feature_formula_changed": false,
+  "raw_order_semantics_changed": true,
+  "raw_reader_accepts_nonmonotonic_event_time": true,
+  "ordered_output_timestamp_must_be_monotonic": true,
+  "changes_existing_RF36": false,
+  "allowed_lateness_seconds": {"numerator": 1, "denominator": 100},
+  "live_max_oldest_buffer_hold_ns": 1000000000,
+  "live_timer_poll_target_ns": 10000000,
+  "live_clock_step_tolerance_seconds": {"numerator": 1, "denominator": 1},
+  "limits": {
+    "max_buffered_records": 100000,
+    "max_buffered_payload_bytes": 67108864,
+    "max_unconsumed_spool_bytes": 2147483648,
+    "max_record_caplen_bytes": 16777216
+  },
+  "ordering_key": ["event_time_rational", "raw_packet_ordinal"],
+  "domain_key": ["sensor_id", "interface_id", "clock_domain_id", "capture_epoch_id"],
+  "time_units": {"event_time": "exact rational seconds", "receive_time": "sensor monotonic integer nanoseconds"},
+  "watermark": {
+    "definition": "W = max_event_time_seen - allowed_lateness",
+    "emit_if": "event_time < W",
+    "reject_before_mutation_if": "event_time < W_before OR event_time <= forced_closed_through",
+    "forced_closed_through_initial": null,
+    "equality_at_W": "accepted and retained until W advances",
+    "equality_at_forced_closed_through": "late; cannot append to a finalized interval"
+  },
+  "timer_flush": {
+    "enabled_in_live_trace_modes": true,
+    "trigger": "oldest pending packet age >= 1 second using recorded sensor monotonic clock",
+    "action": "flush pending packets by ordering_key; set forced_closed_through = max(previous, max_event_time_seen)",
+    "confidence": "ASSUMED_TIME_BOUND; later packet at or below boundary is a fault",
+    "idle_epoch_reset": false,
+    "advances_feature_clock_with_no_packet": false
+  },
+  "late_action": "persist exact packet and label reference as LATE_BEYOND_BOUND; fault domain epoch; stop new feature emissions; capture continues only within durable spool capacity",
+  "overflow_action": "persist fault and pause/fault epoch; never silently evict, sample, enlarge bound or report benign",
+  "fault_recovery": "explicit new domain epoch after source/clock recovery; fresh feature state and 60-second event-time warmup; no rewriting previous predictions",
+  "EOF": "true finite-source EOF only: verify label EOF and count, drain all pending packets stably, seal epoch",
+  "offline_file_mode": {
+    "processing_timer_enabled": false,
+    "receive_clock_available": false,
+    "clock_step_guard_status": "NOT_EVALUABLE",
+    "flush": "event watermark plus verified EOF or declared raw-prefix boundary only",
+    "claims_live_latency": false
+  },
+  "live_trace_replay_mode": {
+    "input": "recorded PACKET/TICK/EOF trace including sensor monotonic times",
+    "uses_replay_CPU_time": false,
+    "expected_parity": "identical trace, config, source bindings and checkpoint => identical ordered ledger and feature outputs"
+  },
+  "label_policy": {
+    "join_before_reorder": true,
+    "join_key": ["capture_identity", "raw_packet_ordinal"],
+    "online_unknown_label": null,
+    "online_unknown_label_status": "UNAVAILABLE",
+    "sorting_and_features_may_read_label": false,
+    "label_change_may_change_packet_order_or_features": false
+  },
+  "engineering_prefix": {
+    "raw_ordinals": [1, 50000],
+    "selection_stage": "before reorder",
+    "lookahead_beyond_prefix": false,
+    "sequence_scope": "raw_prefix_50000_engineering",
+    "boundary_event": "PREFIX_END, not full-capture EOF",
+    "independent_of_full_capture_feature_state": true
+  },
+  "state_machine": ["STARTING", "RUNNING", "DRAINING", "CLOSED", "FAULTED"],
+  "software_implemented": false,
+  "real_replay_executed": false,
+  "production_qualified": false,
+  "new_models": 0,
+  "new_predictions": 0,
+  "new_CAL_thresholds": 0
+}

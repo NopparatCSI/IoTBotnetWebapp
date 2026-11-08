@@ -1,0 +1,660 @@
+[
+  {
+    "original_path": ".gitignore",
+    "canonical_path": ".gitignore",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "__pycache__",
+    "canonical_path": "__pycache__",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "BENCHMARK_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/BENCHMARK_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "BUILD_STATUS_TH.md",
+    "canonical_path": "docs/status/BUILD_STATUS_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "configs",
+    "canonical_path": "configs",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "coverage_diagnostics_v14",
+    "canonical_path": "coverage_diagnostics_v14",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "CURRENT_RESEARCH_REFERENCE.json",
+    "canonical_path": "CURRENT_RESEARCH_REFERENCE.json",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "data_header_inventory.csv",
+    "canonical_path": "data_header_inventory.csv",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "DatasetsIoTBotnet",
+    "canonical_path": "DatasetsIoTBotnet",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "experiment_plan.json",
+    "canonical_path": "experiment_plan.json",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "feature_diagnostics_v9",
+    "canonical_path": "feature_diagnostics_v9",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "fit_device_comparison_v1",
+    "canonical_path": "fit_device_comparison_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "GLOSSARY_TH.md",
+    "canonical_path": "docs/getting_started/GLOSSARY_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "IMPLEMENTATION_CHECKLIST.md",
+    "canonical_path": "docs/status/IMPLEMENTATION_CHECKLIST.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "measurements_4_6_v1",
+    "canonical_path": "measurements_4_6_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "measurements_v1",
+    "canonical_path": "measurements_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "MODEL_ASSESSMENT_TH.md",
+    "canonical_path": "docs/history/MODEL_ASSESSMENT_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MODEL_DEVELOPMENT_HISTORY_TH.md",
+    "canonical_path": "docs/history/MODEL_DEVELOPMENT_HISTORY_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MULTICLASS_PLAN_TH.md",
+    "canonical_path": "docs/plans/MULTICLASS_PLAN_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "multidevice_batch_v1",
+    "canonical_path": "multidevice_batch_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "canonical_path": "docs/plans/MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "multidevice_v1",
+    "canonical_path": "multidevice_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "NEXT_STEP_AFTER_V12_TH.md",
+    "canonical_path": "docs/history/NEXT_STEP_AFTER_V12_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "PILOT_OVERLAP_ADDENDUM_TH.md",
+    "canonical_path": "docs/plans/PILOT_OVERLAP_ADDENDUM_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "PLAN_TH.md",
+    "canonical_path": "docs/plans/PLAN_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "README.md",
+    "canonical_path": "README.md",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "requirements.txt",
+    "canonical_path": "requirements.txt",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "results",
+    "canonical_path": "results",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "rf11_transfer_v11",
+    "canonical_path": "rf11_transfer_v11",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_group_mask_v10",
+    "canonical_path": "rf_group_mask_v10",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_inner_device_v4",
+    "canonical_path": "rf_inner_device_v4",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_leaf_v7",
+    "canonical_path": "rf_leaf_v7",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_LEAF_V7_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_LEAF_V7_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_masked_weights_v13",
+    "canonical_path": "rf_masked_weights_v13",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_max_features_v12",
+    "canonical_path": "rf_max_features_v12",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_multical_v5",
+    "canonical_path": "rf_multical_v5",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_pattern_v3",
+    "canonical_path": "rf_pattern_v3",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_PATTERN_V3_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_PATTERN_V3_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "rf_rotation_v6",
+    "canonical_path": "rf_rotation_v6",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "RF_ROTATION_V6_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/RF_ROTATION_V6_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "run_experiment.py",
+    "canonical_path": "run_experiment.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "run_multiclass_pilot.py",
+    "canonical_path": "run_multiclass_pilot.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "run_multidevice.py",
+    "canonical_path": "run_multidevice.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "run_multidevice_batch.py",
+    "canonical_path": "run_multidevice_batch.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "run_pilot.py",
+    "canonical_path": "run_pilot.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "run_smoke.py",
+    "canonical_path": "run_smoke.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "score_shift_v8",
+    "canonical_path": "score_shift_v8",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "split_plan.csv",
+    "canonical_path": "split_plan.csv",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "src",
+    "canonical_path": "src",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "TEAM_GUIDE_TH.md",
+    "canonical_path": "docs/getting_started/TEAM_GUIDE_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests",
+    "canonical_path": "tests",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_coverage_diagnostics_v14",
+    "canonical_path": "tests_coverage_diagnostics_v14",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_feature_diagnostics_v9",
+    "canonical_path": "tests_feature_diagnostics_v9",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_fit_device_comparison_v1",
+    "canonical_path": "tests_fit_device_comparison_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_measurements_4_6_v1",
+    "canonical_path": "tests_measurements_4_6_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_measurements_v1",
+    "canonical_path": "tests_measurements_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_multidevice_analysis_v1",
+    "canonical_path": "tests_multidevice_analysis_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_multidevice_batch_v1",
+    "canonical_path": "tests_multidevice_batch_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_multidevice_v1",
+    "canonical_path": "tests_multidevice_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf11_transfer_v11",
+    "canonical_path": "tests_rf11_transfer_v11",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_group_mask_v10",
+    "canonical_path": "tests_rf_group_mask_v10",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_inner_device_v4",
+    "canonical_path": "tests_rf_inner_device_v4",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_leaf_v7",
+    "canonical_path": "tests_rf_leaf_v7",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_masked_weights_v13",
+    "canonical_path": "tests_rf_masked_weights_v13",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_max_features_v12",
+    "canonical_path": "tests_rf_max_features_v12",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_multical_v5",
+    "canonical_path": "tests_rf_multical_v5",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_pattern_v3",
+    "canonical_path": "tests_rf_pattern_v3",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_rf_rotation_v6",
+    "canonical_path": "tests_rf_rotation_v6",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_score_shift_v8",
+    "canonical_path": "tests_score_shift_v8",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_threshold_transfer_v2",
+    "canonical_path": "tests_threshold_transfer_v2",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "tests_transfer_diagnostics_v1",
+    "canonical_path": "tests_transfer_diagnostics_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "threshold_transfer_v2",
+    "canonical_path": "threshold_transfer_v2",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "canonical_path": "docs/protocols/THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "TOPIC1_STATUS_TH.md",
+    "canonical_path": "docs/status/TOPIC1_STATUS_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  },
+  {
+    "original_path": "transfer_diagnostics_v1",
+    "canonical_path": "transfer_diagnostics_v1",
+    "kind": "directory",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "verify_pilot_artifacts.py",
+    "canonical_path": "verify_pilot_artifacts.py",
+    "kind": "file",
+    "moved_to_docs": false,
+    "legacy_runtime_path": false
+  },
+  {
+    "original_path": "WEBAPP_PLAN_TH.md",
+    "canonical_path": "docs/plans/WEBAPP_PLAN_TH.md",
+    "kind": "file",
+    "moved_to_docs": true,
+    "legacy_runtime_path": true
+  }
+]

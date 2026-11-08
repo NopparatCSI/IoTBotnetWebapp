@@ -1,0 +1,120 @@
+{
+  "report_kind": "static_draft_completeness_only_not_app_or_model_acceptance",
+  "date_local": "2026-10-29",
+  "timezone": "Asia/Bangkok",
+  "status": "passed_document_checks",
+  "backlog_tasks": 38,
+  "original_tasks_mapped": 28,
+  "traceability_additions_mapped": 12,
+  "acceptance_checks_mapped": 30,
+  "dependency_graph_acyclic": true,
+  "issues": [],
+  "missing_local_links": [],
+  "markdown_table_issues": [],
+  "json_examples_parsed": 3,
+  "effort_person_days": {
+    "min": 170,
+    "max": 299
+  },
+  "phase_effort": [
+    {
+      "phase": "P0",
+      "max": 19,
+      "min": 11,
+      "tasks": 4
+    },
+    {
+      "phase": "P1",
+      "max": 103,
+      "min": 62,
+      "tasks": 16
+    },
+    {
+      "phase": "P2",
+      "max": 54,
+      "min": 28,
+      "tasks": 5
+    },
+    {
+      "phase": "P3",
+      "max": 63,
+      "min": 36,
+      "tasks": 7
+    },
+    {
+      "phase": "P4",
+      "max": 20,
+      "min": 12,
+      "tasks": 2
+    },
+    {
+      "phase": "P4-preparation",
+      "max": 6,
+      "min": 3,
+      "tasks": 1
+    },
+    {
+      "phase": "P5",
+      "max": 34,
+      "min": 18,
+      "tasks": 3
+    }
+  ],
+  "zip_sha256": "a2a0e7f586765fa7d73ac971b0d3bd5704c35fd819860e29fa29c4d4a96b33fc",
+  "zip_files_verified": 60,
+  "zip_disk_mismatches": [],
+  "blueprint_manifest_entries": 59,
+  "blueprint_manifest_mismatches": [],
+  "source_snapshots": [
+    {
+      "path": "D:\\ProjectFinal4Y\\docs\\WEBAPP_MASTER_PLAN_TH_2026-10-29.md",
+      "sha256": "f16ec55015cc4e276a25c57293634b2a072d114f2eecf66d744bd0cdd28df320"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\docs\\WEBAPP_PLAN_TRACEABILITY_TH_2026-10-29.md",
+      "sha256": "397827b963517fb3e8132c667374cc44aa64980c91e5c3a5d824eac8b3effdc0"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\backend\\app.py",
+      "sha256": "5050529da477896154c24d9d7a4ef9920ff1375a2b17f0c500bb7528c918a39e"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\src\\iot_botnet\\inference.py",
+      "sha256": "458ada5a1b2d3cc62125e7d80572538f41804321c75723b58f18f2ed3f64f0f5"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\frontend\\src\\main.tsx",
+      "sha256": "fa758b6d32f26b81fe7c437c5011722049657a951bcb3442d50c704612d7fbad"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\frontend\\package.json",
+      "sha256": "9de7ffe3c8a648a16d63d74a3ab81074ee958d41877094d9485eb534d6510371"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\deployment\\Dockerfile",
+      "sha256": "abdfa72d1ddc46191dfaaa255a28a83d3d90b6cd95603041b10a5b437dee0b6d"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y\\deployment\\compose.yaml",
+      "sha256": "b865d47d93914f883c3bf180d5520a11b543fd6e59ebc6812a0b6c538ad2b1c6"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\docs\\plans\\WEBAPP_PLAN_TH.md",
+      "sha256": "ffab2b3457edb7dd90ee039aeb91eb9c179067d0114cf42f21e35cb1ab53526e"
+    },
+    {
+      "path": "D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\models\\research_reference\\CURRENT_RESEARCH_REFERENCE.json",
+      "sha256": "ac2205cd9d3f0eec40fd994e6686a4e65f047aefcc54ec117511dca703ae3c2d"
+    }
+  ],
+  "git_status_legacy": "not_verified_dubious_ownership_no_git_configuration_changed",
+  "git_status_target": "not_a_git_repository_at_checked_path",
+  "required_documents_missing": [],
+  "inference_run_this_review": false,
+  "contract_tests_run_this_review": false,
+  "full_openapi_validator_run_this_review": false,
+  "application_or_sensor_started": false,
+  "models_or_thresholds_or_active_bundle_changed": false,
+  "source_code_or_dependencies_changed": false,
+  "new_files_scope": "docs/plans/webapp_dev_review_2026-10-29 only"
+}

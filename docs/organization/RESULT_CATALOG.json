@@ -1,0 +1,322 @@
+[
+  {
+    "folder": "results/coverage_diagnostics_v14",
+    "category": "เริ่มจากผลที่เกี่ยวกับรุ่นอ้างอิงล่าสุด",
+    "start": "results/coverage_diagnostics_v14/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf11_transfer_v11",
+    "category": "เริ่มจากผลที่เกี่ยวกับรุ่นอ้างอิงล่าสุด",
+    "start": "results/rf11_transfer_v11/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_group_mask_v10",
+    "category": "เริ่มจากผลที่เกี่ยวกับรุ่นอ้างอิงล่าสุด",
+    "start": "results/rf_group_mask_v10/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_masked_weights_v13",
+    "category": "เริ่มจากผลที่เกี่ยวกับรุ่นอ้างอิงล่าสุด",
+    "start": "results/rf_masked_weights_v13/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_max_features_v12",
+    "category": "เริ่มจากผลที่เกี่ยวกับรุ่นอ้างอิงล่าสุด",
+    "start": "results/rf_max_features_v12/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/benchmark_binary_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": "results/benchmark_binary_v1/RUN_STATUS_TH.md"
+  },
+  {
+    "folder": "results/benchmark_multidevice_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/benchmark_preparation_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/multidevice_batch_preparation_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/multidevice_batch_work_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/multidevice_implementation_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": "results/multidevice_implementation_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/multidevice_preparation_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/pilot_binary_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/pilot_multiclass_preparation_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/pilot_multiclass_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": "results/pilot_multiclass_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/pilot_multidevice_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": "results/pilot_multidevice_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/smoke_v1",
+    "category": "Baseline Pilot benchmark และการเตรียมระบบ",
+    "start": null
+  },
+  {
+    "folder": "results/development_diagnostics_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": null
+  },
+  {
+    "folder": "results/development_precision_threshold_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/development_precision_threshold_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/hhjit_provenance_multidevice_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/hhjit_provenance_multidevice_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/model_assessment_20261025_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/model_assessment_20261025_v1/REPORT_MANIFEST.json"
+  },
+  {
+    "folder": "results/multidevice_development_analysis_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/multidevice_development_analysis_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/multidevice_measurements_4_6_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/multidevice_measurements_4_6_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/multidevice_measurements_v1",
+    "category": "การวัดผลและวิเคราะห์สาเหตุ",
+    "start": "results/multidevice_measurements_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/feature_diagnostics_v9",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/feature_diagnostics_v9/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/fit_device_comparison_v1",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/fit_device_comparison_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_inner_device_v4",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/rf_inner_device_v4/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_leaf_v7",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/rf_leaf_v7/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_multical_v5",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/rf_multical_v5/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_pattern_v3",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/rf_pattern_v3/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/rf_rotation_v6",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/rf_rotation_v6/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/score_shift_v8",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/score_shift_v8/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/threshold_transfer_diagnostics_v1",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/threshold_transfer_diagnostics_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/threshold_transfer_v2",
+    "category": "การปรับปรุงและวินิจฉัยย้อนหลัง",
+    "start": "results/threshold_transfer_v2/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/archived_numeric_cache_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/audit_new_dataset_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/audit_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/cache_archives_v2",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/duplicate_example_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": "results/duplicate_example_v1/EXAMPLE_TH.md"
+  },
+  {
+    "folder": "results/duplicate_extent_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": "results/duplicate_extent_v1/DUPLICATE_EXTENT_TH.md"
+  },
+  {
+    "folder": "results/new_dataset_recheck_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": "results/new_dataset_recheck_v1/RECHECK_TH.md"
+  },
+  {
+    "folder": "results/splits_v1",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/splits_v2",
+    "category": "ข้อมูลต้นทาง provenance การแบ่งข้อมูล และarchive",
+    "start": null
+  },
+  {
+    "folder": "results/benchmark_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/feature_diagnostics_v9_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/fit_device_comparison_v1_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/measurements_1_3_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/measurements_4_6_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/multiclass_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/multidevice_batch_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": "results/multidevice_batch_checks_v1/SUMMARY_SIMPLE_TH.md"
+  },
+  {
+    "folder": "results/multidevice_pilot_checks_v1",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf11_transfer_v11_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_group_mask_v10_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_inner_device_v4_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_leaf_v7_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_masked_weights_v13_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_max_features_v12_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_multical_v5_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_pattern_v3_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/rf_rotation_v6_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/score_shift_v8_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/test_tmp",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/threshold_transfer_diagnostics_v1_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  },
+  {
+    "folder": "results/threshold_transfer_v2_checks",
+    "category": "หลักฐานตรวจรับและไฟล์ตรวจโปรแกรม",
+    "start": null
+  }
+]

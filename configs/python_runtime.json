@@ -1,0 +1,19 @@
+{
+  "status": "PROJECT_LOCAL_RUNTIME_VERIFIED",
+  "interpreter": ".venv/python.exe",
+  "project_launcher": "ml.cmd",
+  "python_launcher": "ml-python.cmd",
+  "python": "3.11.15",
+  "ML_module_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "torch": "2.11.0+cpu",
+    "joblib": "1.5.3",
+    "pip": "26.0.1"
+  },
+  "lock": "configs/requirements-ml-local.lock.txt",
+  "evidence": "deliverables/python_env_2026-11-06_v1",
+  "source": "Offline independent-copy snapshot of existing environment; no package upgrades or downloads",
+  "global_PATH_or_default_interpreter_changed": false
+}

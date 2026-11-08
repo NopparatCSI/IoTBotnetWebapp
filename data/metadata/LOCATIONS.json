@@ -1,0 +1,7 @@
+{
+  "raw_supplied_directory": "DatasetsIoTBotnet",
+  "audited_extracted_directory": "results/new_dataset_recheck_v1/extracted_dataset",
+  "feature_schema": "results/multidevice_preparation_v1/feature_schema.json",
+  "row_manifests": "results/multidevice_preparation_v1/rows",
+  "raw_and_sealed_results_moved": false
+}

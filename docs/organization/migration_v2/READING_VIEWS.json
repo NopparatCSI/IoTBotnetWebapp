@@ -1,0 +1,956 @@
+[
+  {
+    "original_path": "BENCHMARK_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/BENCHMARK_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/BENCHMARK_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "4c074911c74f1d3627846af8218a6c6f93d9fd73de000d71cf2432fdfe46d796",
+    "published_sha256": "f314f0d77c7e18387cad6b02040b665377d26463a3a24dc5259517e18434cd9c",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "BUILD_STATUS_TH.md",
+    "source_path": "docs/status/BUILD_STATUS_TH.md",
+    "published_path": "docs/reading/status/BUILD_STATUS_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "5293f40e859f0243c7ee4c5c20f5e406fa9236140f0139fc10c14b4aac89b121",
+    "published_sha256": "ac1eb0f8f838528dcfd840682d3a19d06cdd0802a004932ea2dd628394c87833",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/COVERAGE_DIAGNOSTICS_V14_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "95f28835d4d1e143fb409b5ea80e866cc202a37f5dc86111dbbe177157ff0e82",
+    "published_sha256": "3f75a143252eee732707283432e224b7150abd1f8f0e7d51017c44e45af4b6c9",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/DEVELOPMENT_PRECISION_THRESHOLD_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "49dd542efb22bdfc18dd4cc29cdc49fe176374bff13c9cb2c9e638d388feb3b6",
+    "published_sha256": "7075fce91c92785d30abc0a0ce0c45073a1e908e830a86b5d26df4137b439841",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/FEATURE_DIAGNOSTICS_V9_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "6eda1024cbe94764669b6d2cac5fca02cf409ca161c378c673b9ef2d5a3c8797",
+    "published_sha256": "3e5cf16301196289920cd66cdfcdc1afe30b6778398447835d9c4220512ec8e6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/FIT_DEVICE_COMPARISON_V1_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "903a411812844c74e273ff61287ed53f1c033be29c91a6754b86da9d0c2c0fe0",
+    "published_sha256": "530efa3dfa8335e2f15f88f6b6d7d7d34f4f1f1e5510776176f2dce45cf64daf",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "IMPLEMENTATION_CHECKLIST.md",
+    "source_path": "docs/status/IMPLEMENTATION_CHECKLIST.md",
+    "published_path": "docs/reading/status/IMPLEMENTATION_CHECKLIST.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "637d35190be3518ae8f42ff5457f5fdd4762a15ebfa8b402849f1ad8e1ca0ef8",
+    "published_sha256": "920ed22ec12643a115009c904f1c1e1233dcf1c573454f667e564806adbcc225",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "640246d5ee8f3d07a1ebc0558fc2b8d26c93520134dff22e2da5540889dd421f",
+    "published_sha256": "3af5ad8643fe78844273a51808dabb805dff76169ccc5bc57c87ff98c6f8a400",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/MEASUREMENTS_4_6_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "a6aa7dd2b1a1472e91c3dee014cc5c1a2f025bef59b07ccc1ab0fe659bc638fa",
+    "published_sha256": "bd8493a4b95f3f1b86ae5d2059a8b71d18429f0c831c0dc9ec510ed2d6102b92",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MODEL_ASSESSMENT_TH.md",
+    "source_path": "docs/history/MODEL_ASSESSMENT_TH.md",
+    "published_path": "docs/reading/history/MODEL_ASSESSMENT_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "b5e0a5207ece84d03457eae3300463fde4cc9e80ce8032fe0700997e11400127",
+    "published_sha256": "9fd6cec7cc578c4057ee29e870c5f54b3a572cdd9b13cfe1ef34c52b68ec15c8",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/MULTICLASS_PILOT_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "39eb09d11f7434ff1f33f499fda8241136aa832adc0409b9f92156efd619ead3",
+    "published_sha256": "819b0fe15044e69e24a58002761cd050b553dbbeb03e90be4b36ef58a45d293b",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MULTICLASS_PLAN_TH.md",
+    "source_path": "docs/plans/MULTICLASS_PLAN_TH.md",
+    "published_path": "docs/reading/plans/MULTICLASS_PLAN_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "e53c0b2bdda63646eaf9c1f82c99f9cf2f7c60bac74ac65c4f9b7a55d320c54f",
+    "published_sha256": "8dae582108c6f54c6cad6941224cbfc1faf4245b70ba2aa77aa7234bf78cb7b1",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/MULTIDEVICE_BATCH_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "4b2773733826d792254ced901d8f31148209205eeef7f39a8877601666c9473d",
+    "published_sha256": "8d7187361baad8a2ea7435e1ec73327b3ebd34f158029eab48eee9017000af08",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "source_path": "docs/plans/MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "published_path": "docs/reading/plans/MULTIDEVICE_CALIBRATION_PLAN_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "1de88d8348f6213d6296f711239699154728f4bb54c97a3b5e1ee56f43fd20ed",
+    "published_sha256": "5bb33058d69318ba893fb945b5c990de4d1cee59370118e6b3596d19423c2994",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/MULTIDEVICE_IMPLEMENTATION_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "b31e1aa4cf312485eeb389e02da85eb6f8399c5c52d1d68481e2fda464bf7f88",
+    "published_sha256": "21430e2b431a89bb7975f9470900ced856082cadc305b2db8d3393f919ae727e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "NEXT_STEP_AFTER_V12_TH.md",
+    "source_path": "docs/history/NEXT_STEP_AFTER_V12_TH.md",
+    "published_path": "docs/reading/history/NEXT_STEP_AFTER_V12_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "0a92557f51f434d26c3030f72bd4ffe53a1bf599607b088283c34afeb6692d65",
+    "published_sha256": "2d98d71dd7b24da488e08ee29d99ea4fb0bade0c515b927566a44ba994164198",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "PILOT_OVERLAP_ADDENDUM_TH.md",
+    "source_path": "docs/plans/PILOT_OVERLAP_ADDENDUM_TH.md",
+    "published_path": "docs/reading/plans/PILOT_OVERLAP_ADDENDUM_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "fbe3c0d19d81b58019ad59eeb824a3389e62df3c5e5522e5452fa1c7462dcc05",
+    "published_sha256": "404eaa9362f93068c56bc54ff3c73d29a730e63dc179a7b558ed0b1800339f6c",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "PLAN_TH.md",
+    "source_path": "docs/plans/PLAN_TH.md",
+    "published_path": "docs/reading/plans/PLAN_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "4cb592f6b71a81a615217d1decc0bff907dca56d0e4bfc555aca05cce7a9c029",
+    "published_sha256": "8a501c5f650dcdf63cb5256061644207fca7067154f47f89861b82918012818e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF11_TRANSFER_V11_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "768541c0f440ccb3851ef89ec2fc28327899706b7ee66dd95bb971f3df40c65b",
+    "published_sha256": "bb249334cb5e6d885f57d0dd14c4457376d5bfef6ce2e1b0e5aabe8249f008d0",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_GROUP_MASK_V10_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "068eea83dd8600e6a235f11031b3db44867ef35933208b7c80ae222f633dd4a8",
+    "published_sha256": "e7989760d08050caba361e45615d65cfeaf2d5a2bd0f3af524b83bb1a32ce4c6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_INNER_DEVICE_V4_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "481184235be94b7a14094888e4946db8260877a8c2fb6b87f904d21c447c6bb6",
+    "published_sha256": "3f2e7a1142564cfc78cdd2db98c18ed46b9b7bf8c9ea4003a5e3f3dd5078abde",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_LEAF_V7_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_LEAF_V7_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_LEAF_V7_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "6a89a720e186ac6a671e69286e2d217db4a975cd2d4ea52e56b30631b6ad69ea",
+    "published_sha256": "5a05a99935f6f52de6982e416f95bff0d3c42e39c959c6e5feba603dce8a0e6d",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_MASKED_WEIGHTS_V13_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "1692b6353ae4b55bc2560e900ee14fd2422d740cac252f3f5ff1a16e1cf20ee3",
+    "published_sha256": "b850613a387e0040b385df3d602f0da793098f8d285d1f02f5cd86289b8fd3db",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_MAX_FEATURES_V12_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "0d2be608e814d9670e7f7e0159d9316c51e0a4c21735ed64fddd55079b8f2937",
+    "published_sha256": "bb9c8bafa5fc3be4dae0f954fd1f83c6ec388569a289d843a5f4ceb4fa659b28",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_MULTICAL_V5_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "300455bda170e96c846cf508ef2d1af4dd46447c853d6ac79e2aa25a260b2c8b",
+    "published_sha256": "9d088a5894a6f9293a0edd01f3d6ceff3ee4fe99cbc64cf86498d717bfcef605",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_PATTERN_V3_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_PATTERN_V3_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_PATTERN_V3_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "0ad7358eea88848ea5e564add5727bfca38f638976e81d74cc52e5dca2197c00",
+    "published_sha256": "1700e4b50f2e8579a15fecb3a11113064c33f6b95d07fe24e81e14056052e139",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "RF_ROTATION_V6_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/RF_ROTATION_V6_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/RF_ROTATION_V6_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "48fdc6a4778f2a5987fa15d43083448e70a0f9549149bf78b9ecec2cab0dbaee",
+    "published_sha256": "b3424d7b3d56fdc1df2f51e88f352941041a8ab0d33f1ace6733c28c9791e7ff",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/SCORE_SHIFT_V8_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "abefc0e895d261166c226e5ab23927c158903e5c6b42034a8963c693c963f2b3",
+    "published_sha256": "2fbdf604596ef2e93ec8088997fd506b307d6a21544cc7b4cd3d4692f1b7f95a",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/THRESHOLD_TRANSFER_DIAGNOSTIC_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "e70601ddca7c6ab4fdad93f53afcf3397a7247a90760bb6258bfce5907b74ef8",
+    "published_sha256": "8ea7ebc6d22175ca141a47a60e4905b4dfb3199bb0d3f7053decace9b85fc15a",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "source_path": "docs/protocols/THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "published_path": "docs/reading/protocols/THRESHOLD_TRANSFER_V2_PROTOCOL_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "4adc5542eff6e1473f4eadac6ca4d1e9b4eb879cfe3a8f430a8fc4b7df9f4e6d",
+    "published_sha256": "95347e81022228ab4ddbd22d41e1b544978fc667d3c26a16b35f563a23cdf4e6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "TOPIC1_STATUS_TH.md",
+    "source_path": "docs/status/TOPIC1_STATUS_TH.md",
+    "published_path": "docs/reading/status/TOPIC1_STATUS_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "2a67675baac077448a15d514705cd4f38c9642639da676724e3341a148850df6",
+    "published_sha256": "e492051a2169bec6d7f7bb732b669dfeb9b63e8c1b8c37a0aefe530ec5dc93e0",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "WEBAPP_PLAN_TH.md",
+    "source_path": "docs/plans/WEBAPP_PLAN_TH.md",
+    "published_path": "docs/reading/plans/WEBAPP_PLAN_TH.md",
+    "kind": "relocated_root_document",
+    "source_sha256": "ffab2b3457edb7dd90ee039aeb91eb9c179067d0114cf42f21e35cb1ab53526e",
+    "published_sha256": "0e2c6d25051413cf73fddd06c5ebbd5b3d1d217e2f5c1bc2047a78d7b0c80f90",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/INDEX_TH.md",
+    "source_path": "results/INDEX_TH.md",
+    "published_path": "docs/reports/INDEX_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "999350d740068259431cf420ee7b8b85a8dbe48eb15267e14899208ebb61f950",
+    "published_sha256": "fff3cc19fce35fe8d5c4f0600dd4a6247dcb0bb44b2adb8e73cd8fd2eb0ce9c0",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/archived_numeric_cache_v1/README_TH.md",
+    "source_path": "results/archived_numeric_cache_v1/README_TH.md",
+    "published_path": "docs/reports/archived_numeric_cache_v1/README_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9bd1d477621964d388c4dd0eaf0e4e27098103314ee856e040e70a70034ec48c",
+    "published_sha256": "5419347193452085fbf9b8f2185539fdb934c30f7c31a1d3f69bc59b9b70328b",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/benchmark_binary_v1/RUN_STATUS_TH.md",
+    "source_path": "results/benchmark_binary_v1/RUN_STATUS_TH.md",
+    "published_path": "docs/reports/benchmark_binary_v1/RUN_STATUS_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9bee18c5da05850b68fa42cc4dd00456df69e4a256c117471a2a42f646733ecd",
+    "published_sha256": "1271476261d8f64391725de18a8108a4eb10b2cf76d93d02112d6b45afe7f543",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/benchmark_binary_v1/summary/BENCHMARK_REPORT_TH.md",
+    "source_path": "results/benchmark_binary_v1/summary/BENCHMARK_REPORT_TH.md",
+    "published_path": "docs/reports/benchmark_binary_v1/summary/BENCHMARK_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "2cd98bd2ff7a81c1a97491c3ac017b6d3623f5f4fe40559e927e96dcbb2111ae",
+    "published_sha256": "5b3268e27f660303bdc0b335c363d26727ee1ed8af4c24e24f765588d4b39184",
+    "table_separator_format_adjustments": 1
+  },
+  {
+    "original_path": "results/benchmark_binary_v1/summary/report.md",
+    "source_path": "results/benchmark_binary_v1/summary/report.md",
+    "published_path": "docs/reports/benchmark_binary_v1/summary/report.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9f1dc7e527f173f1ecc163c95f6d652c3ec8b1293194ffbf546f846493946103",
+    "published_sha256": "e76dc00b55ccc642957d21273ea300116b23b3de334ddb3f3979d4a22e73f9f7",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/benchmark_checks_v1/PREPARATION_REPORT_TH.md",
+    "source_path": "results/benchmark_checks_v1/PREPARATION_REPORT_TH.md",
+    "published_path": "docs/reports/benchmark_checks_v1/PREPARATION_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "b21ecf0d3dd1c30743ce51460553f69b90a8c96c8974308d49cdd16e8a61ed41",
+    "published_sha256": "c3e1ee99e63d19e00245ddb3489d2f83cfa11f216051cf1adb2b9af2cf1e7abc",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/benchmark_multidevice_v1/summary/SUMMARY_TH.md",
+    "source_path": "results/benchmark_multidevice_v1/summary/SUMMARY_TH.md",
+    "published_path": "docs/reports/benchmark_multidevice_v1/summary/SUMMARY_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9afb1c318114a199d58d32208cb28f57bfab8eb8a79227d3825719c5a7dd84f8",
+    "published_sha256": "242c8b8d45dc8479205c557ad966ed8f2a8ec8730fb04025ba5a8dd4cf055f09",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/cache_archives_v2/README_TH.md",
+    "source_path": "results/cache_archives_v2/README_TH.md",
+    "published_path": "docs/reports/cache_archives_v2/README_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "612d07e311f6e0c21fe4b466aacf7e80a728fe506574c5f158416383c977e4a7",
+    "published_sha256": "114679c76a358196fe6274e44813902a12456c4c2ddc80d45b446c38cf4b6f05",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/coverage_diagnostics_v14/COVERAGE_REPORT_TH.md",
+    "source_path": "results/coverage_diagnostics_v14/COVERAGE_REPORT_TH.md",
+    "published_path": "docs/reports/coverage_diagnostics_v14/COVERAGE_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "42f842f23b9c6a38ef4096bbfa8b080aca9c17b6b2cfbac0edd8c60dbcd7d324",
+    "published_sha256": "2b295de3dca4efbf40dea9150d8360e55cef08ca410e287a3184e63ae4d5bae8",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/coverage_diagnostics_v14/NEXT_STEP_PROPOSAL_TH.md",
+    "source_path": "results/coverage_diagnostics_v14/NEXT_STEP_PROPOSAL_TH.md",
+    "published_path": "docs/reports/coverage_diagnostics_v14/NEXT_STEP_PROPOSAL_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "b0b9adbae8a8ac4a718015d2cd52f19a88f63389026600ee00a675a1ed0da8d0",
+    "published_sha256": "3e350a8cb3753505ba84e9e366ae0b3954b4c5cf20f65611050d243bdb6d690e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/coverage_diagnostics_v14/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/coverage_diagnostics_v14/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/coverage_diagnostics_v14/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "d9a81ed4e5c0e933c87d5ecb820b5781ffd7916b26c2e015af2cb94dacd9d086",
+    "published_sha256": "a7599d377a3ce9c0830ec1d8f86c1e4a1445dadbf9af8cf34cf5780d08c013a3",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/development_diagnostics_v1/DIAGNOSTIC_REPORT_TH.md",
+    "source_path": "results/development_diagnostics_v1/DIAGNOSTIC_REPORT_TH.md",
+    "published_path": "docs/reports/development_diagnostics_v1/DIAGNOSTIC_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "42ce3df0d0e2651202aaf9529e4ce4d32fbf9accc16ddd89df9ba095b0c60806",
+    "published_sha256": "fdc044df81f207759378103b1397645fbd53ca679cf4f2188a893f57efc781d9",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/development_precision_threshold_v1/DEVELOPMENT_REPORT_TH.md",
+    "source_path": "results/development_precision_threshold_v1/DEVELOPMENT_REPORT_TH.md",
+    "published_path": "docs/reports/development_precision_threshold_v1/DEVELOPMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "fbff8a2575a9807fea2570e254ffd5fe3d2daa6da3be66cd2ba157a1549ff397",
+    "published_sha256": "6a6d304035da86e9a3f1d4a4655c5e79223f91489f5112a16499d2c0bc6482bc",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/development_precision_threshold_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/development_precision_threshold_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/development_precision_threshold_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "b8a88b7268dc9254084fab365fa6fcf260babcf9e876e34af2774873a8c555a7",
+    "published_sha256": "aa1419e6fb5569be7431e41fed49d3e2ca4bc08d193efe31a4f61110e3789ab0",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/duplicate_example_v1/EXAMPLE_TH.md",
+    "source_path": "results/duplicate_example_v1/EXAMPLE_TH.md",
+    "published_path": "docs/reports/duplicate_example_v1/EXAMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9985d60f57034c8b16a6523cb6ff0d714b43aca616efe4516b874c4b5be8fcfc",
+    "published_sha256": "5354485d14fad8c17c6e7af60615cbe57e9fb3461872f3773b2d9c3f80cd44e8",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/duplicate_extent_v1/DUPLICATE_EXTENT_TH.md",
+    "source_path": "results/duplicate_extent_v1/DUPLICATE_EXTENT_TH.md",
+    "published_path": "docs/reports/duplicate_extent_v1/DUPLICATE_EXTENT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "1ce8b2d39ac7b2bffb8f27b771bee6d27cd9e71181cf3bc18621ae098c757727",
+    "published_sha256": "9dcfc2b2f2e56e430fb68e049385797ddc7c48ec6c8f3495d44fe2718d19ebe3",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/feature_diagnostics_v9/FEATURE_REPORT_TH.md",
+    "source_path": "results/feature_diagnostics_v9/FEATURE_REPORT_TH.md",
+    "published_path": "docs/reports/feature_diagnostics_v9/FEATURE_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "e463110b6b129662680385bab193cf44c04fb1256519045203b7bcb29683a1f0",
+    "published_sha256": "6889b3cb934edae06827f710b2e9d73ea1a607a46a06a35b539fd7de0678c877",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/feature_diagnostics_v9/NEXT_EXPERIMENT_PROPOSAL_TH.md",
+    "source_path": "results/feature_diagnostics_v9/NEXT_EXPERIMENT_PROPOSAL_TH.md",
+    "published_path": "docs/reports/feature_diagnostics_v9/NEXT_EXPERIMENT_PROPOSAL_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "5875a5c446a24d2f0cbbfe77bcafff3cd587f6aeb0c1699d1ffd8a08d61601b1",
+    "published_sha256": "b526664bfd4d753b8be279d63bee1d9833dd47ff4c45186215179cff6feaf87d",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/feature_diagnostics_v9/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/feature_diagnostics_v9/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/feature_diagnostics_v9/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "f420dc8bb67977aabf93341848dbd269cbc7053a30c318acc34278d857b1418a",
+    "published_sha256": "a4d03a79704300ceb2e11102e497a6478917ea53bbfea44f2e085ef41774524f",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/fit_device_comparison_v1/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/fit_device_comparison_v1/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/fit_device_comparison_v1/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "a1a670755098246c1688985032d1fd8dc76b20dba75f4b871431819b2963cc75",
+    "published_sha256": "cb84a3edc9820325cc64c5759656d81c8cd114b325d451d4ff28f4125c191ca2",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/fit_device_comparison_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/fit_device_comparison_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/fit_device_comparison_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "ac06f532ad03411f5944b8bb7e50c1a4b79d1d9125dc040b891209f54a04f12b",
+    "published_sha256": "35abefff978f027b2756be3d8d0e4f54f9c7ba3c838c6892a87979a661b329a5",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/hhjit_provenance_multidevice_v1/PREPARATION_REPORT_TH.md",
+    "source_path": "results/hhjit_provenance_multidevice_v1/PREPARATION_REPORT_TH.md",
+    "published_path": "docs/reports/hhjit_provenance_multidevice_v1/PREPARATION_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "7af0fac589957c36b4436e346017246e766b5a1d296432a14f8d6f3f31978018",
+    "published_sha256": "793eec151cecf2e5f9d7bfcd6a8593fb9a19f004923f4b357df6f870960bafc6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/hhjit_provenance_multidevice_v1/PROVENANCE_REPORT_TH.md",
+    "source_path": "results/hhjit_provenance_multidevice_v1/PROVENANCE_REPORT_TH.md",
+    "published_path": "docs/reports/hhjit_provenance_multidevice_v1/PROVENANCE_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "16443f0042479c0121bd4ea10e7bb8b87763d3081f1dd84b69492e62e65b2a52",
+    "published_sha256": "9470586b4a481f4b9502f7bb88e230204693702c9efe5c622dacbaf4e16979f6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/hhjit_provenance_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/hhjit_provenance_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/hhjit_provenance_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "a456ac931433120e9022a7bbbd8ff78e8a59cc4b940fb5e03aa2b66b1e7c90b6",
+    "published_sha256": "6c77c1498260cbd27eb897d1d74d43b5dada525069e5ec56a23311475b8393b3",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_batch_checks_v1/BATCH_READINESS_REPORT_TH.md",
+    "source_path": "results/multidevice_batch_checks_v1/BATCH_READINESS_REPORT_TH.md",
+    "published_path": "docs/reports/multidevice_batch_checks_v1/BATCH_READINESS_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "32a6a652bcc35d2740759b6f775a72a1652c804a37b5dc142eb729446ff8c3d3",
+    "published_sha256": "bbadb566313fc2403fab2095a9e9aa4b91d78d083a10da4af5059cf3f4f0667e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_batch_checks_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/multidevice_batch_checks_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/multidevice_batch_checks_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "be0026c5abefbda432df5fdf6a9c7c5a5c73898d291519122f323c26228488bb",
+    "published_sha256": "7f52affd6c029ecb3b663f98eb2357e0ac3d2878613700e4b1265a3516f56deb",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_development_analysis_v1/ANALYSIS_SPEC_TH.md",
+    "source_path": "results/multidevice_development_analysis_v1/ANALYSIS_SPEC_TH.md",
+    "published_path": "docs/reports/multidevice_development_analysis_v1/ANALYSIS_SPEC_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "4d719c5320810d1edf99c365b76b88d0efa01a4345ec9f4076db5ad3fea5325f",
+    "published_sha256": "289c693bcf85b0527dc6df764e9efc510fff86f0e5d6307cffb647fb1a9e995f",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_development_analysis_v1/DEVELOPMENT_REPORT_TH.md",
+    "source_path": "results/multidevice_development_analysis_v1/DEVELOPMENT_REPORT_TH.md",
+    "published_path": "docs/reports/multidevice_development_analysis_v1/DEVELOPMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9edcae27ac1634e792b5e8278c40701cf5eaa1f9791d75292638d3390b566028",
+    "published_sha256": "21f923093a57054f854fd2833c007a0e7ba78464e376582be73c534cfbf7252f",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_development_analysis_v1/RUN_NOTES.md",
+    "source_path": "results/multidevice_development_analysis_v1/RUN_NOTES.md",
+    "published_path": "docs/reports/multidevice_development_analysis_v1/RUN_NOTES.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "6295fb8ff3009604f0fca6cb6b473f41d65787291acac63b5b32b58151d4d576",
+    "published_sha256": "069457080db766ed239cdc5d252f014e9e6a6b46a7547f1b6efe5c868c6f3102",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_development_analysis_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/multidevice_development_analysis_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/multidevice_development_analysis_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "6a82925da174b6c3e99f841bd814060b44960d587ba696afd3ddadb57fbb34be",
+    "published_sha256": "3797a925971c53e6d46ae6cb3d76c7b1c5cbb2c4ae35b736472b0920a68d739b",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_implementation_v1/IMPLEMENTATION_REPORT_TH.md",
+    "source_path": "results/multidevice_implementation_v1/IMPLEMENTATION_REPORT_TH.md",
+    "published_path": "docs/reports/multidevice_implementation_v1/IMPLEMENTATION_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "020ff5a741e8c5f57a3de264ab3ba4f6b6d257bfcd0317445643e281a779ce4f",
+    "published_sha256": "208ac6c0a392ef0e417d02e9c6cbfab1e6d608ec176102f6b23497c61eeb857d",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_implementation_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/multidevice_implementation_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/multidevice_implementation_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "d3e4f69bba0db88ad589e609c1e804491ed9dffbe5a2243157026333d93e3701",
+    "published_sha256": "eb36252a101ded32767d8ee58af924e843b1bebb9f77ad3c90c11c7dad0ca7b4",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_measurements_4_6_v1/MEASUREMENTS_REPORT_TH.md",
+    "source_path": "results/multidevice_measurements_4_6_v1/MEASUREMENTS_REPORT_TH.md",
+    "published_path": "docs/reports/multidevice_measurements_4_6_v1/MEASUREMENTS_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "47a538a758a3c1a60d074b660ddd64486d26a35961563cb201fe7dbe0683e571",
+    "published_sha256": "7bad4bc1766961fd821c3342b4910670f6316c21256c1bfd520a4721fb7cc8bd",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_measurements_4_6_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/multidevice_measurements_4_6_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/multidevice_measurements_4_6_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "cfbd8e3ab74332631d6d3ef8688c51151b526bb639f4cb31249e62d385a17913",
+    "published_sha256": "4a0b33d4e8905209c226fe46755d093349ddeca64f32994e82a839bb8bf81d2a",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_measurements_v1/MEASUREMENTS_REPORT_TH.md",
+    "source_path": "results/multidevice_measurements_v1/MEASUREMENTS_REPORT_TH.md",
+    "published_path": "docs/reports/multidevice_measurements_v1/MEASUREMENTS_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "e4e391be8ae93adf4229c9ea7075d3b0fcff060d374bef608dd21f2a33ed0fc8",
+    "published_sha256": "7bc0c8b3969a79db1ae3e92102b5286d50270ea947ed7aefd4b60e02913aadd7",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_measurements_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/multidevice_measurements_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/multidevice_measurements_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "35cc3024a7bbd3e6e39d8f2cac634ee89c64cd3f2d5e3abeb2eb59203ff67350",
+    "published_sha256": "fe3aa798c0770779755be76cd3f230bd3c7b7f6718a0e9fddf41f3bfbbb342d8",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/multidevice_measurements_v1/source_snapshot_repair_001/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "source_path": "results/multidevice_measurements_v1/source_snapshot_repair_001/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "published_path": "docs/reports/multidevice_measurements_v1/source_snapshot_repair_001/MEASUREMENTS_1_3_PROTOCOL_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "640246d5ee8f3d07a1ebc0558fc2b8d26c93520134dff22e2da5540889dd421f",
+    "published_sha256": "f0c93d5f4e680ba47a6c2ac0311558d3fd971e29b8e1ed1ebc2a5531e98679fd",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/new_dataset_recheck_v1/RECHECK_TH.md",
+    "source_path": "results/new_dataset_recheck_v1/RECHECK_TH.md",
+    "published_path": "docs/reports/new_dataset_recheck_v1/RECHECK_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "8ef358de2d7b9ebf7745ec742cf0e5bad415e9142e42a5ba88c410bdb6e87327",
+    "published_sha256": "2b9b8d6ed2fd37aea047f01767e5bf785ebd57d5c5c6ab1f347d54358a5d3bd6",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/pilot_binary_v1/PILOT_REPORT_TH.md",
+    "source_path": "results/pilot_binary_v1/PILOT_REPORT_TH.md",
+    "published_path": "docs/reports/pilot_binary_v1/PILOT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "7fcd283304d8e8739bb9a8b6f847777a73fd9c35d4ba0bacc10b959181b0922e",
+    "published_sha256": "2a45bbf9c8a96069f33a29ee5aa556661d33dc9e25e6b99f8385bbd38fc290d7",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/pilot_multiclass_v1/MULTICLASS_PILOT_REPORT_TH.md",
+    "source_path": "results/pilot_multiclass_v1/MULTICLASS_PILOT_REPORT_TH.md",
+    "published_path": "docs/reports/pilot_multiclass_v1/MULTICLASS_PILOT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "e27faf67c7eb6384a7ba4cacbaab385bf7bbe7755e44bc01618b1a8009ce0176",
+    "published_sha256": "e838237ac86a69917d619335a93d712cf09c715e182fa29dc567bab54eb09d5f",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/pilot_multiclass_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/pilot_multiclass_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/pilot_multiclass_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "3b1fd71022800f93150a688d827d98e5d48360f004e0e41195e8a28d21e338b1",
+    "published_sha256": "19dbf4073463c487ce465e7d51091a2e7d58500fa16feb549a1a5252cd15de7e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/pilot_multidevice_v1/MULTIDEVICE_PILOT_REPORT_TH.md",
+    "source_path": "results/pilot_multidevice_v1/MULTIDEVICE_PILOT_REPORT_TH.md",
+    "published_path": "docs/reports/pilot_multidevice_v1/MULTIDEVICE_PILOT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "dbcd7ef728c9fa6917e0222b11fb08c06a81e3fdd5b2691003e0a9ddbc6c5c07",
+    "published_sha256": "32f20fe4178852f16cbe3f4a5d8dfe6fc31cdba2058e14a5a76d3271c3d30b3c",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/pilot_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/pilot_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/pilot_multidevice_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "2c165ece7c8de0a6f60f611e128b20993c8fec9f7e441fee27e0fbc9f3d069b2",
+    "published_sha256": "3510cf44d2e2a3a686d899a7f2906df57371b6e642f3caaa96f11a0a9d6560cf",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf11_transfer_v11/DIAGNOSTIC_REPORT_TH.md",
+    "source_path": "results/rf11_transfer_v11/DIAGNOSTIC_REPORT_TH.md",
+    "published_path": "docs/reports/rf11_transfer_v11/DIAGNOSTIC_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "629ba37c6907309ce8f3c43d4ec0cc55112763f7ed1fdf1ca73031759d298834",
+    "published_sha256": "e78f97370577f0852b2e25764201aa5acce2cc276063bf6e87dae472d74a1251",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf11_transfer_v11/INTERPRETATION_TH.md",
+    "source_path": "results/rf11_transfer_v11/INTERPRETATION_TH.md",
+    "published_path": "docs/reports/rf11_transfer_v11/INTERPRETATION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9785a303df1dee6b4cb16fc3565ca250e47c67b4b56cc195e7c6a2da545354d4",
+    "published_sha256": "b32ff4a9f02463f295e06268dbeabff3e19d1baa93b6b7fdbe110c46921a1b0d",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf11_transfer_v11/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf11_transfer_v11/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf11_transfer_v11/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "402f0ea2d8cd5818c22e250bb94db1771ef66f07416845854ebc4ddd25fa0ace",
+    "published_sha256": "64250cdefc061890d9670a5c3ca4b6ade457e915052dccc962ff06ecb3c9f1e1",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_group_mask_v10/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_group_mask_v10/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_group_mask_v10/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "327fe4e425e8ff7e18e38d99b40363e3c34702b9863f33ac07122f050b5aeb04",
+    "published_sha256": "2db2da5245fa190325cf2caf3db9eb279caaf17bcc7607b7a7c183d8baee9f00",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_group_mask_v10/INTERPRETATION_TH.md",
+    "source_path": "results/rf_group_mask_v10/INTERPRETATION_TH.md",
+    "published_path": "docs/reports/rf_group_mask_v10/INTERPRETATION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "6d2e992992a60b37924da0d42b328bf4fb1756568f9a9c90f1b97b1ae8c630b9",
+    "published_sha256": "49e8a79d153a1f2099b372faed1d4bcf8075e5b61de0daf0ae7a11a98537d251",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_group_mask_v10/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_group_mask_v10/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_group_mask_v10/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "c2ebbd083d8fc40452b63603d5b5a3b2f25227895ab1e224d1bd497d0afd0f30",
+    "published_sha256": "e026669f19fa4e3681f8af976305ccd913fbc375cd221e9f6e6c7b256618b1ba",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_inner_device_v4/AGGREGATION_NOTE_TH.md",
+    "source_path": "results/rf_inner_device_v4/AGGREGATION_NOTE_TH.md",
+    "published_path": "docs/reports/rf_inner_device_v4/AGGREGATION_NOTE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "cd6268cda7238464cd844448e1b891b93786a8f385effbd120331085c5ee8ddb",
+    "published_sha256": "c0ea66ad6e8ccf34724a9d1228b4431f00226303c4eafc8c718ba185f7c55b29",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_inner_device_v4/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_inner_device_v4/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_inner_device_v4/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "0cde296478c721c02aec677ea1562c94f77a81ebeb9ca303dcde5d9e91e6c7b9",
+    "published_sha256": "21161eab90190a3a998e1492f892798ba66c82c8282fdde9eb25ffdd78f70ec2",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_inner_device_v4/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_inner_device_v4/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_inner_device_v4/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "77d06f07d4c73110bad63314faf8af26a390a96f85b1d6aa4732559ad2e93d89",
+    "published_sha256": "54872203c1cd6f3acb6f4c788900f5344b1cec9122e67e39c3e2988191383965",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_leaf_v7/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_leaf_v7/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_leaf_v7/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "c141fa2e7a7a1161aa370d2783ec2db16747791f655ac9f8e9dfce485dd27343",
+    "published_sha256": "0219256e04285ff3f7ca884893847fe4192df0d912da63b8a4192f7312269e13",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_leaf_v7/REPORTING_NOTE_TH.md",
+    "source_path": "results/rf_leaf_v7/REPORTING_NOTE_TH.md",
+    "published_path": "docs/reports/rf_leaf_v7/REPORTING_NOTE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "30cf178418732fe1033cb0da7343f4eebde7529b3ac3833edd873f5cc9941ed7",
+    "published_sha256": "1fa66793a36ca6c6c72ecea515819b41aefd15b2be5511182d95ff928cfc6bc1",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_leaf_v7/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_leaf_v7/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_leaf_v7/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "2f6bae8a604e0975eb4377aa6b4d12221541aae902f5a814041769a2b71dbfef",
+    "published_sha256": "6b4de800c1fcc8aae16b341efc88c39a65a5ba0b2efd3469715626fb9aa5a165",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_masked_weights_v13/DECISION_TH.md",
+    "source_path": "results/rf_masked_weights_v13/DECISION_TH.md",
+    "published_path": "docs/reports/rf_masked_weights_v13/DECISION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "a606f09546b6606c5d35f550a0b2512c97ce036293889fb68aff4b1848e9717c",
+    "published_sha256": "8dca3fe640b790502aa82408645d121feeb46bf2d8ff84aed0b45450beed0b07",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_masked_weights_v13/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_masked_weights_v13/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_masked_weights_v13/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "21b1f2603582e91c96f9d8849a96eeb2f3a2859df150dc2c1210ec1a94940a3a",
+    "published_sha256": "a93048e16e396c6ede5831c52eafe1cdbb81d3c3ad1a8d45c960823b7ef0e068",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_masked_weights_v13/INTERPRETATION_TH.md",
+    "source_path": "results/rf_masked_weights_v13/INTERPRETATION_TH.md",
+    "published_path": "docs/reports/rf_masked_weights_v13/INTERPRETATION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "43422f2972915bee9fefc83e4cbd9d4398081df11154e2b73c26a5505252bd9b",
+    "published_sha256": "6ee08d0efc3c282797ed63b8e97850a25452dad6e6ab20dced8c52fc28d2473d",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_masked_weights_v13/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_masked_weights_v13/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_masked_weights_v13/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "5332cc9cc991866a3f2e7ac27e82e4a24808629475a39c42def0e6b9ca3b5556",
+    "published_sha256": "7f5f6f7d12cae4d179401dea7f3573b14e5f7f7afa8e6f766f73e72c7b739288",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_max_features_v12/DECISION_TH.md",
+    "source_path": "results/rf_max_features_v12/DECISION_TH.md",
+    "published_path": "docs/reports/rf_max_features_v12/DECISION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "fa0a82eb8c8e771c1c8c68bfc7382d712f1128a026eb2f1ca7250cf38b73e645",
+    "published_sha256": "04ee2612ab262d002787871390fec839d1884a9e4ea8c9cd61cb58888f976e5e",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_max_features_v12/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_max_features_v12/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_max_features_v12/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "9e38a6354890daf14d0efdd72307a82020eeb6119eded9a7637f269d0cef7738",
+    "published_sha256": "5c501a1a6248c5ed5b2b5117becab79404697ff9a4f4ced3e9d2d00a9f3b324b",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_max_features_v12/INTERPRETATION_TH.md",
+    "source_path": "results/rf_max_features_v12/INTERPRETATION_TH.md",
+    "published_path": "docs/reports/rf_max_features_v12/INTERPRETATION_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "d5f29831c14607720579da61fc88b38f580f14fe47af20e3d99863263199c03b",
+    "published_sha256": "31605438ef3a25fece842fa572a6133e88798056790c9e8150c4a577889802f2",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_max_features_v12/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_max_features_v12/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_max_features_v12/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "cc9ceb44d547837859ef901676cccf538055a358e3b72fa74e5d0ed0b41e49e4",
+    "published_sha256": "eea69b83d0a47643752e9f2e417433ccfd96cb04075f294710453a263cb3e457",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_multical_v5/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_multical_v5/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_multical_v5/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "1703969acd50337f9a46bf99abbb169b8c92770c07cab00b39d2016dbaba56ec",
+    "published_sha256": "23b241c8cba776f85f151e5fff49438eb7f74f812622f46a7b5f45f7d47da579",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_multical_v5/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_multical_v5/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_multical_v5/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "4b0c3791ca4697204f10d82e442d882c4ddcaad31ba5064f4ab8f254ebc34588",
+    "published_sha256": "d8cd14d0e65acc95ad08c4624872fbad6708566d5b05198985bc7d32def8e827",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_pattern_v3/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_pattern_v3/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_pattern_v3/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "a931df19afc04de6ee4903661c15ebcd2e2b00d56435e95191f21b81e062d882",
+    "published_sha256": "3e59917ca1fb53a07b5b36dec34b962364935b3533a0473b273f87bdea7b0230",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_pattern_v3/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_pattern_v3/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_pattern_v3/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "6c3d2c4f6c51271a3d08e1b4136b985e5aae97fcc448c55fbb62bf7c31492de0",
+    "published_sha256": "6d82a46d3d7c1002589cc7e5c7447868826e47de1adbcb964c97e461a0539385",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_rotation_v6/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/rf_rotation_v6/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/rf_rotation_v6/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "1e6d5d2be8f7e6ad13cf089e5223b558179677c240f0e2452795fa799025f280",
+    "published_sha256": "68025994ffdae67a3f6465dc244bb940def1de167befc9eb7b217302a43a5252",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/rf_rotation_v6/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/rf_rotation_v6/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/rf_rotation_v6/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "37db6ec0c6633920611eaab8bf75d3ce6c20dda24fe0594cd0057aa63c617551",
+    "published_sha256": "fac6d77fdd821e7ccfdd5868b6955b818344b77e3d671708b57b4500f2e95ad7",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/score_shift_v8/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/score_shift_v8/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/score_shift_v8/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "38952776975f47c1ed57478f9d4d7b6ff1f3e21ba06ab7e73b77f27ba166c1b9",
+    "published_sha256": "4bcfca846f872a0c2832c21cc31942bea635499ff1668d6a94c8987f8dd77c08",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/score_shift_v8/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/score_shift_v8/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/score_shift_v8/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "f3b2d6085fb43463923392e1c898a4f03a422020141f365a5d3ef3f42857af59",
+    "published_sha256": "e4b11c114bf4fe3aa012bf01b62dac33d7b65fbd22d72ef2fa43cf9023cfb960",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/threshold_transfer_diagnostics_v1/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/threshold_transfer_diagnostics_v1/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/threshold_transfer_diagnostics_v1/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "7d79d2a65f11cb6e9a6986afdd591e806f7c17a86632d4707da5e637c321f825",
+    "published_sha256": "353601ea666ba9f83a5fc563af1a035d0ce9cb700848e42a7dc67eb13da0ca3f",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/threshold_transfer_v2/EXPERIMENT_REPORT_TH.md",
+    "source_path": "results/threshold_transfer_v2/EXPERIMENT_REPORT_TH.md",
+    "published_path": "docs/reports/threshold_transfer_v2/EXPERIMENT_REPORT_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "914edd8d3a58ba63f3cdf0e44ffcdffbbd97384c18ca5c4475b58fa6cbdff70c",
+    "published_sha256": "9f723361035c9575fbda5ac8a50a4043a15c9970d3211c60fbd52a946b17b083",
+    "table_separator_format_adjustments": 0
+  },
+  {
+    "original_path": "results/threshold_transfer_v2/SUMMARY_SIMPLE_TH.md",
+    "source_path": "results/threshold_transfer_v2/SUMMARY_SIMPLE_TH.md",
+    "published_path": "docs/reports/threshold_transfer_v2/SUMMARY_SIMPLE_TH.md",
+    "kind": "sealed_report_reading_copy",
+    "source_sha256": "2625f22ab51557184f7a7668dd06650cc157f2bd2b56f784db105a86957d34d9",
+    "published_sha256": "3d8899927e6ccdc275c0b5b3b3316a8e876453ef6b0f5235502ae19dcfc2d7bf",
+    "table_separator_format_adjustments": 0
+  }
+]

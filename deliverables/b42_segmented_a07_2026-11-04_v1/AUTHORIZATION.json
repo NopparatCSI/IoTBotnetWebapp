@@ -1,0 +1,21 @@
+{
+  "user_reply": "อนุมัติ A04 ตรวจข้อมูลจริงเดิมแบบ feasibility",
+  "proposal_sha256": "4d85abe46286859522cbee46cd09855cfcd9ee5058e22acd465351c5b3db754c",
+  "manifest_sha256": "b92168688f8ba28854b4d07d04cc5defd51bb70adb6043731087918a35343eae",
+  "schema_sha256": "83d96eab263b05ad4bc1c72bd1477de42a3b186407ba83e0a8747d702f1418a9",
+  "header_contract_sha256": "e61e184c19221a471523374748c91d28686699405b6a2efb318a6adbe9cdeadc",
+  "allowed_scenarios": [
+    "OS Scan",
+    "SYN DoS",
+    "SSDP Flood"
+  ],
+  "source_role": "DEVELOPMENT_FEASIBILITY_ONLY",
+  "output_bytes_per_attempt_max": 1073741824,
+  "no_download": true,
+  "no_training": true,
+  "no_predict": true,
+  "no_CAL": true,
+  "no_CONFIRMeval": true,
+  "no_live": true,
+  "no_web_activation": true
+}

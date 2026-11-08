@@ -1,0 +1,50 @@
+{
+  "status": "A19_PARTIAL_REGION_METADATA_VERIFIED_DATA_GATE_NO_GO",
+  "date": "2026-11-06",
+  "A19_approved": true,
+  "A19_scope_complete": true,
+  "new_tests": 39,
+  "regression_tests": 161,
+  "total_accepted_tests": 200,
+  "raw_Experiments_rows": 121,
+  "raw_Experiments_cells": 1380,
+  "outside_cells": 40,
+  "outside_columns": {
+    "M": 22,
+    "N": 18
+  },
+  "outside_values": "UNKNOWN_NOT_RESOLVED",
+  "independent_region_and_inventory_exact_match": true,
+  "whole_sheet_ready": false,
+  "whole_workbook_ready": false,
+  "valid_experiment_count": "UNKNOWN",
+  "capture_count_from_metadata": "UNKNOWN",
+  "literal_reference_counts": {
+    "UNMATCHED_LITERAL_REFERENCE": 115,
+    "BLANK_OR_MISSING_REFERENCE": 6
+  },
+  "embedded_header_literal_rows": [
+    "53"
+  ],
+  "first_header_semantics_not_propagated": true,
+  "qualified_records": 0,
+  "rights_ready": false,
+  "physical_independence_ready": false,
+  "raw_label_mapping_ready": false,
+  "FIT_DEV_CAL_CONFIRM_ready": false,
+  "active_model": null,
+  "B42_trained": false,
+  "latest_trained": 53,
+  "latest_full_FIT": 44,
+  "latest_diagnostic": 54,
+  "reference": 10,
+  "new_models": 0,
+  "production_ready": false,
+  "next_step": "PUBLISHER_RELEASE_SCHEMA_RIGHTS_UNIT_AND_LABEL_EVIDENCE",
+  "new_resources_authorized": false,
+  "network_requests": 0,
+  "downloads": 0,
+  "raw_capture_reads": 0,
+  "annotation_file_reads": 0,
+  "packet_label_reads": 0
+}

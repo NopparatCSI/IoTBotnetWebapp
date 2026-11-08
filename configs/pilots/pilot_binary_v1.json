@@ -1,0 +1,20 @@
+{
+  "protocol_version": "ML1-PlanE-overlap-pilot-v2",
+  "addendum": "PILOT_OVERLAP_ADDENDUM_TH.md",
+  "pilot_allowed": true,
+  "benchmark_allowed": false,
+  "test_inference_allowed": false,
+  "fold_id": "fold_01",
+  "seed": 42,
+  "split_mode": "binary",
+  "manifest_dir": "results/splits_v2/binary/fold_01/seed_42",
+  "recheck_dir": "results/new_dataset_recheck_v1",
+  "audit_dir": "results/audit_v1",
+  "rf_n_jobs": 2,
+  "torch_threads": 2,
+  "chunk_rows": 5000,
+  "inference_batch": 1000,
+  "primary_fpr_budget": 0.01,
+  "fpr_budgets": [0.001, 0.005, 0.01],
+  "output": "results/pilot_binary_v1"
+}

@@ -1,0 +1,1648 @@
+{
+  "version": 3,
+  "date": "2026-10-26",
+  "directories": [
+    {
+      "original_path": "src",
+      "canonical_path": "src/core",
+      "role": "core"
+    },
+    {
+      "original_path": "tests",
+      "canonical_path": "tests/core",
+      "role": "core_tests"
+    },
+    {
+      "original_path": "multidevice_v1",
+      "canonical_path": "src/pipelines/multidevice_v1",
+      "role": "pipelines"
+    },
+    {
+      "original_path": "multidevice_batch_v1",
+      "canonical_path": "src/pipelines/multidevice_batch_v1",
+      "role": "pipelines"
+    },
+    {
+      "original_path": "rf_pattern_v3",
+      "canonical_path": "src/experiments/rf_pattern_v3",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_inner_device_v4",
+      "canonical_path": "src/experiments/rf_inner_device_v4",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_multical_v5",
+      "canonical_path": "src/experiments/rf_multical_v5",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_rotation_v6",
+      "canonical_path": "src/experiments/rf_rotation_v6",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_leaf_v7",
+      "canonical_path": "src/experiments/rf_leaf_v7",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_group_mask_v10",
+      "canonical_path": "src/experiments/rf_group_mask_v10",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_max_features_v12",
+      "canonical_path": "src/experiments/rf_max_features_v12",
+      "role": "experiments"
+    },
+    {
+      "original_path": "rf_masked_weights_v13",
+      "canonical_path": "src/experiments/rf_masked_weights_v13",
+      "role": "experiments"
+    },
+    {
+      "original_path": "measurements_v1",
+      "canonical_path": "src/diagnostics/measurements_v1",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "measurements_4_6_v1",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "threshold_transfer_v2",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "transfer_diagnostics_v1",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "fit_device_comparison_v1",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "score_shift_v8",
+      "canonical_path": "src/diagnostics/score_shift_v8",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "feature_diagnostics_v9",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "rf11_transfer_v11",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "coverage_diagnostics_v14",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14",
+      "role": "diagnostics"
+    },
+    {
+      "original_path": "tests_coverage_diagnostics_v14",
+      "canonical_path": "tests/experiments/coverage_diagnostics_v14",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_feature_diagnostics_v9",
+      "canonical_path": "tests/experiments/feature_diagnostics_v9",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_fit_device_comparison_v1",
+      "canonical_path": "tests/experiments/fit_device_comparison_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_measurements_4_6_v1",
+      "canonical_path": "tests/experiments/measurements_4_6_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_measurements_v1",
+      "canonical_path": "tests/experiments/measurements_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_multidevice_analysis_v1",
+      "canonical_path": "tests/experiments/multidevice_analysis_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_multidevice_batch_v1",
+      "canonical_path": "tests/experiments/multidevice_batch_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_multidevice_v1",
+      "canonical_path": "tests/experiments/multidevice_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf11_transfer_v11",
+      "canonical_path": "tests/experiments/rf11_transfer_v11",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_group_mask_v10",
+      "canonical_path": "tests/experiments/rf_group_mask_v10",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_inner_device_v4",
+      "canonical_path": "tests/experiments/rf_inner_device_v4",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_leaf_v7",
+      "canonical_path": "tests/experiments/rf_leaf_v7",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_masked_weights_v13",
+      "canonical_path": "tests/experiments/rf_masked_weights_v13",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_max_features_v12",
+      "canonical_path": "tests/experiments/rf_max_features_v12",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_multical_v5",
+      "canonical_path": "tests/experiments/rf_multical_v5",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_pattern_v3",
+      "canonical_path": "tests/experiments/rf_pattern_v3",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_rf_rotation_v6",
+      "canonical_path": "tests/experiments/rf_rotation_v6",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_score_shift_v8",
+      "canonical_path": "tests/experiments/score_shift_v8",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_threshold_transfer_v2",
+      "canonical_path": "tests/experiments/threshold_transfer_v2",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tests_transfer_diagnostics_v1",
+      "canonical_path": "tests/experiments/transfer_diagnostics_v1",
+      "role": "experiment_tests"
+    },
+    {
+      "original_path": "tools/tests",
+      "canonical_path": "tests/tooling",
+      "role": "maintenance_tests"
+    }
+  ],
+  "files": [
+    {
+      "original_path": "src/__init__.py",
+      "canonical_path": "src/core/__init__.py",
+      "role": "core",
+      "sha256_before_move": "323b5075310da8ad226aa8d942ddbe1ccb24fc15359a447f5ca20dc62d4913ff",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/analyze_duplicate_extent.py",
+      "canonical_path": "src/core/analyze_duplicate_extent.py",
+      "role": "core",
+      "sha256_before_move": "ba5fcc55112b44beba4065f311b0fb6a38de9bd09dcb577e6ccc6c5f25c13c3f",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/benchmark_data.py",
+      "canonical_path": "src/core/benchmark_data.py",
+      "role": "core",
+      "sha256_before_move": "d4fc91e5bff7cd34dc3f25d62ee2181090a91c36ae7cdbec27a840741b31ae39",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/benchmark_protocol.py",
+      "canonical_path": "src/core/benchmark_protocol.py",
+      "role": "core",
+      "sha256_before_move": "51bf98cc01a3c03843863e0c0eb56bb55601a1f94352ab0f637f98d275f210f1",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/benchmark_reporting.py",
+      "canonical_path": "src/core/benchmark_reporting.py",
+      "role": "core",
+      "sha256_before_move": "0ffc30ce35309d9c07eebc9f424258b71c2663d65c24ba38290d21f78659c515",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/benchmark_training.py",
+      "canonical_path": "src/core/benchmark_training.py",
+      "role": "core",
+      "sha256_before_move": "de9cd9f8570073a53c349b60ca49dee41cec9bef9f322af0ef6cf14836e60386",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/calibrate_thresholds.py",
+      "canonical_path": "src/core/calibrate_thresholds.py",
+      "role": "core",
+      "sha256_before_move": "96340a278958f02d11cfb9e60ed74a1bf5b4f67561e83836638d442e64d79abb",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/check_provenance.py",
+      "canonical_path": "src/core/check_provenance.py",
+      "role": "core",
+      "sha256_before_move": "c89f6f7b43a0132f62d375ea1997efc05a1d463a80c771aa221ddfb2ac67ecd0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/common.py",
+      "canonical_path": "src/core/common.py",
+      "role": "core",
+      "sha256_before_move": "c8e06625d7a6ce875a88b01dccdc041351e8035600af93fcbd92fd0914d60549",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/data_inventory.py",
+      "canonical_path": "src/core/data_inventory.py",
+      "role": "core",
+      "sha256_before_move": "7ff7584dcb6d26e7a8683ee559e1c1d5b380b15f52eb5e9d92092e134c32d280",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/decision_policy.py",
+      "canonical_path": "src/core/decision_policy.py",
+      "role": "core",
+      "sha256_before_move": "2a9e9371c67f456d65d0d3a831ab7e8b3121da346d8fd9ff1566cbb8b4cba7a4",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/evaluate.py",
+      "canonical_path": "src/core/evaluate.py",
+      "role": "core",
+      "sha256_before_move": "2f08bf75917928bdff58570281a269be9d963a8438627dfdfac13117b26626a9",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/export_duplicate_example.py",
+      "canonical_path": "src/core/export_duplicate_example.py",
+      "role": "core",
+      "sha256_before_move": "8b804221f66b0ef3ad1734f91dd47fc44420abb00af41e86e0a60b6a0c6f5535",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/multiclass.py",
+      "canonical_path": "src/core/multiclass.py",
+      "role": "core",
+      "sha256_before_move": "3326ffd25c259a352737b4c9b3bd887d8df26fe26b6b08b27707a4077c82030e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/overlap.py",
+      "canonical_path": "src/core/overlap.py",
+      "role": "core",
+      "sha256_before_move": "e9ba42f234b44b25522e8268c3e5dc1685ef12ec87dd5ca28b92520441e3f744",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/pilot_data.py",
+      "canonical_path": "src/core/pilot_data.py",
+      "role": "core",
+      "sha256_before_move": "bef79f50a919ecb5ffa3cc8d04d7c2e5de24d410ca24c3dbebc5fbb7ae657830",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/prepare_splits.py",
+      "canonical_path": "src/core/prepare_splits.py",
+      "role": "core",
+      "sha256_before_move": "7ffa5d38f3b836fe1f64ac4932b80b735b7580c7a599aee0084e9cb02f6d03dd",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/preprocessing.py",
+      "canonical_path": "src/core/preprocessing.py",
+      "role": "core",
+      "sha256_before_move": "ab48149b5361d1ec17614a54ed60474bd826251efaf06b2e33feac0d65fdb1a3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/recheck_dataset_archives.py",
+      "canonical_path": "src/core/recheck_dataset_archives.py",
+      "role": "core",
+      "sha256_before_move": "e95f14666cbe78e581e1f103c9ef3713f1e8c6fef86ca76d7974a00ec05aa644",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/train_ae.py",
+      "canonical_path": "src/core/train_ae.py",
+      "role": "core",
+      "sha256_before_move": "78f00d50eab5c07b6b6b81d67f5f059a90b3bfda220d49129e0ce75d9aa2c497",
+      "strict_hash": true
+    },
+    {
+      "original_path": "src/train_rf.py",
+      "canonical_path": "src/core/train_rf.py",
+      "role": "core",
+      "sha256_before_move": "e27b83e5a9f5305e1dd42a4b1faf2f6b9867aba87c529dd02e0d0e4b872374ee",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/__init__.py",
+      "canonical_path": "tests/core/__init__.py",
+      "role": "core_tests",
+      "sha256_before_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_benchmark.py",
+      "canonical_path": "tests/core/test_benchmark.py",
+      "role": "core_tests",
+      "sha256_before_move": "c6fb73aa862490a6fc1f9dba30e38a32a46d5aeb6b985077e8953276321408f0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_calibration.py",
+      "canonical_path": "tests/core/test_calibration.py",
+      "role": "core_tests",
+      "sha256_before_move": "6d92468601d8abf8bf523a044d4a29c0c0906e166846ff34598cee4084a60958",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_data_protocol.py",
+      "canonical_path": "tests/core/test_data_protocol.py",
+      "role": "core_tests",
+      "sha256_before_move": "87852ea3650ee50db633307a9a6b4d38cacfdc9d125c3126820ae128aa91e416",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_duplicate_extent.py",
+      "canonical_path": "tests/core/test_duplicate_extent.py",
+      "role": "core_tests",
+      "sha256_before_move": "95739d83fcd81f03c8281c18a970ac7824cca4bb9a74811bec74d6eb9ad010c9",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_model_pipeline.py",
+      "canonical_path": "tests/core/test_model_pipeline.py",
+      "role": "core_tests",
+      "sha256_before_move": "efed4f97a579363a86f97eb4093b842538cac8cca408b1f67cfe4ddfe60dd4f3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests/test_multiclass.py",
+      "canonical_path": "tests/core/test_multiclass.py",
+      "role": "core_tests",
+      "sha256_before_move": "b15c1618e0bbddb01a05ff02da63d50207e68ca78b2d4ffddac039e1d76dc1bd",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/__init__.py",
+      "canonical_path": "src/pipelines/multidevice_v1/__init__.py",
+      "role": "pipelines",
+      "sha256_before_move": "25175c138cc5e8a48884663c7849a5cc91016e06812c23472ff1ae6b93573595",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/calibration.py",
+      "canonical_path": "src/pipelines/multidevice_v1/calibration.py",
+      "role": "pipelines",
+      "sha256_before_move": "c964e3eac5ae347af9929f85a7758f2b0b5a9fa244870cd49288fe238a551a70",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/data.py",
+      "canonical_path": "src/pipelines/multidevice_v1/data.py",
+      "role": "pipelines",
+      "sha256_before_move": "9e7dfdf9ecab8b900b91146482d4a421c279101be02fd4aa4dc7001a7f163185",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/pipeline.py",
+      "canonical_path": "src/pipelines/multidevice_v1/pipeline.py",
+      "role": "pipelines",
+      "sha256_before_move": "e1bcd47607d1537ebd373fc560cf48b5cff245ff5a73cdea922b1789620c7576",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/protocol.py",
+      "canonical_path": "src/pipelines/multidevice_v1/protocol.py",
+      "role": "pipelines",
+      "sha256_before_move": "35229fc00c885bc31646272347ff8d40a86f84d5d4b5b3818d645756bb233cea",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_v1/verification.py",
+      "canonical_path": "src/pipelines/multidevice_v1/verification.py",
+      "role": "pipelines",
+      "sha256_before_move": "404796d1da6b605b4ea2b1e702e5f8c3876643cd5b73cdddaab00bee06b1b589",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/__init__.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/__init__.py",
+      "role": "pipelines",
+      "sha256_before_move": "1bd957d96bf7b0cc68af048e34a69ac98585163b83f51467d81ed203f761bac3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/aggregate.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/aggregate.py",
+      "role": "pipelines",
+      "sha256_before_move": "76ceaf8c276f39b73a42070756c7ea475b21159efaf65ce50f8d137b69063450",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/job.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/job.py",
+      "role": "pipelines",
+      "sha256_before_move": "17ba7498f12c6d7fbdb9d5fc0f12eb20632c446c6bf4608f0732bf01fbd2637c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/outer.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/outer.py",
+      "role": "pipelines",
+      "sha256_before_move": "72736aed65bf6fc62704f5c3793134d1f1208be6d54d099d7ef03862e142b92c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/protocol.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/protocol.py",
+      "role": "pipelines",
+      "sha256_before_move": "adb1cffe1713b814833f470d4a46cc9ea07deb87333426052a3acc2f8701db8b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/queue.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/queue.py",
+      "role": "pipelines",
+      "sha256_before_move": "510be6ee208473fa39ef0af38c65fb0135123afd6ae54eeb7b1fb0d3e481ab10",
+      "strict_hash": true
+    },
+    {
+      "original_path": "multidevice_batch_v1/storage.py",
+      "canonical_path": "src/pipelines/multidevice_batch_v1/storage.py",
+      "role": "pipelines",
+      "sha256_before_move": "dc0fccfda4b3e392173832b407520b433c3cdd0c9940ac4b93e2adaabd5619ca",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/__init__.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "10dbda7c5e013ad172c0c681ddd3d0cb8c6688494bc9c487673c905779a980b6",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/audit.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "c87f681fd336ccae554e115fe0f16e365cdf2d87f64e94e0bbe7e436bea9717f",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/common.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/common.py",
+      "role": "experiments",
+      "sha256_before_move": "bffc6c810aba0f3f0258eb81384eeaeb97bf243e053b0760fa9f9bda7a8d280e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/data.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/data.py",
+      "role": "experiments",
+      "sha256_before_move": "654579e54101937d7151cd545b2b95a385f9d2962d6eea58a6f062a585b22758",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/evaluate.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/evaluate.py",
+      "role": "experiments",
+      "sha256_before_move": "e304051779d8cf6e3b56d1e788919fd53749daaeb437f950311a80c77544d6ae",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/methods.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "444173bc0f4ae6dcedd8482f6d7c4d4a476ab69294ad3d77da2055c68b480453",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/render.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/render.py",
+      "role": "experiments",
+      "sha256_before_move": "78279b3b0a8d35ae968927d4a50287332f5c51fc7c3456d19c66d8ff46914498",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/report.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/report.py",
+      "role": "experiments",
+      "sha256_before_move": "0cf94c38ac05566d1e16485435f99f7fce10d1c0aa950ff88d621a9ccb935931",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/run.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/run.py",
+      "role": "experiments",
+      "sha256_before_move": "1dea908fd34cb4eb3b7429cbb9d35874abf3d14fa8448dff267259da9a29a735",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/train.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/train.py",
+      "role": "experiments",
+      "sha256_before_move": "ec8581ce26d3b190172a7a9ac722ec2cd5a02596f96a78f04333bbad33a36670",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_pattern_v3/workflow.py",
+      "canonical_path": "src/experiments/rf_pattern_v3/workflow.py",
+      "role": "experiments",
+      "sha256_before_move": "910204523cf8c067f069031a65849f4b51b78fcd5b6141cf26f4c33b7cae65da",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/__init__.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "8932172043ac1f93e2657e0fc56da7291b854603b720be1493acc3351f59237b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/audit.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "f36dc097bb35a37854f86d1eba91f63a47df1c2c2d570f81d018ad2c0e30ed81",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/common.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/common.py",
+      "role": "experiments",
+      "sha256_before_move": "c0f026da68e750235c7bfd813bbe6e58ddf5ef39c1f5c51f677724d1df9d7dc0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/data.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/data.py",
+      "role": "experiments",
+      "sha256_before_move": "2a4e26329ca4b4663ea0abe13c73b7d9a6d5084109ceafd8c121d5daac5fb085",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/methods.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "4ecf15cf8755436354c0fdceea24ed9b8376225611afea70991a039b23e566b2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/render.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/render.py",
+      "role": "experiments",
+      "sha256_before_move": "66d710e1db54017ec1cc2d2b1cff8e4e4c382a6e1b68ac2be78b7858cf4216fa",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/replay.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/replay.py",
+      "role": "experiments",
+      "sha256_before_move": "143303ca172589309339a81190f36bd847da279f09b6149cacb4619e89c1a717",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/report.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/report.py",
+      "role": "experiments",
+      "sha256_before_move": "48fdc25210cd87d698dddb47a64b2fe3dc7a622dd97e9a2ec3f11d2c27b2e81b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_inner_device_v4/run.py",
+      "canonical_path": "src/experiments/rf_inner_device_v4/run.py",
+      "role": "experiments",
+      "sha256_before_move": "0fc33d2d88a9b197c8ced29aed71ce799c4ad8f72dec129ce8512685b7145ce2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/__init__.py",
+      "canonical_path": "src/experiments/rf_multical_v5/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "f148b0a3a7584ffe70fa794e3f3ce8389a83d22e087f184a0de6b65be9a2b830",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/audit.py",
+      "canonical_path": "src/experiments/rf_multical_v5/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "21be78dc604ea29527fb137b9cb0dc593d23f128628e92a381d089453d37464e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/common.py",
+      "canonical_path": "src/experiments/rf_multical_v5/common.py",
+      "role": "experiments",
+      "sha256_before_move": "3e047bc0c375ce5a946f53670b0832d03e1342f1d65f4abdb97db145c258ba7d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/methods.py",
+      "canonical_path": "src/experiments/rf_multical_v5/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "d433ad4596b0055ba9a191144cfde86298d7626fc6a80db9592d2b5585b94ee7",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/render.py",
+      "canonical_path": "src/experiments/rf_multical_v5/render.py",
+      "role": "experiments",
+      "sha256_before_move": "d90f7d119f5001a1aada79e0600d2a41e1572678da54606750e7243a0bdb6d12",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/report.py",
+      "canonical_path": "src/experiments/rf_multical_v5/report.py",
+      "role": "experiments",
+      "sha256_before_move": "2c4bd649f486b96d96db4ce23f7657b1dc5193d8fdc2fe8db08fd4e57bac99fa",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_multical_v5/run.py",
+      "canonical_path": "src/experiments/rf_multical_v5/run.py",
+      "role": "experiments",
+      "sha256_before_move": "28e3c533dbf96cb23b31b080553aecd4aa0c001e23d2c4f482ef539a4a23ea97",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/__init__.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "4eb44c43c0557a89d40540844439e4961c2adf9cc1d9c5c5e24d1456f6a3cc49",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/audit.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "2cd83af4461fc57d40ea44321a34d5ea34fa6223807fc3e809973a10d556d065",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/common.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/common.py",
+      "role": "experiments",
+      "sha256_before_move": "22d1ac1154f475465d2c5016ec86c614b7ede93ab3dd7ebcdb841d19a122ca98",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/methods.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "bd12fbfb158e9719491f2a5fbd07e0be8803e07e2b8d6d58432158a28ab25339",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/render.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/render.py",
+      "role": "experiments",
+      "sha256_before_move": "e76178f7dc3e04776c763cc610d728a0aaaa83c972bc88ee6ab5931d46649f5c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/report.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/report.py",
+      "role": "experiments",
+      "sha256_before_move": "aae3560d6395ea82c3f1ee755d66370bbf367bf8c9d13bc9d00cf60de76acace",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_rotation_v6/run.py",
+      "canonical_path": "src/experiments/rf_rotation_v6/run.py",
+      "role": "experiments",
+      "sha256_before_move": "68320bad8b60cc9a955ef83b7311670dfb720c0497fe2a11afd42cbf1baefca9",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/__init__.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "4b5ae7681dab2dca2af0d9b298b0daffe9c4acaa27b8062707fd30823e6d7133",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/audit.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "8c0ecdd27f3c35e635846c1a6c39fe8ccb2317564f62e133d45145e794292bac",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/common.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/common.py",
+      "role": "experiments",
+      "sha256_before_move": "6d0115647a91df61ecde0e628024a081e0c8d3fa7d39d71506dc22bb2f84e6a5",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/methods.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "6a59295fdc8317ae716b711a6f1fa8feca0c789fea6700a3e3400099f1054baa",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/render.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/render.py",
+      "role": "experiments",
+      "sha256_before_move": "cba5c1f0b22b27374c59543f444f2b335a881a60ed43a5455e97db61ecd49597",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/report.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/report.py",
+      "role": "experiments",
+      "sha256_before_move": "718226e9cb649b16e302e67bbcde60ae6519f0c56f0f612627c50fdd6259aac3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_leaf_v7/run.py",
+      "canonical_path": "src/experiments/rf_leaf_v7/run.py",
+      "role": "experiments",
+      "sha256_before_move": "3e7ba608821ca3b0450c1a294b618128f0db6df1f59f239299a5d9614dc11c31",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/__init__.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/audit.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "b16e681fceb736037bdd8d0f348394aed922ac89fc9c72b5a06ab50f262f8d9e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/common.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/common.py",
+      "role": "experiments",
+      "sha256_before_move": "5c6114c1c2769c1378cfb66cc5bd21b8a088116c680bd8795bf30c3a14cb0d0b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/methods.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "9fd56f62963e342b22ff002e266978f59cd2771166e8ca17c75f4189fa1d322c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/pipeline.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/pipeline.py",
+      "role": "experiments",
+      "sha256_before_move": "5c652faba21ed44a38a7d53003e97fd543f09ec6a0ea60af0b57b89b512259dd",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/render.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/render.py",
+      "role": "experiments",
+      "sha256_before_move": "102c5c3285a61ee0c21f7c8ddfefb5ee5e529f0ea9848ec2aec9f477a9b2f387",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/report.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/report.py",
+      "role": "experiments",
+      "sha256_before_move": "597efa13db545b65e742e57ffa8452fe3b770e3723b214ce28b8f8ab22a3197e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_group_mask_v10/run.py",
+      "canonical_path": "src/experiments/rf_group_mask_v10/run.py",
+      "role": "experiments",
+      "sha256_before_move": "f30822277391836fef7704829e79c7c3e7b3f4624d1c76f346537adee23b358e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/__init__.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/audit.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "04dd5ad4668764bc1796c3c99b70c7b89543c36d1b9e29d3ab39e8b84d157e8b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/common.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/common.py",
+      "role": "experiments",
+      "sha256_before_move": "9871367f3e6c8ce8d3727bf12fe4fd6d6bceee98d3de1ad73294f35164b40d2f",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/methods.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "5af05e42b7c0d713915a453acc057673ccbbcfdf1cca96cabb40ec8e0126ceb3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/render.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/render.py",
+      "role": "experiments",
+      "sha256_before_move": "4f389fb56aae080c3a1278846e3fc59747778cad27488c53c2b943a93da7b74f",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/report.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/report.py",
+      "role": "experiments",
+      "sha256_before_move": "d4446d338deadaef2e783e625d1ca44c4173d4d45b5385cce16f6cbe89e0bfa0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_max_features_v12/run.py",
+      "canonical_path": "src/experiments/rf_max_features_v12/run.py",
+      "role": "experiments",
+      "sha256_before_move": "e149307b7379f660da0c68ea7f451b67e6e3f5dc01822a6bf5494b323f6b144c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/__init__.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/__init__.py",
+      "role": "experiments",
+      "sha256_before_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/audit.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/audit.py",
+      "role": "experiments",
+      "sha256_before_move": "084973f10ec09f2eb8e739b66e6da0d82a7ae6249e489bc4c374a3c9d2408be4",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/common.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/common.py",
+      "role": "experiments",
+      "sha256_before_move": "05b497fa3e40c4fe3c7aa0ccfc376035daff54980425933704393a4fdca83a79",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/methods.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/methods.py",
+      "role": "experiments",
+      "sha256_before_move": "f6511cb3e13b5710bd17138a6a32a0d9582f4f0d77a626fb3a0b9f613767c162",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/render.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/render.py",
+      "role": "experiments",
+      "sha256_before_move": "e1b313db74542b0e6b3fff4dc35d7f167a03b2318ca5300342f16809957a7cc8",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/report.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/report.py",
+      "role": "experiments",
+      "sha256_before_move": "857522079cd4890d5a29cb834ac9e5a1199b6821a5bcec88b2ce83d071cbfd15",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/run.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/run.py",
+      "role": "experiments",
+      "sha256_before_move": "fedfa0888e40dd565c3ed79b97284965ef309ce5636a8730433981d7533b6471",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf_masked_weights_v13/weights.py",
+      "canonical_path": "src/experiments/rf_masked_weights_v13/weights.py",
+      "role": "experiments",
+      "sha256_before_move": "f31d01af861dae7ef7f7808e2477911ef541d1747c2ce5fb9163012c26999a6a",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/__init__.py",
+      "canonical_path": "src/diagnostics/measurements_v1/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "66a6150c92008447a128b1e70838969c3229af299d53314aca11d60a09048e68",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/hashes.py",
+      "canonical_path": "src/diagnostics/measurements_v1/hashes.py",
+      "role": "diagnostics",
+      "sha256_before_move": "ec72c2760d3e33163600835855f215fd5aa886ccc3ae09000deae365523e7c20",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/metrics.py",
+      "canonical_path": "src/diagnostics/measurements_v1/metrics.py",
+      "role": "diagnostics",
+      "sha256_before_move": "89c5cc7d37a818f76d941918a19c1a51de3066cb7b11634ff9662ae259725142",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/render.py",
+      "canonical_path": "src/diagnostics/measurements_v1/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "45d89f5bf5d7fd402852db524c383f84f875c675c42c746da327b15ffc0eb34a",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/render_reviewed.py",
+      "canonical_path": "src/diagnostics/measurements_v1/render_reviewed.py",
+      "role": "diagnostics",
+      "sha256_before_move": "05334d660b73d9e886d471ff5102db8e3469b328734fc65421504d2e677774c2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/report.py",
+      "canonical_path": "src/diagnostics/measurements_v1/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "c8c9c1b9e9dccffb1884e54a2dee82f439d82460a4cbe61ebda6537511c130a2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_v1/run.py",
+      "canonical_path": "src/diagnostics/measurements_v1/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "c7592f2f4e237f0b96d9759aee13807e740771d7adba8871e16872cfc8ce4fe3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/__init__.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "ed1d0cf479153bea43d62aaec76a6e4749e1885c9b0a458f76d6046cef51600b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/audit.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/audit.py",
+      "role": "diagnostics",
+      "sha256_before_move": "da8e4599522df134e9c27c1cc6c067378c2ac37a5196a2eed830fd956ee0121d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/ranking.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/ranking.py",
+      "role": "diagnostics",
+      "sha256_before_move": "5977f708e888f7ae5f8f2fbe5c3cc9096c00ff4bfb9d3e0a656456667aa9ba0a",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/render.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "e631c94a8f408a18d632adfa446770481024c26e16ad637f216dd2c3071c75e5",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/report.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "a22653abc3a5d3bbc8f53b2c4e934eeb09f0b96f63b647010330a3b1343d3085",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/run.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "3b93301041ff1c867ede7650c83df3126c20d641b601ab63107fb1cd448f5f11",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/training.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/training.py",
+      "role": "diagnostics",
+      "sha256_before_move": "bfdbde263a07cd7eaf2bc83e6b1534ff7c0421aad0377b44adfc3877149cd502",
+      "strict_hash": true
+    },
+    {
+      "original_path": "measurements_4_6_v1/uncertainty.py",
+      "canonical_path": "src/diagnostics/measurements_4_6_v1/uncertainty.py",
+      "role": "diagnostics",
+      "sha256_before_move": "773896a8f08c3f1f5524cd3e61bf2daa70ffcb90aafc4bd3887d502f053d0e57",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/__init__.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "53c57cc1d6c08d3fabd6fcf0cdb9305bf095b3baf135c52fa46f691da31b5ae2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/audit.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/audit.py",
+      "role": "diagnostics",
+      "sha256_before_move": "123d83eb7a45a33b62c0d652562f6af7497e92df43e270c2bcb2cb03d7301ff0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/render.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "e0663fdd9b192afaf39d787c6f542a3df03e8e8c5471776e55cdaf3c76f88a14",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/report.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "94d29d6ba4b37646d75450560788d783afe0f9633b0d09dc8ea5cf6ac4e554b0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/run.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "c448481594fb9919c29f4f4677d200b840622535e788f7e52be0498eae687ab0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "threshold_transfer_v2/selection.py",
+      "canonical_path": "src/diagnostics/threshold_transfer_v2/selection.py",
+      "role": "diagnostics",
+      "sha256_before_move": "36e26bfa3adfb096bd88c802b46f6bc133b3b95804dc027bc3830923f56eba0d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/__init__.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "57516127477381eead91aab955cf42e18e6cfdc158868230f4f3cf44597a645e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/audit.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/audit.py",
+      "role": "diagnostics",
+      "sha256_before_move": "f09362ae0f166c9051e4e262f2946efc378f4ff344b497360ae74e31902a9fbf",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/methods.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "c5c020c11978988fbdeffd7a647e8943000a198e857502c95c9305abeeccb190",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/render.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "15aa6dbd89baa20b0cc70df6378468c6317ade434374cfc8b9b1b3350d1500bb",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/report.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "2e566c66d3d5c67d9b95eaa4bcacad6e522cfaed99646cf3f26f95093721caa2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "transfer_diagnostics_v1/run.py",
+      "canonical_path": "src/diagnostics/transfer_diagnostics_v1/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "ce3de025bc1051dfc6b653b8e3c6bc2046586b2af06b012044fe648aa7bd76a5",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/__init__.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "a96b6e104240f26e2a7d7a80ff9fd6767d01d93b579750a179946a5137c6b634",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/audit.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/audit.py",
+      "role": "diagnostics",
+      "sha256_before_move": "8fb2212ff8ba43c90c7cd029a54d834eb674df256c081d4b479a72a3fffa1c89",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/common.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/common.py",
+      "role": "diagnostics",
+      "sha256_before_move": "9b76beed5e31a819b47fa932bca4c27f4a7f0d547d3e8e0fb83a46bcfe871904",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/methods.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "c7bc295d42a2b8e940344b624062067d7bdf21ee838bd36f53c97dd3e20e8fc1",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/render.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "9f992a15c17c92b77cae8636ac6563f660b8975b92e979c6131f018ba5d37972",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/report.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "fb1968dcc892a9cc39073f8e7f3329e7bf02a2e20d0df5d8a96e026a75402758",
+      "strict_hash": true
+    },
+    {
+      "original_path": "fit_device_comparison_v1/run.py",
+      "canonical_path": "src/diagnostics/fit_device_comparison_v1/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "4eb2825d692e56f44235319f83eb52ade369239bf6da14c85e98ea96ef1b835c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "score_shift_v8/__init__.py",
+      "canonical_path": "src/diagnostics/score_shift_v8/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "score_shift_v8/methods.py",
+      "canonical_path": "src/diagnostics/score_shift_v8/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "d85ca19804559a1e75fabb4669285c62a2d52c81af34a84ddc0903231372c052",
+      "strict_hash": true
+    },
+    {
+      "original_path": "score_shift_v8/render.py",
+      "canonical_path": "src/diagnostics/score_shift_v8/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "3bedb24d1c629045241c6b0a8417bd10bb0abd3aba0a581a649f24ffd4defedd",
+      "strict_hash": true
+    },
+    {
+      "original_path": "score_shift_v8/run.py",
+      "canonical_path": "src/diagnostics/score_shift_v8/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "7067176264ceb16594ccef50de764d5ff7ed5d4fd480696936a3149e450eaa8e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/__init__.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/export_repair.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/export_repair.py",
+      "role": "diagnostics",
+      "sha256_before_move": "83d1d8a89f35d563345fe5eee32da06ee849813cba5ff18f49af3953e0dbc4a8",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/methods.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "1712d97e31dec427528520ceebc9f83a5f9d53029b7e574194f5f110bcb26b56",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/render.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "a482528e681679b4c8c631f23ab3cedd9dc1ea7a74431dd5f16cd95bbd526453",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/render_focus.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/render_focus.py",
+      "role": "diagnostics",
+      "sha256_before_move": "61e241d1657c8694091fdd737092ab9d37a3c78fae4b029ea9d4f50829d29e9b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/report.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "135cfcf70892291e749297139053216fa16eda7168928901bc40f2e70ce0eace",
+      "strict_hash": true
+    },
+    {
+      "original_path": "feature_diagnostics_v9/run.py",
+      "canonical_path": "src/diagnostics/feature_diagnostics_v9/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "6514f20c62c57e7b4f5ac8291d0d2616b5def9f9c419e52b77eecaba186af85d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf11_transfer_v11/__init__.py",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf11_transfer_v11/methods.py",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "a78adf6b5d28390e5664ecee5addd7ef9b23e95cb95b82c538c3f9eeaa0612f1",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf11_transfer_v11/render.py",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "994abb6d77774c30a2f243d43b0c846f483095a7e3253bd9d658598278f3ee8b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf11_transfer_v11/report.py",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "86bede59dc7d2d1f4eceee15e1d03bcb6b56b7efbc3ac6233ad088ecd6fdbd49",
+      "strict_hash": true
+    },
+    {
+      "original_path": "rf11_transfer_v11/run.py",
+      "canonical_path": "src/diagnostics/rf11_transfer_v11/run.py",
+      "role": "diagnostics",
+      "sha256_before_move": "1b64745b635687903a0064f368a92b97b532fb67736bff49d074a464fa9ceb8c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "coverage_diagnostics_v14/__init__.py",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14/__init__.py",
+      "role": "diagnostics",
+      "sha256_before_move": "caf01e0e70f9ac4cda06cebfb7b6958fb3ce15f0505d5948e20d08e93722af61",
+      "strict_hash": true
+    },
+    {
+      "original_path": "coverage_diagnostics_v14/main.py",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14/main.py",
+      "role": "diagnostics",
+      "sha256_before_move": "471e8e7a824acc43f808b866a58279fc1a9156e50342953a6caab69c7e62ae4b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "coverage_diagnostics_v14/methods.py",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14/methods.py",
+      "role": "diagnostics",
+      "sha256_before_move": "eac31454a15162b2c1c803886c51a8e6bdf7a8886a043caf92308136021e6e3d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "coverage_diagnostics_v14/render.py",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14/render.py",
+      "role": "diagnostics",
+      "sha256_before_move": "20af6992854d69b6b2e2c6325c4d050c588205a124ba537c0fe17afcd36246fa",
+      "strict_hash": true
+    },
+    {
+      "original_path": "coverage_diagnostics_v14/report.py",
+      "canonical_path": "src/diagnostics/coverage_diagnostics_v14/report.py",
+      "role": "diagnostics",
+      "sha256_before_move": "028d024848f7b5e870308315a54d94d0100d89b93c84cfe2298b20e07a64055f",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_coverage_diagnostics_v14/test_methods.py",
+      "canonical_path": "tests/experiments/coverage_diagnostics_v14/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "4ce029fb4efc51b0bf3874edb0e3324e7ed67dbc3abecb3313338a7af7d86a00",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_feature_diagnostics_v9/test_methods.py",
+      "canonical_path": "tests/experiments/feature_diagnostics_v9/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "99eff3b9c77985235829c909af80332a24381bdb0bfdf02a7624d46b31762dd6",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_fit_device_comparison_v1/test_paired.py",
+      "canonical_path": "tests/experiments/fit_device_comparison_v1/test_paired.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "aab4b9143132b49454186dcf1e26219a18403d7b41bdc6d97845cd7a818c79f2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_measurements_4_6_v1/test_measurements.py",
+      "canonical_path": "tests/experiments/measurements_4_6_v1/test_measurements.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "9a538060980d4a7bda69bdb496857d38cc8f6c114edfdd7c73bdded637e6bdc3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_measurements_v1/test_measurements.py",
+      "canonical_path": "tests/experiments/measurements_v1/test_measurements.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "42ae69f7059a8fc154e22ee270020f2be337e456fbf0be9fa4f6b80d652c9eb7",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_analysis_v1/test_diagnostics.py",
+      "canonical_path": "tests/experiments/multidevice_analysis_v1/test_diagnostics.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "4fac7b50af26f0cec12c14f5efde7d8ce866e5291b97db508bd7d209a4cd4455",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_batch_v1/__init__.py",
+      "canonical_path": "tests/experiments/multidevice_batch_v1/__init__.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "16527c40e8a3f9e33900710c3e09c4da22e3a005eec01a3baf9f8c1f9a0ed9e9",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_batch_v1/test_batch.py",
+      "canonical_path": "tests/experiments/multidevice_batch_v1/test_batch.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "ee60a324db9d4c6ec2ba65fccde52b196035fa5b68fd582b0bb84f5a67a622cc",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_batch_v1/test_storage.py",
+      "canonical_path": "tests/experiments/multidevice_batch_v1/test_storage.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "fe6efc0069948103bf83f8ed646c79bdce3c6be764fee36e2d6cc86c22187d36",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_v1/__init__.py",
+      "canonical_path": "tests/experiments/multidevice_v1/__init__.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "b3dc29c3558071a633265e8b2640dc4ef0371df265deddc26bf2c0134b3de076",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_v1/fixtures.py",
+      "canonical_path": "tests/experiments/multidevice_v1/fixtures.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "66ade9a5ce5d12e7b7cde85e18fcf70970cfb00bf5a7194278d7c75124bf80ea",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_v1/test_calibration.py",
+      "canonical_path": "tests/experiments/multidevice_v1/test_calibration.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "6dc488367877d3eabff67e129f4b0708f27149983f02c416b3d371d021941fa0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_multidevice_v1/test_pipeline.py",
+      "canonical_path": "tests/experiments/multidevice_v1/test_pipeline.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "dea0f5da3d1662e2e6e55534c60e07b4ad035d91f8516250596daf1ffe174342",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf11_transfer_v11/test_methods.py",
+      "canonical_path": "tests/experiments/rf11_transfer_v11/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "efc7c5ced7d04eda3c767693de3ce6138e7abb23c460bc1769af152ca12c872e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_group_mask_v10/test_mask.py",
+      "canonical_path": "tests/experiments/rf_group_mask_v10/test_mask.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "8b6bd62b605c591894afdca0651b7fbf468d9eaa545fe21bf8fc8bdbeb0d1cd0",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_inner_device_v4/test_inner.py",
+      "canonical_path": "tests/experiments/rf_inner_device_v4/test_inner.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "f127bf135a16847b415eb2cd17be26479dd900f9e8a666f6aa3197d3a4078794",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_leaf_v7/test_leaf.py",
+      "canonical_path": "tests/experiments/rf_leaf_v7/test_leaf.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "7fc58b39ed46ddf0e4b484d82e328e770412dfd5f492bb59df99fcff1fc22eeb",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_masked_weights_v13/test_weights.py",
+      "canonical_path": "tests/experiments/rf_masked_weights_v13/test_weights.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "8ebf333261b65c2dcfdba29f37a189334a16b0ce3a02852c2d81c0371b2ec849",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_max_features_v12/test_trial.py",
+      "canonical_path": "tests/experiments/rf_max_features_v12/test_trial.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "30fa6e9a2978e5b71e40c016aa5e9f14f2209635c64bc1a773fae0edf081534c",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_multical_v5/test_multical.py",
+      "canonical_path": "tests/experiments/rf_multical_v5/test_multical.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "4800797f19005c25a425bae09346a395dac6df848e560ce817d0be0ce459bf92",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_pattern_v3/test_methods.py",
+      "canonical_path": "tests/experiments/rf_pattern_v3/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "04aa7fa07ab746b1612df41a9c963dc15020102620f7aa3d2cf3599fd38b9619",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_rf_rotation_v6/test_rotation.py",
+      "canonical_path": "tests/experiments/rf_rotation_v6/test_rotation.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "e0dbf043bcd16180c9532292141834e150aca54ef4d8bf508165c05fff2f7b4e",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_score_shift_v8/test_methods.py",
+      "canonical_path": "tests/experiments/score_shift_v8/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "f57b4d7fe77facf123271838625c4a6e2fa82bd163b27d4a9c06126001a064d2",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_threshold_transfer_v2/test_selection.py",
+      "canonical_path": "tests/experiments/threshold_transfer_v2/test_selection.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "0fc20f173af34c8e4b5bef9e8859a1ddb556ee1fbd71a7044c65ab7965c94cb3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tests_transfer_diagnostics_v1/test_methods.py",
+      "canonical_path": "tests/experiments/transfer_diagnostics_v1/test_methods.py",
+      "role": "experiment_tests",
+      "sha256_before_move": "6c42532ddfb2d2673a645b6867c4fe9d30edc744582e057d52e8b06fb786fc97",
+      "strict_hash": true
+    },
+    {
+      "original_path": "tools/tests/test_document_compat.py",
+      "canonical_path": "tests/tooling/test_document_compat.py",
+      "role": "maintenance_tests",
+      "sha256_before_move": "ca242da306c47f5f0b8413157e12b74d5756d0e0324282b229b10a1451f52dd4",
+      "strict_hash": false
+    },
+    {
+      "original_path": "tools/tests/test_document_views.py",
+      "canonical_path": "tests/tooling/test_document_views.py",
+      "role": "maintenance_tests",
+      "sha256_before_move": "4d122a810e52bc86f29bedbf90a2f9e9e1d7aa956e6ca442afb03a903271439f",
+      "strict_hash": false
+    },
+    {
+      "original_path": "tools/tests/test_layout_compat.py",
+      "canonical_path": "tests/tooling/test_layout_compat.py",
+      "role": "maintenance_tests",
+      "sha256_before_move": "2521f7cb29ff335ae85b6662feda14493286cf9cd4d94ba49a0097e72fd5a76d",
+      "strict_hash": false
+    },
+    {
+      "original_path": "run_experiment.py",
+      "canonical_path": "scripts/training/run_experiment.py",
+      "role": "entry_point",
+      "sha256_before_move": "63b1978839f43e9647f2ddb0d4a08d128023e35869f6ffaa039f455171dfea3b",
+      "strict_hash": true
+    },
+    {
+      "original_path": "run_pilot.py",
+      "canonical_path": "scripts/training/run_pilot.py",
+      "role": "entry_point",
+      "sha256_before_move": "4f32864b0e02ed1ca8f410146892468c2b8bc7d4d9b098e0c6594d16879a3a67",
+      "strict_hash": true
+    },
+    {
+      "original_path": "run_multiclass_pilot.py",
+      "canonical_path": "scripts/training/run_multiclass_pilot.py",
+      "role": "entry_point",
+      "sha256_before_move": "e6d8d5b1190e7e6c95e920442770ddc321d1c4871f7287fbbd4c6c0387830fab",
+      "strict_hash": true
+    },
+    {
+      "original_path": "run_multidevice.py",
+      "canonical_path": "scripts/training/run_multidevice.py",
+      "role": "entry_point",
+      "sha256_before_move": "90ebd6e7d86c78c60d5b645041994f92bafd8867906f88c8492982e5114049f3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "run_multidevice_batch.py",
+      "canonical_path": "scripts/training/run_multidevice_batch.py",
+      "role": "entry_point",
+      "sha256_before_move": "ea4bd108e1c5b82d672fd113cacbbae3851f41e69b0f27db698c3b13c3ec5ca6",
+      "strict_hash": true
+    },
+    {
+      "original_path": "run_smoke.py",
+      "canonical_path": "scripts/validation/run_smoke.py",
+      "role": "entry_point",
+      "sha256_before_move": "ac47df30347aa2bdd04c1acca44cd6bf66f5c014237f2f1f4545413e35330beb",
+      "strict_hash": true
+    },
+    {
+      "original_path": "verify_pilot_artifacts.py",
+      "canonical_path": "scripts/validation/verify_pilot_artifacts.py",
+      "role": "entry_point",
+      "sha256_before_move": "6522f738be3f9479c4af239b323bdf8e6ee071d255ce4b4eabf6754e1ad99a83",
+      "strict_hash": true
+    },
+    {
+      "original_path": "experiment_plan.json",
+      "canonical_path": "configs/base/experiment_plan.json",
+      "role": "metadata",
+      "sha256_before_move": "47275687453e23c1d3364e1c53bcd650567e252036200929255d9b30dc315eb5",
+      "strict_hash": true
+    },
+    {
+      "original_path": "data_header_inventory.csv",
+      "canonical_path": "data/metadata/data_header_inventory.csv",
+      "role": "metadata",
+      "sha256_before_move": "0fe65e8e7d82dea78677ffff0a0709242d514e17783bc50834972906055c20bd",
+      "strict_hash": true
+    },
+    {
+      "original_path": "split_plan.csv",
+      "canonical_path": "data/metadata/split_plan.csv",
+      "role": "metadata",
+      "sha256_before_move": "1d3a5b1b271d365551f3735aa957aac7b24660b95a2abe00ee215bfd28944331",
+      "strict_hash": true
+    },
+    {
+      "original_path": "CURRENT_RESEARCH_REFERENCE.json",
+      "canonical_path": "models/research_reference/CURRENT_RESEARCH_REFERENCE.json",
+      "role": "metadata",
+      "sha256_before_move": "ac2205cd9d3f0eec40fd994e6686a4e65f047aefcc54ec117511dca703ae3c2d",
+      "strict_hash": true
+    },
+    {
+      "original_path": "configs/benchmark_binary_v1.json",
+      "canonical_path": "configs/benchmarks/benchmark_binary_v1.json",
+      "role": "experiment_configuration",
+      "sha256_before_move": "2cf31b698498979b710561529cfa8df7b75c530ba6935491f32e77f4cda74197",
+      "strict_hash": true
+    },
+    {
+      "original_path": "configs/multidevice_batch_v1.json",
+      "canonical_path": "configs/pipelines/multidevice_batch_v1.json",
+      "role": "experiment_configuration",
+      "sha256_before_move": "75fff24a0c432739c0184320ba0c79e032c2affecfda3721eac3d96c56c0582a",
+      "strict_hash": true
+    },
+    {
+      "original_path": "configs/multidevice_runner_v1.json",
+      "canonical_path": "configs/pipelines/multidevice_runner_v1.json",
+      "role": "experiment_configuration",
+      "sha256_before_move": "d21dc29e0834399e7f22e53b1904ac8985915f4ca30f1d3a8b9a97ab70cfa9e3",
+      "strict_hash": true
+    },
+    {
+      "original_path": "configs/pilot_binary_v1.json",
+      "canonical_path": "configs/pilots/pilot_binary_v1.json",
+      "role": "experiment_configuration",
+      "sha256_before_move": "11fdf256c22a5561d6112d00b26b1e48e9fffed83626001027af444b21d8ab56",
+      "strict_hash": true
+    },
+    {
+      "original_path": "configs/pilot_multiclass_v1.json",
+      "canonical_path": "configs/pilots/pilot_multiclass_v1.json",
+      "role": "experiment_configuration",
+      "sha256_before_move": "aaae540094abfef3dd8b47356cb2f80ca6408b0f895b228b0e2925270f848f65",
+      "strict_hash": true
+    }
+  ],
+  "legacy_module_names_preserved": true,
+  "raw_dataset_and_results_paths_unchanged": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "legacy_help_entrypoints": 3,
+  "nonzero_child_exit_preserved": 7,
+  "runtime_document_copies_cleaned_after_success_and_failure": true,
+  "root_only_README_after_commands": true,
+  "unit_tests_passed": 13,
+  "existing_preparation_verification_entrypoints": [
+    "run_multidevice.py",
+    "run_multidevice_batch.py"
+  ]
+}

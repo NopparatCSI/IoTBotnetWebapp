@@ -1,0 +1,345 @@
+{
+  "profile_id": "b_packet_context43_v1",
+  "status": "DESIGN_FROZEN_PENDING_SOFTWARE_VALIDATION",
+  "record_grain": "one_supported_packet_one_feature_row",
+  "feature_count": 43,
+  "windows_seconds": [
+    1,
+    10,
+    60
+  ],
+  "window_interval": "(t-W,t], processed packet ordinals only, includes current",
+  "history_contexts": [
+    "source_IP_across_TCP_UDP",
+    "protocol_partitioned_bidirectional_conversation"
+  ],
+  "std_definition": "population_standard_deviation; denominator n, not n-1; exact formula in reference_formula",
+  "reference_formula": "S=sum(L_i);Q=sum(L_i^2);variance=(n*Q-S^2)/(n*n);std=sqrt(variance)",
+  "integer_accumulation": "exact",
+  "final_dtype": "float64",
+  "imputation": null,
+  "fit_transform": null,
+  "absolute_time_identity_label_are_predictors": false,
+  "metadata_not_predictors": [
+    "capture_sha256",
+    "raw_packet_ordinal",
+    "byte_offset",
+    "time_rational",
+    "source_identity",
+    "conversation_key",
+    "label",
+    "parse_status",
+    "warmup_flag",
+    "profile_hash",
+    "epoch"
+  ],
+  "limits": {
+    "retained_eligible_events_max": 1000000,
+    "active_context_keys_max": 100000,
+    "float64_exact_integer_max": 9007199254740991,
+    "behavior_on_limit": "stop_unavailable_no_silent_eviction"
+  },
+  "features": [
+    {
+      "index_0based": 0,
+      "name": "ip_total_bytes",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 1,
+      "name": "l4_payload_bytes",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 2,
+      "name": "is_udp",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 3,
+      "name": "tcp_syn",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 4,
+      "name": "tcp_ack",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 5,
+      "name": "tcp_fin",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 6,
+      "name": "tcp_rst",
+      "dtype": "float64",
+      "unit": "boolean_0_1",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 7,
+      "name": "source_1s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 8,
+      "name": "source_1s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 9,
+      "name": "source_1s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 10,
+      "name": "source_1s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 11,
+      "name": "source_1s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 12,
+      "name": "conversation_1s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 13,
+      "name": "conversation_1s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 14,
+      "name": "conversation_1s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 15,
+      "name": "conversation_1s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 16,
+      "name": "conversation_1s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 17,
+      "name": "source_1s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 18,
+      "name": "source_1s_unique_dst_protoports",
+      "dtype": "float64",
+      "unit": "distinct_protocol_port_pairs",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 19,
+      "name": "source_10s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 20,
+      "name": "source_10s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 21,
+      "name": "source_10s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 22,
+      "name": "source_10s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 23,
+      "name": "source_10s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 24,
+      "name": "conversation_10s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 25,
+      "name": "conversation_10s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 26,
+      "name": "conversation_10s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 27,
+      "name": "conversation_10s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 28,
+      "name": "conversation_10s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 29,
+      "name": "source_10s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 30,
+      "name": "source_10s_unique_dst_protoports",
+      "dtype": "float64",
+      "unit": "distinct_protocol_port_pairs",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 31,
+      "name": "source_60s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 32,
+      "name": "source_60s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 33,
+      "name": "source_60s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 34,
+      "name": "source_60s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 35,
+      "name": "source_60s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 36,
+      "name": "conversation_60s_packet_count",
+      "dtype": "float64",
+      "unit": "records",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 37,
+      "name": "conversation_60s_ip_bytes_sum",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 38,
+      "name": "conversation_60s_ip_bytes_mean",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 39,
+      "name": "conversation_60s_ip_bytes_std",
+      "dtype": "float64",
+      "unit": "bytes",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 40,
+      "name": "conversation_60s_gap_seconds",
+      "dtype": "float64",
+      "unit": "seconds",
+      "comparison": "abs_1e-10_plus_rel_1e-12"
+    },
+    {
+      "index_0based": 41,
+      "name": "source_60s_unique_dst_ips",
+      "dtype": "float64",
+      "unit": "distinct_IPs",
+      "comparison": "exact"
+    },
+    {
+      "index_0based": 42,
+      "name": "source_60s_unique_dst_protoports",
+      "dtype": "float64",
+      "unit": "distinct_protocol_port_pairs",
+      "comparison": "exact"
+    }
+  ]
+}

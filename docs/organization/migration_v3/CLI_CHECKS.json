@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "arguments": [
+        "run_multidevice.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "{'status': 'verified_preparation', 'jobs': 27, 'bound_files': 130, 'sha256': '9b5198a13376b4db46c51e5d2c4e6c410d1529d9bfb222e3abcf9909696b032c', 'real_training_performed': False, 'test_features_read': False}\n"
+    },
+    {
+      "arguments": [
+        "scripts/training/run_multidevice_batch.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "{\n  \"status\": \"verified_batch_preparation\",\n  \"jobs\": 27,\n  \"bound_files\": 30,\n  \"sha256\": \"9b64434f231ee87186b5225de0021caef3f35d8c19b32e669d9c694ea433cfca\",\n  \"real_training_performed\": false,\n  \"test_features_read\": false\n}\n"
+    },
+    {
+      "arguments": [
+        "-m",
+        "src.diagnostics.coverage_diagnostics_v14.main",
+        "--help"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "usage: main.py [-h] {prepare,run,audit,finalize}\n\npositional arguments:\n  {prepare,run,audit,finalize}\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "arguments": [
+        "-m",
+        "coverage_diagnostics_v14.main",
+        "--help"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "usage: main.py [-h] {prepare,run,audit,finalize}\n\npositional arguments:\n  {prepare,run,audit,finalize}\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "arguments": [
+        "scripts/training/run_experiment.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "usage: run_experiment.py [-h] [--config CONFIG] [--preparation PREPARATION]\n                         [--execute] [--job-id JOB_ID] [--output OUTPUT]\n                         [{prepare,verify,run,summarize,_job}]\n\nPrepare by default. Real benchmark execution requires `run --execute`.\n\npositional arguments:\n  {prepare,verify,run,summarize,_job}\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --preparation PREPARATION\n  --execute             Explicitly activate a real benchmark; not needed for\n                        preparation\n  --job-id JOB_ID\n  --output OUTPUT\n"
+    },
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "tests.core.test_data_protocol",
+        "-v"
+      ],
+      "exit_code": 0,
+      "root_clean_after_exit": true,
+      "output_tail": "Final4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\test_tmp\\tmparkxmtkf\\two\nPrepared 9 row manifests: D:\\ProjectFinal4Y1T\\PlanForTestModel\\ML1byPlanE\\results\\test_tmp\\tmparkxmtkf\\changed_test\n[1/2] A/benign_traffic.csv: 4 rows, 1 invalid\n[2/2] B/benign_traffic.csv: 4 rows, 1 invalid\nAudit complete: 8 rows in 0.0s\nProvenance: 1 exact raw center pairs, 0 neighboring-sequence pairs; requires_source_and_protocol_review\ntest_device_overlap_rejected (tests.test_data_protocol.DataProtocolTests.test_device_overlap_rejected) ... ok\ntest_identical_files_block_sampling (tests.test_data_protocol.DataProtocolTests.test_identical_files_block_sampling) ... ok\ntest_numeric_quarantine_preserves_raw_indices (tests.test_data_protocol.DataProtocolTests.test_numeric_quarantine_preserves_raw_indices) ... ok\ntest_realistic_row_manifests_gap_balance_and_determinism (tests.test_data_protocol.DataProtocolTests.test_realistic_row_manifests_gap_balance_and_determinism) ... ok\ntest_streaming_audit_and_duplicate_provenance (tests.test_data_protocol.DataProtocolTests.test_streaming_audit_and_duplicate_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 1.001s\n\nOK\n"
+    }
+  ],
+  "old_and_new_commands_supported": true,
+  "post_config_migration_checks": [
+    {
+      "arguments": [
+        "scripts/training/run_multidevice.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "temporary_source_config_and_doc_paths_cleaned": true
+    },
+    {
+      "arguments": [
+        "scripts/training/run_multidevice_batch.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "temporary_source_config_and_doc_paths_cleaned": true
+    }
+  ],
+  "nonzero_child_exit_preserved": 7,
+  "runtime_paths_clean_after_failed_child": true
+}

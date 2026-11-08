@@ -1,0 +1,3 @@
+# Several protocols and serving manifests verify the exact on-disk bytes.
+# Preserve file bytes across Windows/Linux clones.
+* -text

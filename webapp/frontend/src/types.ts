@@ -1,0 +1,14 @@
+export type Page = 'overview'|'upload'|'results'|'jobs'|'models'|'devices'|'health';
+export type Bundle = {bundle_id:string;fold_id:string;threshold:number;threshold_hex:string;evaluation_device:string;model_sha256:string;decision_policy_id:string;evaluation:{FP:number;FN:number;FPR:number;worst_block_FPR:number}};
+export type Catalog = {bundles:Bundle[];active_bundle_id:string|null;schema_version:string;features:string[];classes:string[];runtime:{python:string;packages:Record<string,string>};max_bytes:number;max_rows:number};
+export type Job = {id:string;filename:string;bundle_id:string;status:string;stage:string;origin:string;invalid_policy:string;created_at:string;updated_at:string;total_rows:number|null;scanned_rows:number;valid_rows:number;invalid_rows:number;assessed_rows:number;alert_rows:number;no_alert_rows:number;unprocessed_rows:number|null;reviewed_rows:number;error:string|null;snapshot:{model_sha256:string;threshold:number;threshold_hex:string;decision_policy_id:string;feature_schema_sha256:string}};
+export type Review = {disposition:string;note:string;revision:number;created_at:string};
+export type Prediction = {id:string;row_id:string;row_index:number;attack_score:number;threshold:number;is_alert:boolean;closed_set_label:string;attack_candidate_label:string;gated_label:string;attack_candidate_score:number;attack_class_margin:number;review:Review|null};
+export type Health = {status:string;api:string;database:string;storage:string;rf_runtime_exists:boolean;active_bundle_id:null|string;running_jobs:number;live_enabled:boolean;ae_enabled:boolean;server_time:string;scope:string;auth_enabled:boolean;queue:string};
+export type ChartData = {points:{row_index:number;score:number}[];groups:{label:string;count:number}[];sampled:boolean};
+export const labels:Record<string,string>={queued:'รอประมวลผล',validating:'กำลังตรวจข้อมูล',running:'กำลังประเมิน',completed:'เสร็จแล้ว',partial_completed:'เสร็จบางส่วน',failed:'ประเมินไม่ได้',cancel_requested:'กำลังขอยกเลิก',cancelled:'ยกเลิกแล้ว'};
+export const verdicts:Record<string,string>={confirmed_attack:'ยืนยันการโจมตี',false_positive:'เตือนผิด',uncertain:'ยังสรุปไม่ได้'};
+export const names:Record<Page,string>={overview:'ภาพรวม',upload:'ตรวจไฟล์',results:'ผลตรวจและทบทวน',jobs:'ประวัติงาน',models:'รุ่นโมเดล',devices:'อุปกรณ์และ Sensors',health:'สุขภาพระบบ'};
+export const terminal=(status:string)=>['completed','partial_completed','failed','cancelled'].includes(status);
+export const number=(value:number|null|undefined)=>value==null?'—':value.toLocaleString('th-TH');
+export const date=(value:string)=>new Date(value).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
