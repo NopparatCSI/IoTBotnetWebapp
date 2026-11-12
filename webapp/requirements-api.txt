@@ -1,0 +1,7 @@
+# API environment used for the local IT Console. The ML worker is separate.
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+
+# FastAPI TestClient for the local API test suite.
+httpx==0.28.1

@@ -1,50 +1,296 @@
-import {useCallback,useEffect,useState} from 'react';
-import {Activity,ArrowRight,ArrowUpRight,BellRing,BookOpen,ChevronRight,CircleHelp,ClipboardCheck,CloudUpload,FileClock,FileText,FlaskConical,Layers3,LayoutDashboard,LogIn,LogOut,Menu,Network,RefreshCw,Settings2,Shield,ShieldCheck} from 'lucide-react';
-import type {Analysis,Catalog,Health,History,Report,ResultRow,Task,User} from './types';
-import {date,number,terminal} from './types';
-import {errorText,post,request} from './api';
-import {Badge,Dialog,Empty,LinkButton,Loading,Notice,Panel,Source,Status} from './ui';
-import {AnalysisDetail,HistoryPage,NewAnalysis,ScoreChart} from './AnalysisPages';
+import {lazy,Suspense,useCallback,useEffect,useState} from 'react';
+import {Activity,ArrowRight,BookOpen,ChevronDown,CircleAlert,CircleHelp,ClipboardCheck,ClipboardList,Clock,CloudUpload,FileClock,FileText,FlaskConical,Layers3,LayoutDashboard,LogOut,Menu,RefreshCw,Settings2,Shield,UserRound,X} from 'lucide-react';
+import type {LucideIcon} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {Card} from '@/components/ui/card';
+import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
+import {Sheet,SheetClose,SheetContent,SheetHeader,SheetTitle,SheetTrigger} from '@/components/ui/sheet';
+import {AccountPage} from './AccountPages';
+import {NotificationBell,NotificationsPage} from './NotificationsPage';
+import type {Phase1Features} from './Phase1Pages';
+import {AnalysisDetail,HistoryPage,NewAnalysis} from './AnalysisPages';
+import {ApiError,errorText,post,request} from './api';
 import {AdminPage,EvaluationPage,ModelsPage,MonitoringPage,ReportsPage,ReviewPage,SystemPage} from './OperationsPages';
+import {LandingPage,LoginPage,ThemeControl} from './PublicPages';
+import {appPath,loginPath,safeDestination} from './routes';
+import type {ReviewSummary} from './listPage';
+import {date} from './types';
+import type {Analysis,AnalysisProfile,Catalog,ComparisonDataset,ComparisonOptions,Health,History,ManagedUser,Report,Task,User} from './types';
+import {Empty,LinkButton,Loading,Notice,Panel,Source,Status} from './ui';
+import '../shadcn.css';
 import './theme.css';
+import './access-theme.css';
 
-const navigation:{group:string;items:[string,string,typeof Activity][]}[]=[{group:'พื้นที่ทำงาน',items:[['overview','ภาพรวม',LayoutDashboard],['analyses/new','เริ่มวิเคราะห์',CloudUpload],['analyses','ประวัติงาน',FileClock],['review-queue','รายการทบทวน',ClipboardCheck]]},{group:'โมเดลและหลักฐาน',items:[['comparisons','เปรียบเทียบโมเดล',FlaskConical],['models','คลังโมเดล',Layers3],['evaluations','ผลประเมินเดิม',BookOpen],['reports','รายงาน',FileText]]},{group:'ระบบ',items:[['monitoring','อุปกรณ์และ Live',Network],['system','สถานะระบบ',Activity],['admin','ผู้ใช้และ Audit',Settings2]]}];
+const CasesPage=lazy(()=>import('./Phase1Pages').then(module=>({default:module.CasesPage})));
+const ReportExportsPage=lazy(()=>import('./ReportExportsPage'));
+const SavedViewsPage=lazy(()=>import('./SavedViewsPage'));
+const GuidePage=lazy(()=>import('./GuidePage'));
 
-function AuthDialog({setup,onClose,onSuccess}:{setup:boolean;onClose:()=>void;onSuccess:(u:User)=>void}){
- const [username,setUsername]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
- async function submit(){setBusy(true);setError('');try{if(setup)await post('/auth/setup',{username,password});onSuccess(await post<User>('/auth/login',{username,password}));onClose()}catch(e){setError(errorText(e))}finally{setBusy(false)}}
- return <Dialog title={setup?'ตั้งค่าบัญชีผู้ดูแล local':'เข้าสู่ระบบ local'} onClose={onClose}><form className="dialog-body" onSubmit={e=>{e.preventDefault();submit()}}><Notice>{setup?'สร้างบัญชีแรกเพื่อเริ่มอัปโหลดและตรวจข้อมูล ไม่มีรหัสผ่านเริ่มต้น':'ใช้บัญชีที่ผู้ดูแลสร้างไว้ ข้อมูลจะแยกตามบัญชีและ site'}</Notice><div className="field"><label htmlFor="login-username">ชื่อบัญชี</label><input id="login-username" autoFocus autoComplete="username" required minLength={3} maxLength={80} pattern="[A-Za-z0-9_.@\-]+" value={username} onChange={e=>setUsername(e.target.value)}/><small>ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข . _ @ หรือ -</small></div><div className="field"><label htmlFor="login-password">รหัสผ่าน · อย่างน้อย 10 ตัวอักษร</label><input id="login-password" type="password" autoComplete={setup?'new-password':'current-password'} required minLength={10} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></div>{error&&<Notice tone="danger">{error}</Notice>}<button className="button primary full" disabled={busy}><LogIn size={17}/>{busy?'กำลังดำเนินการ…':setup?'สร้างบัญชีและเริ่มใช้งาน':'เข้าสู่ระบบ'}</button><p className="caption">สำหรับการทดลองบนเครื่องนี้เท่านั้น · session หมดอายุใน 8 ชั่วโมง</p></form></Dialog>;
+type NavItem = [route:string,label:string,icon:LucideIcon,permission:string];
+const navigation: {title:string;items:NavItem[]}[] = [
+  {title:'พื้นที่ทำงาน',items:[
+    ['overview','ภาพรวม',LayoutDashboard,''],
+    ['review-queue','งานทบทวน',ClipboardCheck,''],
+    ['analyses','งานวิเคราะห์',FileClock,''],
+    ['analyses/new','เริ่มวิเคราะห์',CloudUpload,'analysis.create'],
+    ['reports','รายงาน',FileText,''],
+  ]},
+  {title:'โมเดลและหลักฐาน',items:[
+    ['comparisons','เปรียบเทียบโมเดล',FlaskConical,'comparison.run'],
+    ['models','คลังโมเดล',Layers3,'model.detail.read'],
+    ['evaluations','ผลประเมินเดิม',BookOpen,'model.detail.read'],
+  ]},
+  {title:'จัดการระบบ',items:[
+    ['admin','ผู้ใช้และ Audit',Settings2,'user.manage'],
+    ['system','สถานะระบบ',Activity,'system.read'],
+  ]},
+  {title:'ช่วยเหลือ',items:[['guide','คู่มือการใช้งาน',CircleHelp,'']]},
+];
+
+type Assignee = Pick<User,'id'|'username'>;
+type PageData = {
+  jobs:Analysis[]; tasks:Task[]; reviewSummary:ReviewSummary|null; reports:Report[]; users:ManagedUser[]; assignees:Assignee[];
+  catalog:Catalog|null; comparison:ComparisonOptions|null; comparisonDatasets:ComparisonDataset[];
+  profile:AnalysisProfile|null; history:History|null; health:Health|null;
+};
+
+function Overview({jobs,tasks,summary,user,features}:{jobs:Analysis[];tasks:Task[];summary:ReviewSummary|null;user:User;features:Phase1Features|null}) {
+  const open = tasks;
+  const mine = open.filter(t=>t.assignee===user.id);
+  const incomplete = jobs.filter(j=>j.status==='partial'||j.status==='failed');
+  const rows = [...mine,...open.filter(t=>t.assignee!==user.id)].slice(0,8);
+  const counters = [
+    {label:'มอบหมายให้ฉัน',count:summary?.mine_open??'—',icon:UserRound},
+    {label:'รอทบทวน',count:summary?summary.total-summary.closed:'—',icon:ClipboardCheck},
+    {label:'เกินกำหนด',count:summary?.overdue??'—',icon:Clock},
+    {label:'ผลบางส่วนหรือล้มเหลวใน 100 งานล่าสุด',count:incomplete.length,icon:CircleAlert},
+  ];
+  const canCreate=user.permissions.includes('analysis.create');
+  const shortcuts=[
+    {to:canCreate?'analyses/new':'analyses',title:canCreate?'วิเคราะห์ไฟล์ CSV':'ดูงานวิเคราะห์',detail:canCreate?'อัปโหลดไฟล์และตรวจผล':'เปิดผลตรวจจากไฟล์ที่คุณเข้าถึงได้',icon:canCreate?CloudUpload:FileClock},
+    {to:'review-queue',title:'ทบทวนคำเตือน',detail:'เปิดหลักฐานและดูสถานะงานทบทวน',icon:ClipboardCheck},
+    {to:'exports',title:'สร้างและดาวน์โหลดรายงาน',detail:'เลือกรายงาน PDF ภาษาไทย หรือ CSV สำหรับ Excel',icon:FileText},
+  ];
+  return <>
+    <div className="page-title workspace-overview-title"><div><h1>ภาพรวมการทำงาน</h1><p>ไซต์ {user.site}{location.port==='8768'?' · รุ่นทดลอง Phase 1':''}</p></div>{canCreate&&!features?.exports&&<LinkButton to="analyses/new" primary>วิเคราะห์ไฟล์</LinkButton>}</div>
+    {features?.exports&&<section className="phase1-start" aria-labelledby="phase1-start-title">
+      <h2 id="phase1-start-title">เลือกงานที่ต้องการทำ</h2>
+      <div className="phase1-shortcuts">{shortcuts.map(({to,title,detail,icon:Icon})=><a className="phase1-shortcut" key={to} href={appPath(to)}>
+        <span className="surface-icon"><Icon size={20}/></span>
+        <span className="phase1-link-text"><strong>{title}</strong><small>{detail}</small></span><ArrowRight size={17} aria-hidden="true"/>
+      </a>)}</div>
+    </section>}
+    <div className="overview-stats">{counters.map(({label,count,icon:Icon})=><Card className="overview-stat" key={label}>
+      <span className="surface-icon"><Icon size={18}/></span><strong>{count}</strong><span>{label}</span>
+    </Card>)}</div>
+    <Panel title="รายการทบทวน" action={<LinkButton to="review-queue">เปิดคิวทบทวน</LinkButton>}>
+      {rows.length?<div className="table-scroll"><table><thead><tr><th>ไฟล์ / แหล่งข้อมูล</th><th>สถานะ</th><th>ผู้รับผิดชอบ</th><th>ปรับปรุงล่าสุด</th><th>ขั้นถัดไป</th></tr></thead><tbody>
+        {rows.map(t=><tr key={t.id}><td><strong>{t.name}</strong><Source value={t.source}/></td><td><Status value={t.state}/></td><td>{t.assignee===user.id?'ฉัน':t.assignee_name??'รอมอบหมาย'}</td><td>{date(t.updated_at)}</td><td><a className="text-link" href={appPath('review-queue/'+t.id)}>เปิดหลักฐาน</a></td></tr>)}
+      </tbody></table></div>:<Empty title="ยังไม่มีงานที่ต้องทบทวน" detail="งานที่ได้รับสิทธิ์และยังเปิดอยู่จะแสดงที่นี่"/>}
+    </Panel>
+    <Panel title="งานวิเคราะห์ล่าสุด" action={<LinkButton to="analyses">ดูงานทั้งหมด</LinkButton>}>
+      {jobs.length?<ul className="overview-recent">{jobs.slice(0,5).map(j=><li key={j.id}><a className="text-link" href={appPath('analyses/'+j.id)}>{j.dataset.name}</a><Status value={j.status}/></li>)}</ul>:<Empty title="ยังไม่มีงานวิเคราะห์" detail="เมื่อมีผลตรวจที่คุณเข้าถึงได้ ระบบจะแสดงที่นี่"/>}
+    </Panel>
+  </>;
 }
 
-function Overview({jobs,tasks,user,catalog,onLogin}:{jobs:Analysis[];tasks:Task[];user:User|null;catalog:Catalog;onLogin:()=>void}){
- const latest=jobs.find(j=>j.primary_available),[chart,setChart]=useState<ResultRow[]>([]);
- useEffect(()=>{let alive=true;setChart([]);if(latest)request<{items:ResultRow[]}>('/analyses/'+latest.id+'/rows?limit=200').then(r=>{if(alive)setChart(r.items)}).catch(()=>{});return()=>{alive=false}},[latest?.id]);
- const completed=jobs.filter(j=>j.primary_available),assessed=completed.reduce((n,j)=>n+j.dataset.rows,0),alerts=completed.reduce((n,j)=>n+(j.alert_rows??0),0),open=tasks.filter(t=>t.state!=='closed');
- const primary=latest?.runs.find(r=>r.family==='RF36');
- return <><div className="page-title"><div><p className="eyebrow">IOT SECURITY WORKSPACE</p><h1>ภาพรวมการตรวจสอบ</h1><p>จากข้อมูลทราฟฟิก สู่ผลที่ตรวจสอบและทบทวนได้</p></div><LinkButton to="analyses/new" primary>เริ่มวิเคราะห์ไฟล์</LinkButton></div>
- <section className="hero panel"><div className="hero-copy"><div className="hero-tags"><Badge tone="blue"><span className="status-dot"/> OFFLINE WORKSPACE</Badge><span>RF36 · RF44 · XGBoost44</span></div><h2>ตรวจข้อมูลอย่างเป็นระบบ<br/><span>ทบทวนผลด้วยหลักฐาน</span></h2><p>ใช้ RF36 ตรวจข้อมูลหลัก แล้วเปิดผลเปรียบเทียบเพื่อเข้าใจความเห็นต่างของโมเดลในแถวเดียวกัน</p><div className="inline-actions"><LinkButton to="analyses/new" primary>อัปโหลดข้อมูล</LinkButton><LinkButton to="comparisons">สำรวจการเปรียบเทียบ</LinkButton></div></div><div className="hero-contract"><div className="shield-orbit"><ShieldCheck size={58} strokeWidth={1.3}/><span className="orbit-dot"/></div><div><strong>115 features <span>→</span> 11 classes</strong><p>Saved pipeline · Pinned bundle</p></div><Badge>ไม่มี Autoencoder / Automatic blocking</Badge></div></section>
- {!user&&<div className="setup-strip"><span><LogIn size={19}/><strong>เริ่มใช้งานจริงบนเครื่องนี้</strong><span>ตั้งค่าบัญชีเพื่ออัปโหลด เก็บประวัติ และทบทวนผล</span></span><button className="text-link" onClick={onLogin}>ตั้งค่าบัญชี / เข้าสู่ระบบ <ArrowRight size={17}/></button></div>}
- <div className="grid four-stats"><div className="stat"><div><span>งานวิเคราะห์</span><FileClock size={19}/></div><strong>{user?number(jobs.length):'—'}<small>งาน</small></strong><p>{jobs.filter(j=>!terminal(j.status)).length} งานกำลังดำเนินการ</p></div><div className="stat"><div><span>ข้อมูลที่ประเมินแล้ว</span><Layers3 size={19}/></div><strong>{user?number(assessed):'—'}<small>แถว</small></strong><p>นับจาก RF36 ที่ประเมินครบ</p></div><div className="stat warning-stat"><div><span>คำเตือนหลัก</span><BellRing size={19}/></div><strong>{user?number(alerts):'—'}<small>แถว</small></strong><p>รอการตรวจบริบทและยืนยัน</p></div><div className="stat"><div><span>รายการเปิดอยู่</span><ClipboardCheck size={19}/></div><strong>{user?number(open.length):'—'}<small>รายการ</small></strong><p>{tasks.filter(t=>t.state==='closed').length} รายการปิดแล้ว</p></div></div>
- <div className="grid overview-grid"><Panel title="คะแนนจากงานล่าสุด" eyebrow="PRIMARY DETECTOR / RF36" action={latest?<LinkButton to={'analyses/'+latest.id}>ดูผลทั้งหมด</LinkButton>:<Badge>รอข้อมูล</Badge>}><ScoreChart rows={chart} threshold={primary?.snapshot.threshold??.5}/>{latest&&<div className="chart-source"><Source value={latest.dataset.source}/><span>{latest.dataset.name}</span></div>}</Panel><Panel title="ความพร้อมของโมเดล" eyebrow="MODEL READINESS"><div className="readiness-list">{['RF36','RF44','XGBoost44'].map(f=><a href="#models" key={f}><span className={'model-glyph small '+f}><Layers3 size={19}/></span><div><strong>{f}</strong><small>{f==='RF36'?'Primary detector':'Comparison challenger'}</small></div><span className="model-ready">{catalog.parity_ready?'Offline ready':'รอตรวจ'}</span><ChevronRight size={16}/></a>)}</div><div className="readiness-note"><span className="status-dot"/><span>ผ่านการตรวจ serving parity ด้วยข้อมูลสังเคราะห์<br/><strong>ยังไม่ถือว่าผ่าน production</strong></span></div></Panel></div>
- <Panel title="งานล่าสุด" eyebrow="RECENT ANALYSES" action={<LinkButton to="analyses">ดูประวัติทั้งหมด</LinkButton>}>{jobs.length?<div className="table-scroll"><table><thead><tr><th>ข้อมูล</th><th>แหล่งข้อมูล</th><th>สถานะ</th><th>โมเดลครบ</th><th>รับงานเมื่อ</th><th>ผล</th></tr></thead><tbody>{jobs.slice(0,5).map(j=><tr key={j.id}><td><strong>{j.dataset.name}</strong><small>{number(j.dataset.rows)} แถว · {j.mode==='comparison'?'เปรียบเทียบ 3 โมเดล':'งานตรวจ IT'}</small></td><td><Source value={j.dataset.source}/></td><td><Status value={j.status}/></td><td>{j.complete_models}/{j.runs.length}</td><td>{date(j.created_at)}</td><td><a className="text-link" href={'#analyses/'+j.id}>เปิดผล <ArrowUpRight size={16}/></a></td></tr>)}</tbody></table></div>:<Empty title="พร้อมเริ่มวิเคราะห์ไฟล์แรก" detail="อัปโหลด 115 features ตรวจรูปแบบข้อมูล แล้วเลือก RF36 fold สำหรับงานนี้" action={<LinkButton to="analyses/new">เริ่มงานวิเคราะห์</LinkButton>}/>}</Panel>
- <div className="scope-footer"><Shield size={18}/><p>ผลการประเมินเป็นข้อมูลประกอบการตรวจสอบ · ไม่สร้างเวลา IP หรือ MAC ที่ไม่มีในข้อมูล และไม่ปิดกั้นอุปกรณ์อัตโนมัติ</p><a href="#system" className="text-link">ขอบเขตระบบ <ArrowUpRight size={14}/></a></div></>;
+function Workspace({user,onLogout}:{user:User;onLogout:()=>void}) {
+  const path=location.pathname;
+  const item=navigation.flatMap(g=>g.items).find(([key])=>appPath(key)===path);
+  const route=item?.[0]??(path==='/app'||path==='/app/'?'overview':
+    path.startsWith('/app/analyses/')?'analysis-detail':path.startsWith('/app/reviews/')?'review-detail':
+    path==='/app/cases'||path.startsWith('/app/cases/')?'cases':
+    path==='/app/exports'?'exports':path==='/app/views'?'views':
+    path==='/app/account'?'account':path==='/app/notifications'?'notifications':path==='/app/admin/monitoring'?'monitoring':'unknown');
+  const [features,setFeatures]=useState<Phase1Features|null>(null);
+  const [featureError,setFeatureError]=useState('');
+  const [featureAttempt,setFeatureAttempt]=useState(0);
+  useEffect(()=>{
+    if(user.must_change_password)return;
+    const controller=new AbortController();
+    setFeatureError('');
+    void request<Phase1Features>('/phase1/features',{headers:{'X-Sentinel-Passive':'1'},signal:controller.signal})
+      .then(next=>{if(!controller.signal.aborted)setFeatures(next);})
+      .catch(e=>{if(!controller.signal.aborted)setFeatureError(errorText(e));});
+    return ()=>controller.abort();
+  },[user.must_change_password,featureAttempt]);
+  const allowed=!user.must_change_password||route==='account';
+  const has=(permission:string)=>user.permissions.includes(permission);
+  const permitted=allowed&&(!item?.[3]||has(item[3]))&&(route!=='monitoring'||has('system.read'));
+  const [data,setData]=useState<PageData|null>(null);
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [version,setVersion]=useState(0);
+  const load=useCallback(async()=>{
+    if(!permitted)return;
+    setBusy(true);setError('');
+    try{
+      const [jobs,tasks,reports,users,assignees,catalog,comparison,comparisonDatasets,profile,history,health]=await Promise.all([
+        route==='overview'?request<{items:Analysis[]}>('/analyses'):null,
+        route==='overview'?request<{items:Task[];summary:ReviewSummary}>('/review-queue?state=active&limit=8'):null,
+        route==='reports'?request<{items:Report[]}>('/reports'):null,
+        ['admin','analysis-detail'].includes(route)&&user.permissions.includes('user.manage')?request<{items:ManagedUser[]}>('/users'):null,
+        route==='review-detail'&&user.permissions.includes('review.assign')?request<{items:Assignee[]}>('/review-assignees'):null,
+        ['models','system'].includes(route)&&user.permissions.includes('model.detail.read')?request<Catalog>('/models'):null,
+        route==='comparisons'?request<ComparisonOptions>('/comparison-options'):null,
+        route==='comparisons'?request<{items:ComparisonDataset[]}>('/comparison-datasets'):null,
+        route==='analyses/new'?request<AnalysisProfile>('/analysis-profile'):null,
+        route==='evaluations'?request<History>('/evaluations/historical'):null,
+        route==='system'?request<Health>('/health'):null,
+      ]);
+      setData({jobs:jobs?.items??[],tasks:tasks?.items??[],reviewSummary:tasks?.summary??null,reports:reports?.items??[],users:users?.items??[],assignees:assignees?.items??[],catalog,comparison,comparisonDatasets:comparisonDatasets?.items??[],profile,history,health});
+      setVersion(v=>v+1);
+    }catch(e){setError(errorText(e));}finally{setBusy(false);}
+  },[permitted,route,user.permissions]);
+  useEffect(()=>{void load();},[load]);
+  async function logout(){
+    try{await post('/auth/logout');onLogout();}catch(e){setError(errorText(e));}
+  }
+  const goLogin=()=>location.assign(loginPath(path));
+  const created=(job:Analysis)=>location.assign(appPath('analyses/'+job.id));
+  const id=path.split('/').at(-1)??'';
+  const phase1Workspace:NavItem[]=[
+    navigation[0].items[0],navigation[0].items[3],navigation[0].items[2],navigation[0].items[1],
+  ];
+  if(features?.cases)phase1Workspace.push(['cases','เคสคำเตือน',ClipboardList,'']);
+  phase1Workspace.push(features?.exports?['exports','รายงาน',FileText,'']:navigation[0].items[4]);
+  if(features?.views)phase1Workspace.push(['views','ชุดตัวกรอง',Settings2,'']);
+  const menu=features&&(features.cases||features.exports||features.views)
+    ?[{...navigation[0],items:phase1Workspace},...navigation.slice(1)]:navigation;
+  const activeRoute:Record<string,string>={'analysis-detail':'analyses','review-detail':'review-queue',reports:features?.exports?'exports':'reports'};
+  const headings:Record<string,string>={account:'บัญชีของฉัน',cases:'เคสคำเตือน',exports:'รายงาน',views:'ชุดตัวกรอง',notifications:'การแจ้งเตือน','analysis-detail':'ผลวิเคราะห์','review-detail':'ทบทวนคำเตือน'};
+  const nav=<><a className="brand" href="/app/overview"><span className="brand-icon"><Shield size={20}/></span><span>IoT Sentinel<small>{user.site}</small></span></a>
+    {!user.must_change_password&&<nav aria-label="เมนูพื้นที่ทำงาน">{menu.map(g=>{
+      const visible=g.items.filter(entry=>!entry[3]||has(entry[3]));
+      return visible.length>0&&<div className="nav-group" key={g.title}><p>{g.title}</p>{visible.map(([key,label,Icon])=>{
+        const active=(activeRoute[route]??route)===key;
+        return <a key={key} href={appPath(key)} className={active?'active':''} aria-current={active?'page':undefined}><Icon size={19}/><span>{label}</span></a>;
+      })}</div>;
+    })}</nav>}
+  </>;
+  let page;
+  if(!permitted)page=<Empty title="บัญชีนี้ไม่มีสิทธิ์เข้าหน้านี้" detail="ติดต่อผู้ดูแล site เพื่อขอสิทธิ์ตามหน้าที่" action={<LinkButton to="overview">กลับภาพรวม</LinkButton>}/>;
+  else if(error)page=<Notice tone="danger">{error} <button className="button" onClick={()=>void load()}>ลองใหม่</button></Notice>;
+  else if(route==='account')page=<AccountPage user={user} onLogout={onLogout}/>;
+  else if(route==='guide')page=<GuidePage user={user} features={features}/>;
+  else if(route==='notifications')page=<NotificationsPage canManage={has('system.read')}/>;
+  else if(['cases','exports','views'].includes(route)&&!features)page=featureError
+    ?<Notice tone="danger">{featureError} <Button variant="outline" onClick={()=>setFeatureAttempt(v=>v+1)}>ลองใหม่</Button></Notice>:<Loading/>;
+  else if(route==='cases')page=features?.cases?<CasesPage id={path==='/app/cases'?undefined:id} user={user} exportsEnabled={features.exports}/>:<Notice>ยังไม่ได้เปิดใช้เคส</Notice>;
+  else if(route==='exports')page=features?.exports?<ReportExportsPage casesEnabled={features.cases}/>:<Notice>ยังไม่ได้เปิดใช้รายงาน PDF และ CSV</Notice>;
+  else if(route==='views')page=features?.views?<SavedViewsPage casesEnabled={features.cases}/>:<Notice>ยังไม่ได้เปิดใช้ชุดตัวกรอง</Notice>;
+  else if(!data)page=<Loading/>;
+  else switch(route){
+    case 'overview':page=<Overview jobs={data.jobs} tasks={data.tasks} summary={data.reviewSummary} user={user} features={features}/>;break;
+    case 'analyses':page=<HistoryPage user={user} version={version}/>;break;
+    case 'analyses/new':page=<NewAnalysis profile={data.profile} user={user} onLogin={goLogin} onCreated={created}/>;break;
+    case 'comparisons':page=<NewAnalysis catalog={data.comparison} existing={data.comparisonDatasets} user={user} onLogin={goLogin} onCreated={created} comparison/>;break;
+    case 'analysis-detail':page=<AnalysisDetail id={id} user={user} users={data.users} version={version} onRefresh={load} exportsEnabled={Boolean(features?.exports)}/>;break;
+    case 'review-detail':
+    case 'review-queue':page=<ReviewPage id={route==='review-detail'?id:undefined} user={user} users={data.assignees} version={version} onRefresh={load}/>;break;
+    case 'reports':page=<ReportsPage reports={data.reports} user={user} onLogin={goLogin}/>;break;
+    case 'models':page=data.catalog&&<ModelsPage catalog={data.catalog} user={user} onRefresh={load}/>;break;
+    case 'evaluations':page=<EvaluationPage history={data.history}/>;break;
+    case 'admin':page=<AdminPage user={user} users={data.users} version={version} onRefresh={load}/>;break;
+    case 'system':page=data.catalog&&<SystemPage health={data.health} catalog={data.catalog}/>;break;
+    case 'monitoring':page=<MonitoringPage/>;break;
+    default:page=<Empty title="ไม่พบหน้า" detail="เลือกเมนูในพื้นที่ทำงาน" action={<LinkButton to="overview">กลับภาพรวม</LinkButton>}/>;
+  }
+  return <div className="app-shell">
+    <a className="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+    <aside className="sidebar">{nav}</aside>
+    <div className="main-shell"><header className="topbar">
+      <div className="breadcrumbs">
+        <Sheet>
+          <SheetTrigger asChild><Button variant="ghost" size="icon" className="ui-icon mobile-only" aria-label="เปิดเมนูหลัก"><Menu/></Button></SheetTrigger>
+          <SheetContent side="left" className="workspace-sheet" aria-describedby={undefined} showCloseButton={false}>
+            <SheetHeader><SheetTitle>เมนูพื้นที่ทำงาน</SheetTitle><SheetClose asChild><Button variant="ghost" size="icon" className="ui-icon" aria-label="ปิดเมนูหลัก"><X/></Button></SheetClose></SheetHeader>
+            <div className="mobile-nav">{nav}</div>
+          </SheetContent>
+        </Sheet>
+        <strong>{item?.[1]??headings[route]??'พื้นที่ทำงาน'}</strong>
+      </div>
+      <div className="topbar-actions">
+        {!user.must_change_password&&<NotificationBell/>}
+        {!user.must_change_password&&<Button asChild variant="ghost" size="icon" className="ui-icon">
+          <a href={appPath('guide')} aria-label="เปิดคู่มือการใช้งาน" title="คู่มือการใช้งาน"><CircleHelp aria-hidden="true"/></a>
+        </Button>}
+        <ThemeControl/>
+        <Button variant="ghost" size="icon" className="ui-icon" aria-label="โหลดข้อมูลล่าสุด" title="โหลดข้อมูลล่าสุด" disabled={busy} onClick={()=>void load()}><RefreshCw/></Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="profile-trigger" aria-label="เมนูบัญชี">
+              <span className="avatar">{user.username.slice(0,1).toUpperCase()}</span>
+              <span className="profile-name">{user.username}</span><ChevronDown/>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="theme-menu">
+            <DropdownMenuItem asChild><a href="/app/account"><UserRound/>บัญชีของฉัน</a></DropdownMenuItem>
+            <DropdownMenuItem onSelect={()=>void logout()}><LogOut/>ออกจากระบบ</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header><main id="main-content" tabIndex={-1}>
+      {permitted&&features&&(route==='analyses'||route==='review-queue'||route==='reports')&&<div className="inline-actions mb-4">
+        {features.views&&route==='analyses'&&<LinkButton to="views?resource=analyses">ชุดตัวกรองงานวิเคราะห์</LinkButton>}
+        {features.views&&route==='review-queue'&&<LinkButton to="views?resource=reviews">ชุดตัวกรองงานทบทวน</LinkButton>}
+        {features.cases&&route==='review-queue'&&<LinkButton to="cases">จัดกลุ่มคำเตือนเป็นเคส</LinkButton>}
+        {features.exports&&route==='reports'&&<LinkButton to="exports">รายงาน PDF และ CSV</LinkButton>}
+      </div>}
+      <Suspense fallback={<Loading/>}>{page}</Suspense>
+    </main></div>
+  </div>;
+}
+
+function PrivateEntry() {
+  const [user,setUser]=useState<User|null>(null);
+  const [error,setError]=useState('');
+  useEffect(()=>{
+    let active=true;
+    const end=(expired:boolean)=>{
+      if(!active)return;
+      setUser(null);
+      location.replace(loginPath(location.pathname,expired));
+    };
+    const sessionChanged=(event:Event)=>{
+      if((event as CustomEvent).detail==='PASSWORD_CHANGE_REQUIRED') {
+        setUser(null);location.replace('/app/account');
+      } else end(true);
+    };
+    async function check(){
+      try{
+        const next=await request<User>('/auth/me',{headers:{'X-Sentinel-Passive':'1'}});
+        if(!active)return;
+        if(next.must_change_password&&location.pathname!=='/app/account'){setUser(null);location.replace('/app/account');return;}
+        setError('');
+        setUser(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);
+      }catch(e){
+        if(!active)return;
+        setUser(null);
+        if(e instanceof ApiError&&e.status===401)end(true);
+        else setError(errorText(e));
+      }
+    }
+    const restored=(event:PageTransitionEvent)=>{if(event.persisted){setUser(null);void check();}};
+    window.addEventListener('sentinel-session-changed',sessionChanged);
+    window.addEventListener('focus',check);
+    window.addEventListener('pageshow',restored);
+    const timer=window.setInterval(check,30000);
+    void check();
+    return ()=>{active=false;clearInterval(timer);window.removeEventListener('sentinel-session-changed',sessionChanged);window.removeEventListener('focus',check);window.removeEventListener('pageshow',restored);};
+  },[]);
+  if(error)return <main className="auth-main"><Notice tone="danger">{error}</Notice><a className="button" href="/login">ไปหน้าเข้าสู่ระบบ</a></main>;
+  if(!user)return <Loading/>;
+  return <Workspace key={user.id+user.role+user.permissions.join(',')} user={user} onLogout={()=>{setUser(null);location.replace('/login')}}/>;
 }
 
 export default function App(){
- const [route,setRoute]=useState(location.hash.slice(1)||'overview'),[catalog,setCatalog]=useState<Catalog|null>(null),[health,setHealth]=useState<Health|null>(null),[history,setHistory]=useState<History|null>(null),[user,setUser]=useState<User|null>(null),[users,setUsers]=useState<User[]>([]),[jobs,setJobs]=useState<Analysis[]>([]),[tasks,setTasks]=useState<Task[]>([]),[reports,setReports]=useState<Report[]>([]),[setup,setSetup]=useState(false),[auth,setAuth]=useState(false),[menu,setMenu]=useState(false),[help,setHelp]=useState(false),[error,setError]=useState(''),[loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[version,setVersion]=useState(0),[updates,setUpdates]=useState(false);
- useEffect(()=>{const change=()=>{setRoute(location.hash.slice(1)||'overview');setMenu(false);window.scrollTo({top:0})};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[]);
- const load=useCallback(async()=>{setRefreshing(true);setError('');try{const [c,h,b,hist,me]=await Promise.all([request<Catalog>('/models'),request<Health>('/health'),request<{setup_required:boolean}>('/bootstrap'),request<History>('/evaluations/historical'),request<User>('/auth/me').catch(e=>{if(e.status===401)return null;throw e})]);setCatalog(c);setHealth(h);setSetup(b.setup_required);setHistory(hist);setUser(me);if(me){const [j,t,r,u]=await Promise.all([request<{items:Analysis[]}>('/analyses'),request<{items:Task[]}>('/review-queue'),request<{items:Report[]}>('/reports'),request<{items:User[]}>('/users')]);setJobs(j.items);setTasks(t.items);setReports(r.items);setUsers(u.items)}else{setJobs([]);setTasks([]);setReports([]);setUsers([])}setVersion(v=>v+1);setUpdates(false)}catch(e){setError(errorText(e))}finally{setLoading(false);setRefreshing(false)}},[]);
- useEffect(()=>{void load()},[load]);
- useEffect(()=>{if(!user||!jobs.some(j=>!terminal(j.status)))return;let alive=true;const timer=window.setInterval(()=>{request<{items:Analysis[]}>('/analyses').then(r=>{if(alive&&JSON.stringify(r.items.map(j=>[j.id,j.status,j.runs.map(r=>[r.status,r.completed_rows])]))!==JSON.stringify(jobs.map(j=>[j.id,j.status,j.runs.map(r=>[r.status,r.completed_rows])]))){setUpdates(true)}}).catch(()=>{})},4000);return()=>{alive=false;clearInterval(timer)}},[user?.id,jobs]);
- async function logout(){try{await post('/auth/logout');await load()}catch(e){setError(errorText(e))}}
- const active=route==='models'?'models':route.startsWith('analyses/new')?'analyses/new':route.startsWith('analyses')?'analyses':route.startsWith('review-queue')?'review-queue':route;
- const title=navigation.flatMap(g=>g.items).find(item=>item[0]===active)?.[1]??'พื้นที่ทำงาน';
- const navContent=<><a className="brand" href="#overview" aria-label="IoT Sentinel หน้าภาพรวม"><span className="brand-icon"><Shield size={25}/></span><span>IoT Sentinel<small>SECURITY WORKSPACE</small></span></a><div className="workspace-chip"><span className="workspace-symbol">L</span><div><strong>Local workspace</strong><small>{user?.site??'Offline analysis'}</small></div><Badge>LOCAL</Badge></div><nav aria-label="เมนูหลัก">{navigation.map(g=><div className="nav-group" key={g.group}><p>{g.group}</p>{g.items.map(([path,label,Icon])=><a key={path} href={'#'+path} aria-current={active===path?'page':undefined} className={active===path?'active':''} onClick={()=>setMenu(false)}><Icon size={19}/><span>{label}</span>{path==='review-queue'&&tasks.some(t=>t.state!=='closed')&&<b className="nav-count">{tasks.filter(t=>t.state!=='closed').length}</b>}{path==='monitoring'&&<span className="soon-label">Soon</span>}</a>)}</div>)}</nav><div className="sidebar-bottom"><div><span className="service-dot" style={{background:health?.api==='ready'?'var(--iot-success)':'var(--iot-unknown)'}}/><strong>Local API</strong><Badge>Offline scope</Badge></div><p>CSV + saved models<br/>Live / AE ยังไม่เปิดใช้งาน</p><a className="text-link" href="#system">ดูสถานะและขอบเขต <ArrowUpRight size={15}/></a></div></>;
- return <div className="app-shell"><a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus()}}>ข้ามไปยังเนื้อหา</a><aside className="sidebar">{navContent}</aside><div className="main-shell"><header className="topbar"><div className="breadcrumbs"><button className="icon-button mobile-only" aria-label="เปิดเมนูหลัก" onClick={()=>setMenu(true)}><Menu size={22}/></button><span>พื้นที่ทำงาน</span><ChevronRight size={14}/><strong>{title}</strong></div><div className="topbar-actions"><button className="icon-button" aria-label="อัปเดตข้อมูลระบบ" disabled={refreshing} onClick={load}><RefreshCw size={18}/></button><span className="local-indicator"><span className="status-dot"/> Local only</span><button className="icon-button" aria-label="คำแนะนำการใช้งาน" onClick={()=>setHelp(true)}><CircleHelp size={20}/></button>{user?<><button className="account-chip" onClick={()=>{location.hash='admin'}}><span className="avatar">{user.username.slice(0,1).toUpperCase()}</span><span>{user.username}<small>{user.role}</small></span></button><button className="icon-button" onClick={logout} aria-label="ออกจากระบบ"><LogOut size={18}/></button></>:<button className="button small" onClick={()=>setAuth(true)}><LogIn size={16}/>{setup?'ตั้งค่าบัญชี':'เข้าสู่ระบบ'}</button>}</div></header>
- <main id="main-content" tabIndex={-1}>{error&&<Notice tone="danger">{error} <button className="button" disabled={refreshing} onClick={load}><RefreshCw size={15}/> ลองใหม่</button></Notice>}{updates&&<div className="update-strip" role="status"><span><RefreshCw size={17}/> มีความคืบหน้าหรือผลใหม่</span><button className="button" disabled={refreshing} onClick={load}>โหลดผลล่าสุด</button></div>}{loading?<Loading/>:catalog?<>{active==='overview'?<Overview jobs={jobs} tasks={tasks} user={user} catalog={catalog} onLogin={()=>setAuth(true)}/>:active==='analyses/new'||active==='comparisons'?<NewAnalysis key={active} catalog={catalog} user={user} onLogin={()=>setAuth(true)} comparison={active==='comparisons'} onCreated={job=>{location.hash='analyses/'+job.id;void load()}}/>:route.startsWith('analyses/')?<AnalysisDetail key={route} id={route.split('/')[1]} user={user} users={users} version={version} onRefresh={load}/>:active==='analyses'?<HistoryPage jobs={jobs} user={user} onLogin={()=>setAuth(true)}/>:active==='review-queue'?<ReviewPage key={route} tasks={tasks} id={route.split('/')[1]} users={users} user={user} version={version} onRefresh={load} onLogin={()=>setAuth(true)}/>:active==='models'?<ModelsPage catalog={catalog} user={user} onRefresh={load}/>:active==='evaluations'?<EvaluationPage history={history}/>:active==='reports'?<ReportsPage reports={reports} user={user} onLogin={()=>setAuth(true)}/>:active==='monitoring'?<MonitoringPage/>:active==='system'?<SystemPage health={health} catalog={catalog}/>:active==='admin'?<AdminPage user={user} users={users} version={version} onRefresh={load}/>:<Empty title="ไม่พบหน้าที่ต้องการ" detail="เลือกเมนูด้านข้างเพื่อกลับไปยังพื้นที่ทำงาน" action={<LinkButton to="overview">กลับภาพรวม</LinkButton>}/>}</>:<Empty title="ยังโหลดระบบไม่สำเร็จ" detail="ตรวจว่าบริการ local ยังทำงานอยู่ แล้วลองโหลดอีกครั้ง" action={<button className="button" onClick={load}>ลองใหม่</button>}/>}<footer className="app-footer"><span>IoT Sentinel <b>·</b> Local prototype 0.2</span><span>Software readiness ≠ model qualification</span></footer></main></div>
- {auth&&<AuthDialog setup={setup} onClose={()=>setAuth(false)} onSuccess={u=>{setUser(u);void load()}}/>}{menu&&<Dialog title="เมนูหลัก" onClose={()=>setMenu(false)}><div className="mobile-nav">{navContent}</div></Dialog>}{help&&<Dialog title="เริ่มใช้งาน IoT Sentinel" onClose={()=>setHelp(false)}><div className="dialog-body"><ol className="help-steps"><li>ตั้งค่าบัญชี local ครั้งแรก หรือเข้าสู่ระบบ</li><li>เตรียม CSV ที่มีชื่อ features ครบ 115 คอลัมน์</li><li>ตรวจไฟล์ แล้วเลือก RF36 fold อย่างชัดเจน</li><li>เปิดผล ทบทวนคำเตือนหลัก และออกรายงาน</li></ol><Notice>ห้องเปรียบเทียบใช้ไฟล์เดียวกันกับ 3 โมเดล และต้องเลือกหนึ่ง fold ต่อโมเดล ไม่มีการโหวตหรือเฉลี่ยคะแนน</Notice><p>บริการ local และ worker ต้องเปิดอยู่ งานที่รับไว้จึงจะทำต่อได้แม้ปิดหน้าเว็บ</p><LinkButton to="monitoring">แนวทางตรวจอุปกรณ์อัตโนมัติ</LinkButton></div></Dialog>}
- </div>;
+  const path=location.pathname;
+  const oldRoute=location.hash.slice(1);
+  const legacyPath=path==='/'&&/^(overview|analyses|review-queue|models|comparisons|evaluations|reports|system|admin|monitoring)(\/|$)/.test(oldRoute)?safeDestination(appPath(oldRoute)):null;
+  useEffect(()=>{if(legacyPath)location.replace(legacyPath);},[legacyPath]);
+  if(legacyPath)return <Loading/>;
+  if(path==='/login')return <LoginPage/>;
+  if(path==='/app'||path.startsWith('/app/'))return <PrivateEntry/>;
+  return <LandingPage/>;
 }
-
-
-

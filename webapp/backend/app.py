@@ -14,18 +14,20 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
+from urllib.parse import quote
 from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from .common import APP_ROOT, DATA, HANDOFF, MAX_BYTES, MAX_ROWS, RF_PYTHON, connect, initialize, job_dict, now, read_json
 
 initialize()
-app = FastAPI(title="IoT Sentinel · Local prototype", version="0.1.0")
+app = FastAPI(title="IoT Sentinel · Local prototype", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 UI_DEMO_ID = "demo-interface-v2"
 
@@ -60,6 +62,9 @@ def supervise(job_id, process):
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     request.state.request_id = uuid4().hex
+    path = request.url.path
+    if (path == '/api' or path.startswith('/api/')) and not path.startswith('/api/v1/'):
+        return policy_error(request, 410, 'LEGACY_RETIRED', 'API รุ่นเดิมปิดให้บริการแล้ว')
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         if request.headers.get("x-sentinel-local") != "1":
             if request.url.path.startswith('/api/v1/'):
@@ -72,6 +77,15 @@ async def local_only(request: Request, call_next):
                 return JSONResponse(dict(code='ORIGIN_FORBIDDEN',message='ไม่อนุญาตคำขอจากเว็บไซต์อื่น',request_id=request.state.request_id,retryable=False,field_errors=[]),status_code=403)
             return JSONResponse({"message": "ไม่อนุญาตคำขอจากเว็บไซต์อื่น"}, status_code=403)
     try:
+        public_auth = {('POST', '/api/v1/auth/login'), ('POST', '/api/v1/auth/setup')}
+        if path.startswith('/api/v1/') and (request.method, path) not in public_auth:
+            request.state.user = await run_in_threadpool(session_user, request)
+            if not request.state.user:
+                return policy_error(request, 401, 'AUTH_REQUIRED', 'กรุณาเข้าสู่ระบบเพื่อเข้าถึงข้อมูลส่วนตัว')
+            account_only = {'/api/v1/auth/me', '/api/v1/auth/password', '/api/v1/auth/logout',
+                            '/api/v1/auth/logout-all', '/api/v1/auth/sessions'}
+            if request.state.user['must_change_password'] and path not in account_only:
+                return policy_error(request, 403, 'PASSWORD_CHANGE_REQUIRED', 'กรุณาเปลี่ยนรหัสผ่านชั่วคราวก่อนเริ่มงาน')
         response = await call_next(request)
     except Exception:
         if not request.url.path.startswith('/api/v1/'):
@@ -83,6 +97,12 @@ async def local_only(request: Request, call_next):
     response.headers["X-Request-ID"] = request.state.request_id
     response.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/api") else "no-cache"
     return response
+
+
+def policy_error(request, status, code, message):
+    return JSONResponse(dict(code=code, message=message, request_id=request.state.request_id,
+                             retryable=False, field_errors=[]), status_code=status,
+                        headers={'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
 
 def registry():
@@ -340,17 +360,41 @@ def demo():
 
 
 from .console.api import router as console_router
+from .console.access import session_user
 from .console.queue import start as start_console_queue, stop as stop_console_queue
+from .console import cases, notifications, report_exports, saved_views
 app.include_router(console_router)
+for phase1_router in (cases.router, report_exports.router, saved_views.router):
+    app.include_router(phase1_router, prefix="/api/v1")
 
 @app.on_event('startup')
 def console_startup():
+    notifications.start()
+    if notifications.enabled():
+        report_exports.start()
     start_console_queue()
 
 @app.on_event('shutdown')
 def console_shutdown():
     stop_console_queue.set()
+    notifications.stop()
+    report_exports.stop()
 
-dist = APP_ROOT / "frontend/dist"
+preview_build = os.environ.get("SENTINEL_CONSOLE_PREVIEW_BUILD")
+dist = (APP_ROOT / preview_build).resolve() if preview_build else APP_ROOT / "frontend/dist"
+if preview_build and not dist.is_relative_to(APP_ROOT / ".localdata"):
+    raise RuntimeError("The preview build must be inside webapp/.localdata/")
 if dist.is_dir():
+    @app.get('/login', include_in_schema=False)
+    def login_entry():
+        return FileResponse(dist / 'index.html', headers={'Cache-Control': 'no-store'})
+
+    @app.get('/app', include_in_schema=False)
+    @app.get('/app/{client_path:path}', include_in_schema=False)
+    def frontend_entry(request: Request):
+        if not session_user(request):
+            return RedirectResponse('/login?next=' + quote(request.url.path, safe=''), status_code=303,
+                                    headers={'Cache-Control': 'no-store'})
+        return FileResponse(dist / 'index.html', headers={'Cache-Control': 'no-store'})
+
     app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")

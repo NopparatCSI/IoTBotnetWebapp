@@ -50,31 +50,38 @@ Remove-Item Env:PAIR_RECEIVER_TEST_WORK
 
 ## ติดตั้งและเปิด IT Console
 
-ตั้ง API environment แยกจาก ML และ serving worker ใช้ Python 3.13 ตามสภาพแวดล้อม API ที่เคยใช้ ตรวจว่า `node --version` และ `npm --version` ทำงานได้ก่อน build frontend เวอร์ชัน Vite ที่ตรึงรองรับ Node 22
+ตั้ง API environment แยกจาก ML และ serving worker ใช้ Python 3.13 ตรวจ `node --version` และ `npm --version` ก่อน build frontend ชุดปัจจุบันทดสอบด้วย Node 20.18.1 และ npm 11.1.0
 
 ```powershell
 py -3.13 -m venv .venv-api
-.\.venv-api\Scripts\python.exe -m pip install fastapi==0.141.1 uvicorn==0.52.4 pydantic==2.13.5
+$apiPython = (Resolve-Path .venv-api/Scripts/python.exe).Path
+& $apiPython -m pip install -r webapp/requirements-api.txt -r webapp/requirements-phase1-pdf.txt
 Push-Location webapp/frontend
-npm install
-npm run build
+npm.cmd ci
+npm.cmd run build
 Pop-Location
 ```
 
-frontend ตรึงเวอร์ชัน dependency โดยตรงใน [package.json](webapp/frontend/package.json) การติดตั้งบนเครื่องใหม่ยังต้องตรวจการ resolve dependency และสร้าง lockfile จากการติดตั้งที่ผ่านการทดสอบก่อนเปลี่ยนคู่มือเป็น `npm ci`
+คำสั่ง `npm ci` ใช้ [lockfile ของ frontend](webapp/frontend/package-lock.json) ส่วนข้อกำหนด PDF อยู่ใน environment ของ API
 
-เปิดหน้าจอและตรวจ API ใน checkout ที่มีเฉพาะซอร์สด้วยคำสั่งด้านล่าง คิว worker จะยังไม่รับงานทำนาย ให้กด Ctrl+C เพื่อหยุดบริการ แล้วล้างค่าที่ตั้งไว้ในเทอร์มินัลนี้
+สำหรับ checkout ที่มีเฉพาะซอร์ส ให้สร้างผู้ดูแลครั้งแรกและเปิดเว็บด้วยคำสั่งด้านล่าง โหมดนี้เปิดหน้าเว็บและฟังก์ชัน Phase 1 ส่วนงานทำนายต้องเตรียม serving bundle และ worker ตามขั้นตอนถัดไป
 
 ```powershell
-$apiPython = (Resolve-Path .venv-api/Scripts/python.exe).Path
-$env:SENTINEL_CONSOLE_NO_QUEUE = '1'
 Push-Location webapp
-& $apiPython -B -m uvicorn backend.app:app --host 127.0.0.1 --port 8766
-Pop-Location
-Remove-Item Env:SENTINEL_CONSOLE_NO_QUEUE
+& $apiPython -B -m backend.console.bootstrap
+$env:SENTINEL_CONSOLE_NO_QUEUE = '1'
+$env:SENTINEL_PHASE1_NOTIFICATIONS = '1'
+$env:SENTINEL_PHASE1_CASES = '1'
+$env:SENTINEL_PHASE1_REPORTS = '1'
+try {
+    & $apiPython -B -m uvicorn backend.app:app --host 127.0.0.1 --port 8766
+} finally {
+    Remove-Item Env:SENTINEL_CONSOLE_NO_QUEUE,Env:SENTINEL_PHASE1_NOTIFICATIONS,Env:SENTINEL_PHASE1_CASES,Env:SENTINEL_PHASE1_REPORTS
+    Pop-Location
+}
 ```
 
-เปิด <http://127.0.0.1:8766/#overview> และสร้างบัญชีผู้ดูแลคนแรกในเครื่องนี้ ตรวจ API ที่ <http://127.0.0.1:8766/api/v1/health> ดู [คู่มือหน้าจอและวิธีใช้](webapp/README_TH.md)
+เปิด [หน้าเข้าสู่ระบบ](http://127.0.0.1:8766/login) ด้วยบัญชีที่สร้างไว้ จากนั้นเปิด **ช่วยเหลือ → คู่มือการใช้งาน** ใช้ Ctrl+C เพื่อหยุดบริการ หรือเรียก `webapp\stop-local.cmd -ApiPython $apiPython` จากอีกเทอร์มินัลที่ตั้งตัวแปร `$apiPython` เป็นพาธเดียวกัน ดู [วิธีใช้ IT Console](webapp/README_TH.md) และ [การเปลี่ยนแปลงล่าสุด](webapp/CHANGELOG_TH.md)
 
 สำหรับงานทำนายออฟไลน์เต็มรูปแบบ ให้เจ้าของโครงการส่งชุด release ที่ทีมมีสิทธิ์ใช้ แยกจาก repository และคืนไฟล์ตามพาธใน [serving registry](webapp/releases/it-console-v1/serving-registry.json) รายการนี้ผูกทั้งโมเดล 9 bundles และ dependencies 61 พาธรวมกัน โดยพาธใน `deliverables/` ครอบคลุมชุด RF36 และ adapter ส่วน `results/rf_xgb_v44/` ครอบคลุม RF44, XGBoost44 และ native runtime ที่ตรึงไว้ เครื่องใหม่ต้องใช้ worker Python 3.11.15 กับเวอร์ชันแพ็กเกจตรงกับ registry รวม XGBoost 3.0.5 ที่ตรึงไว้
 
@@ -89,7 +96,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Serving parity failed' }
 
 หลังเปิดบริการ ใช้ [ไฟล์ตัวอย่างสังเคราะห์ 115 ฟีเจอร์](webapp/examples/synthetic-mixed-inputs.csv) ตรวจเส้นทางอัปโหลด คิว ผล และ review ก่อนใช้ข้อมูลอื่น ไฟล์ 42 ฟีเจอร์ของ B42 ต้องใช้โมเดลตามสัญญา B42 ที่จะฝึกในอนาคต
 
-## เตรียม commit แรกบน GitHub
+## เตรียมส่งอัปเดตเว็บขึ้น GitHub
 
 ใช้โฟลเดอร์ `ML1byPlanE` เป็นรากเดียว [กฎเลือกไฟล์](.gitignore) เปิดเฉพาะหมวดซอร์ส เอกสารที่ใช้ต่อ ข้อมูลกำกับ และสัญญาที่จำเป็น ส่วน [กฎรักษาไบต์](.gitattributes) เก็บไฟล์ตามไบต์เดิมเพื่อให้ SHA ที่ตรึงยังตรวจได้หลัง clone
 
@@ -98,18 +105,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Serving parity failed' }
 | ซอร์สและสคริปต์ ทดสอบ ค่าตั้ง เอกสาร สคีมา B42 ตัวอย่างสังเคราะห์ และ serving registry | raw capture และ dataset, weights และผลรายแถว, ชุด serving RF36/RF44/XGBoost44, หลักฐานทดลองฉบับเต็ม |
 | ไฟล์ติดตั้งและตัวเรียกโปรเจกต์ | runtime ให้สร้างใหม่ตามคู่มือ ส่วนฐานข้อมูล บัญชี กุญแจ แคช และ build output ให้เก็บในเครื่อง |
 
-รันจากรากนี้ หลังสร้าง Git repo ถ้ายังไม่มี และตรวจชื่อไฟล์ก่อน stage
+สำหรับอัปเดต Phase 1 ให้ตรวจเฉพาะซอร์สเว็บและไฟล์ประกอบจากราก repository
 
 ```powershell
-git init -b main
-git add --dry-run -- .
+git status --short
+git add --dry-run -- .gitignore README.md webapp
 git check-ignore -v DatasetsIoTBotnet/ results/ models/research_reference/model.joblib webapp/.localdata/ .venv/
-git add -- .
-git diff --cached --stat
-git diff --cached --name-only
 ```
 
-ตรวจรายการที่ stage และสิทธิ์แบ่งปันข้อมูลกับทีมก่อน commit และตั้ง remote ของทีม เอกสารประวัติบางฉบับอ้างพาธของเครื่องเดิมหรือผลที่ส่งแยก ให้ใช้ลิงก์สัมพัทธ์ใน README นี้เป็นจุดเริ่มสำหรับ checkout ใหม่
+เมื่อจะส่งอัปเดต ให้ stage รายการที่ตรวจแล้วและดู `git diff --cached --name-only` ก่อน commit ใช้ remote ของทีมที่ตั้งไว้ เอกสารประวัติบางฉบับอ้างพาธเดิมหรือหลักฐานที่ส่งแยก ให้ใช้ลิงก์สัมพัทธ์ใน README นี้เป็นจุดเริ่มสำหรับ checkout ใหม่
 
 ผลตรวจชุดส่งต่อวันที่ 8 พฤศจิกายน 2026 ในสำเนาที่เลือกด้วยกฎ Git มี 912 ไฟล์ รวมประมาณ 7 MiB ตรวจ layout 204 ไฟล์ เอกสารที่ตรึง 32 รายการ ทดสอบ B42 ด้วยข้อมูลสังเคราะห์ผ่าน 32 กรณี และ build frontend ด้วย dependency ที่มีในเครื่อง ตรวจการนำเข้าแอป API และตัวจัดการ health/catalog ในสำเนาแล้ว การติดตั้ง dependency จากแหล่งแพ็กเกจและการตรวจ serving parity บนเครื่องใหม่ยังเป็นขั้นตรวจรับของทีม
 

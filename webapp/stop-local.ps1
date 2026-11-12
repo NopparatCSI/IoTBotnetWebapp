@@ -1,10 +1,13 @@
 ﻿[CmdletBinding(SupportsShouldProcess=$true)]
-param([int]$Port=8766)
+param(
+    [int]$Port=8766,
+    [string]$ApiPython='D:\ProjectFinal4Y\.venv\Scripts\python.exe'
+)
 $ErrorActionPreference='Stop'
 if($Port -ne 8766){throw 'This launcher only manages the local web app on port 8766.'}
 $listeners=@(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
 if($listeners.Count -eq 0){Write-Host 'IoT Sentinel is already stopped (port 8766 is not listening).';exit 0}
-$expectedApi='D:\ProjectFinal4Y\.venv\Scripts\python.exe'
+$expectedApi=(Resolve-Path -LiteralPath $ApiPython -ErrorAction Stop).Path
 foreach($serverId in @($listeners | Select-Object -ExpandProperty OwningProcess -Unique)){
     $server=Get-CimInstance Win32_Process -Filter "ProcessId=$serverId"
     if(-not $server){continue}

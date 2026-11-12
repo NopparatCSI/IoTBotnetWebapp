@@ -71,6 +71,9 @@
 /webapp/*
 !/webapp/.gitignore
 !/webapp/README_TH.md
+!/webapp/CHANGELOG_TH.md
+!/webapp/requirements-api.txt
+!/webapp/requirements-phase1-pdf.txt
 !/webapp/start-local.cmd
 !/webapp/start-local.ps1
 !/webapp/stop-local.cmd

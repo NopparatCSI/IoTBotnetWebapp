@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,11 +53,30 @@ def initialize():
         CREATE TABLE IF NOT EXISTS analysis_readers(analysis_id TEXT REFERENCES analyses(id), user_id TEXT REFERENCES users(id), granted_by TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(analysis_id,user_id));
         CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY, actor TEXT, action TEXT NOT NULL, entity TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS account_permissions(user_id TEXT REFERENCES users(id), permission TEXT NOT NULL, PRIMARY KEY(user_id,permission));
+        CREATE TABLE IF NOT EXISTS analysis_exporters(analysis_id TEXT REFERENCES analyses(id), user_id TEXT REFERENCES users(id), granted_by TEXT REFERENCES users(id), created_at TEXT NOT NULL, expires_at TEXT NOT NULL, reason TEXT NOT NULL, PRIMARY KEY(analysis_id,user_id));
+        CREATE TABLE IF NOT EXISTS dataset_comparators(dataset_id TEXT REFERENCES datasets(id), user_id TEXT REFERENCES users(id), granted_by TEXT REFERENCES users(id), expires_at TEXT NOT NULL, reason TEXT NOT NULL, PRIMARY KEY(dataset_id,user_id));
         CREATE INDEX IF NOT EXISTS runs_status ON runs(status);
         CREATE INDEX IF NOT EXISTS analyses_owner ON analyses(owner,site,created_at);
         ''')
+        c.execute('BEGIN IMMEDIATE')
+        columns = {
+            'users': [('must_change', 'INTEGER NOT NULL DEFAULT 0'), ('revision', 'INTEGER NOT NULL DEFAULT 0'), ('temporary_expires', 'REAL')],
+            'sessions': [('created_at', 'REAL'), ('last_seen', 'REAL')],
+            'audit': [('site', 'TEXT')],
+            'analyses': [('profile_revision', 'INTEGER')],
+        }
+        for table, additions in columns.items():
+            existing = {row['name'] for row in c.execute(f'PRAGMA table_info({table})')}
+            for name, definition in additions:
+                if name not in existing:
+                    c.execute(f'ALTER TABLE {table} ADD COLUMN {name} {definition}')
+                    if table == 'sessions' and name == 'last_seen':
+                        c.execute('UPDATE sessions SET created_at=expires-28800,last_seen=? WHERE last_seen IS NULL', (time.time(),))
+                    if table == 'audit' and name == 'site':
+                        c.execute('UPDATE audit SET site=(SELECT site FROM users WHERE users.id=audit.actor) WHERE actor IS NOT NULL')
 def audit(c, actor, action, entity, payload=None):
-    c.execute('INSERT INTO audit VALUES(?,?,?,?,?,?)', (uid(), actor, action, entity, dump(payload or {}), now()))
+    c.execute('INSERT INTO audit(id,actor,action,entity,payload,created_at,site) VALUES(?,?,?,?,?,?,(SELECT site FROM users WHERE id=?))', (uid(), actor, action, entity, dump(payload or {}), now(), actor))
 def bundle(identifier):
     return next((b.copy() for b in REGISTRY['bundles'] if b['id'] == identifier), None)
 def snapshot(b):

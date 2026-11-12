@@ -1,7 +1,8 @@
 ﻿param(
     [string]$ApiPython = 'D:\ProjectFinal4Y\.venv\Scripts\python.exe',
     [string]$RfPython = "$env:USERPROFILE\miniconda3\envs\nongpla\python.exe",
-    [int]$Port = 8766
+    [int]$Port = 8766,
+    [switch]$DisablePhase1
 )
 # Keep UTF-8 with BOM for Windows PowerShell 5.1 compatibility.
 $ErrorActionPreference = 'Stop'
@@ -10,6 +11,24 @@ if (-not (Test-Path -LiteralPath $ApiPython)) { throw 'ไม่พบ Python �
 if (-not (Test-Path -LiteralPath $RfPython)) { throw 'ไม่พบ RF36 Python กรุณาระบุ -RfPython ที่ตรงกับ bundle' }
 if (-not (Test-Path -LiteralPath (Join-Path $appDirectory 'frontend\dist\index.html'))) { throw 'ยังไม่มี frontend build กรุณา build ก่อนเปิดเว็บ' }
 if ($Port -ne 8766) { throw 'ต้นแบบกำหนด local origin ที่ port 8766 กรุณาใช้ port เดิม' }
+if (-not $DisablePhase1) {
+    $pdfDependencies = Join-Path $appDirectory '.localdata\phase1-pdf'
+    if (Test-Path -LiteralPath $pdfDependencies -PathType Container) {
+        $env:PYTHONPATH = if ($env:PYTHONPATH) { "$pdfDependencies;$env:PYTHONPATH" } else { $pdfDependencies }
+    }
+    & $ApiPython -B -c 'import fpdf, uharfbuzz; fpdf.FPDF.set_text_shaping'
+    if ($LASTEXITCODE -ne 0) { throw 'Phase 1 PDF dependencies are unavailable. Use the existing PDF environment or start with -DisablePhase1.' }
+}
+$phase1 = if ($DisablePhase1) { '0' } else { '1' }
+$env:SENTINEL_PHASE1_NOTIFICATIONS = $phase1
+$env:SENTINEL_PHASE1_CASES = $phase1
+$env:SENTINEL_PHASE1_REPORTS = $phase1
+if ([string]::IsNullOrWhiteSpace($env:SENTINEL_CONSOLE_DATA)) {
+    $env:SENTINEL_CONSOLE_DATA = Join-Path $appDirectory '.localdata\it-console'
+}
+if ([string]::IsNullOrWhiteSpace($env:SENTINEL_DATA_DIR)) {
+    $env:SENTINEL_DATA_DIR = Join-Path $appDirectory '.localdata'
+}
 $env:SENTINEL_RF_PYTHON = $RfPython
 $env:SENTINEL_PORT = [string]$Port
 $env:PYTHONDONTWRITEBYTECODE = '1'
