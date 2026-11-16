@@ -1,11 +1,11 @@
 # IoT Sentinel · IT Console บน local
 
-ปรับปรุง 12 พฤศจิกายน 2026 สำหรับ Phase 1 และคู่มือในเว็บ ดู [การเปลี่ยนแปลง](./CHANGELOG_TH.md) และ [วิธีติดตั้งจาก checkout ใหม่](../README.md#ติดตั้งและเปิด-it-console)
+คู่มือ Phase 1 และ Dashboard ดู [ประวัติรุ่น](./CHANGELOG_TH.md) และ [คู่มือเตรียม Deploy บน Windows](./DEPLOY_TH.md)
 
 เปิด http://127.0.0.1:8766/ เพื่อดูหน้าแนะนำ แล้วเข้า `/login` ด้วยบัญชีเดิมหรือบัญชีที่ผู้ดูแลสร้าง สำหรับฐานข้อมูลใหม่ ผู้ดูแลสร้างบัญชีแรกจากเทอร์มินัลในโฟลเดอร์ `webapp` ด้วยคำสั่งนี้ ระบบจะถามชื่อบัญชีและรหัสผ่านโดยไม่แสดงรหัสบนจอ
 
 ```powershell
-& 'D:\ProjectFinal4Y\.venv\Scripts\python.exe' -B -m backend.console.bootstrap
+& '..\.venv-api\Scripts\python.exe' -B -m backend.console.bootstrap
 ```
 
 บัญชีใหม่และรหัสผ่านที่ผู้ดูแลตั้งใหม่ใช้รหัสชั่วคราวอายุ 24 ชั่วโมง เมื่อเข้าสู่ระบบให้ตั้งรหัสใหม่ที่หน้าบัญชี ผู้ใช้เปลี่ยนรหัสผ่านและยกเลิกเซสชันทุกอุปกรณ์ได้ การระงับบัญชี เปลี่ยนบทบาท และรีเซ็ตรหัสจะยกเลิกเซสชันของบัญชีนั้น เซสชันหมดอายุเมื่อไม่ใช้งาน 30 นาทีหรือครบ 8 ชั่วโมงหลังเข้าสู่ระบบ
@@ -13,6 +13,14 @@
 ไฟล์แอป build, dependencies ฝั่งเว็บ ข้อมูล รายงาน และผลทดสอบอยู่ภายใน `D:/ProjectFinal4Y1T/PlanForTestModel/ML1byPlanE/webapp/` เท่านั้น ใช้ Python environments ที่มีอยู่แล้วโดยไม่ติดตั้งหรือเปลี่ยน packages ของโมเดล
 
 ## สิ่งที่ทำงานได้จริงในรุ่นนี้
+
+### แดชบอร์ด
+
+- **ภาพรวม** แสดงงานของฉัน งานรอทบทวน งานเกินกำหนด สถานะเคส และสถานะงานวิเคราะห์ตามวันที่สร้าง กดตัวเลขหรือแท่งเพื่อกรองตารางในส่วนเดียวกัน ช่วงวันที่มีผลเฉพาะงานวิเคราะห์
+- **งานวิเคราะห์ → เปิดผล** เลือกโมเดลและกรองจากแท่งผลประเมิน ชนิดคำเตือน หรือช่วงคะแนน กราฟและตารางใช้ชุดแถวเดียวกัน กดหลักฐานเพื่อดูคะแนน จุดตัด และ bundle ของแถวนั้น
+- **แท็บเปรียบเทียบโมเดล** อยู่ในผลของงานเปรียบเทียบ แท่งจำนวนคำเตือนใช้แถวที่มีผลครบทั้งสามโมเดล ส่วนตารางรายคู่ใช้แถวที่มีผลครบของคู่ที่เลือก กดตัวเลขเพื่อกรองแถวหลักฐาน
+
+ชุดข้อมูลแดชบอร์ดอายุ 5 นาที กดรีเฟรชเพื่ออ่านสถานะล่าสุด รายงาน PDF/CSV/JSON จากหน้างานใช้ผลทั้งไฟล์ตามสิทธิ์ ตัวกรองแดชบอร์ดใช้กับการสำรวจบนหน้าจอในรุ่นนี้
 
 ### Phase 1 บนพอร์ตหลัก 8766
 
@@ -33,7 +41,7 @@ CSV จากหน้าเคสส่งออกเฉพาะแถวค�
 - RF36 ผ่าน sealed offline adapter เดิม; RF44 ผ่าน saved pipeline; XGBoost44 ใช้ native UBJ + Mask115 + DMatrix และ runtime 3.0.5 ที่ตรึงไว้ รับ115features ไม่มี scaler เพิ่ม คำนวณ float64 `1-p(benign)` และใช้ `score >= cutoff` เต็มความละเอียด
 - งานหลักมี child runs 1 หรือ 3 รายการ ตรึง schema/hash/runtime/adapter code/cutoff ต่อ run มี idempotency, attempt ledger, checkpoint ทุก100แถว, uniqueผลต่อrun+row, claim fencing, กู้ lease เกิน180วินาที, ยกเลิก และลองใหม่เฉพาะ run ที่ล้มเหลว/ยกเลิก โดยคงผลที่ commit แล้ว
 - SQLite queue เก็บงานถาวร worker เป็น process แยกจากหน้าเว็บ การปิดเบราว์เซอร์ไม่หยุดงานที่บริการรับไว้ ต้องเปิดบริการ local อยู่เพื่อ dispatch งานที่รอ
-- ผลรายแถว กราฟ RF36 ตามเลขแถว ตัวกรองคำเตือน/ความเห็นต่าง/ประเมินไม่ครบ และรายละเอียด score/cutoff/hash/candidate/margin หากโมเดลล้มเหลวแสดง null และประเมินไม่ได้ ไม่คืน benign แทน
+- ผลรายแถว กราฟคะแนนตามเลขแถว ตัวกรองคำเตือน/ความเห็นต่าง/ประเมินไม่ได้ และรายละเอียด score/cutoff/hash/candidate/margin หากโมเดลล้มเหลว แสดงสถานะประเมินไม่ได้และเว้นคะแนนของแถวนั้น
 - จับคู่ด้วย dataset_id + row_index แยก alert agreement จากชนิดของโมเดลที่แจ้งเตือน ไม่เฉลี่ยคะแนนหรือสร้าง fused prediction Primary ล้มเหลวไม่ถูกแทนด้วย challenger
 - สร้างคิวทบทวนจาก RF36 alert เพียงชุดเดียวต่อแถว มีผู้รับผิดชอบ workflow แยก disposition, checklist, เหตุผล, revisions และ conflict check การปิดงานหรือ review ไม่ใช่ ground-truth label
 - รายงาน JSON snapshot จาก transaction เดียว เก็บ lineage ผลทุกโมเดลและ review/events ตรวจสิทธิ์ซ้ำตอนดาวน์โหลด รายงานหมดอายุหลัง7วัน ไม่คำนวณ Accuracy/Recall/FPR เมื่อไม่มี labels
@@ -54,11 +62,11 @@ CSV จากหน้าเคสส่งออกเฉพาะแถวค�
 ## เปิดบริการใหม่
 
 ```powershell
-Set-Location 'D:\ProjectFinal4Y1T\PlanForTestModel\ML1byPlanE\webapp'
-.\start-local.ps1
+Set-Location webapp
+.\start-local.cmd
 ```
 
-API ใช้ `D:/ProjectFinal4Y/.venv/Scripts/python.exe` โดยค่าเริ่มต้น ส่วน worker ใช้ `C:/Users/noppa/miniconda3/envs/nongpla/python.exe` Python3.11.15/numpy1.26.4/scikit-learn1.8.0/joblib1.5.3/scipy1.17.1/threadpoolctl3.6.0 และ XGBoost3.0.5 ใน experiment-local packages ตาม runtime lock เดิม เปลี่ยนตำแหน่งได้ผ่าน `-ApiPython` และ `-RfPython` โดยยังต้องตรง runtime contract
+ตัวเปิดและตัวหยุดบริการเลือก API Python จาก `.venv-api/Scripts/python.exe` ที่ราก checkout ก่อน จากนั้นจึงใช้พาธ environment เดิมของเครื่องพัฒนา ระบุ `-ApiPython` เพื่อใช้พาธอื่น ค่าเริ่มต้นของ worker คือ environment `nongpla` ของผู้ใช้ สำหรับเครื่องใหม่ให้ระบุ `-RfPython` ที่ตรวจตรงกับ [serving registry](releases/it-console-v1/serving-registry.json)
 
 ถ้าพอร์ตถูกใช้อยู่แล้ว ให้เปิด URL เดิม ไม่เปิด server ซ้อน ไม่มีการติดตั้ง Windows startup service ในรอบนี้ ปิดบริการด้วย Ctrl+C ในหน้าต่างที่เปิดไว้ งานที่ค้างใน ledger จะถูกรับต่อเมื่อเปิดบริการใหม่; worker ที่กำลังทำอาจ commit ต่อได้ ส่วน lease ที่ค้างจะรอ180วินาทีจึงกู้คืน
 
@@ -100,20 +108,17 @@ revisions/2026-11-04-before-it-console/  source รุ่นก่อนปร�
 ## ตรวจซ้ำ
 
 ```powershell
-# จากโฟลเดอร์ webapp
-& 'D:\ProjectFinal4Y\.venv\Scripts\python.exe' -B -m unittest tests.test_console -v
-& 'C:\Users\noppa\miniconda3\envs\nongpla\python.exe' -B tools\verify-serving.py
-# จาก frontend
-& 'C:\nvm4w\nodejs\node.exe' node_modules\typescript\bin\tsc -b
-& 'C:\nvm4w\nodejs\node.exe' node_modules\vite\bin\vite.js build
+# จากโฟลเดอร์ webapp หลังเตรียม worker ตามคู่มือ Deploy
+& '..\.venv-api\Scripts\python.exe' -B -m unittest discover -s tests -p test_console.py -v
+& $rfPython -B tools/verify-serving.py
+# จาก webapp/frontend หลัง npm ci
+npm.cmd run build
 ```
 
 ชุดทดสอบสร้างฐานข้อมูลเฉพาะใน `.localdata` ไม่ใช้ข้อมูลวิจัย FIT/CAL/EVAL และไม่ฝึกหรือปรับ threshold ของโมเดล
 
-## เปิดและปิดจาก Command Prompt (ปรับปรุง 5 พฤศจิกายน 2026)
+## เปิดและปิดจาก Command Prompt
 
-เปิด: `D:\ProjectFinal4Y1T\PlanForTestModel\ML1byPlanE\webapp\start-local.cmd`
-
-ปิดเว็บจากหน้าต่างคำสั่งใดก็ได้: `D:\ProjectFinal4Y1T\PlanForTestModel\ML1byPlanE\webapp\stop-local.cmd`
+จากราก repository เปิดด้วย `webapp\start-local.cmd` และปิดด้วย `webapp\stop-local.cmd`
 
 หากบริการเปิดโดยเครื่องมือพัฒนา Ctrl+C ในหน้าต่างอื่นจะไม่ถูกส่งไปยังบริการนั้น ใช้ stop-local.cmd แทน สคริปต์ตรวจพอร์ต loopback ชื่อบริการ และ Python launcher ก่อนหยุดเฉพาะ API ไม่ลบข้อมูลหรือหยุด Python อื่น Worker ที่กำลังประมวลผลอาจทำต่อจนจบ ส่วนงานที่รอเก็บใน queue จนเปิดบริการอีกครั้ง

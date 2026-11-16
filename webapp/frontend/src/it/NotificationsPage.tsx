@@ -78,9 +78,9 @@ export function NotificationBell() {
     return ()=>controller.abort();
   },[open,retry]);
 
-  if (count === null) return null;
+  if (count === null) return <span className="notification-bell-slot" aria-hidden="true"/>;
   return <DropdownMenu open={open} onOpenChange={next=>{setPreview(null);setError('');setOpen(next);}}>
-    <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="ui-icon relative"
+    <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="ui-icon notification-bell-slot relative"
       aria-label={count?`การแจ้งเตือน ยังไม่อ่าน ${count} รายการ`:'การแจ้งเตือน'}>
       <Bell/>
       {count > 0 && <span aria-hidden="true" className="absolute right-0 top-0 rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">{count > 99 ? '99+' : count}</span>}

@@ -19,16 +19,16 @@ type Topic = {
   feature?:keyof Phase1Features;
 };
 const topics = {
-  overview:{title:'ภาพรวม',route:'overview',icon:LayoutDashboard,detail:'ดูงานที่มอบหมาย งานค้าง และงานล่าสุด แล้วเปิดรายการที่ต้องทำต่อ'},
+  overview:{title:'ภาพรวม',route:'overview',icon:LayoutDashboard,detail:'กดตัวเลขงานของฉัน งานรอทบทวน หรือเกินกำหนดเพื่อกรองรายการด้านล่าง เลือกช่วงวันที่สำหรับดูสถานะงานวิเคราะห์ที่สร้างในช่วงนั้น'},
   upload:{title:'เริ่มวิเคราะห์',route:'analyses/new',icon:CloudUpload,permission:'analysis.create',detail:'เลือก CSV UTF-8 หรือ JSON ที่มี 115 features กดตรวจไฟล์ก่อน แล้วเริ่มประเมินด้วย RF36'},
-  analyses:{title:'งานวิเคราะห์',route:'analyses',icon:FileClock,detail:'ค้นชื่อไฟล์หรือรหัสงาน กดเปิดผลเพื่อดูสถานะ คะแนน จุดตัด และรายละเอียดแต่ละแถว'},
+  analyses:{title:'งานวิเคราะห์',route:'analyses',icon:FileClock,detail:'ค้นไฟล์แล้วเปิดผล เลือกโมเดลหรือกดแท่งกราฟเพื่อกรองตัวเลขและตารางพร้อมกัน เปิดหลักฐานจากแถวที่สนใจ รายงานจากหน้างานใช้ผลทั้งไฟล์'},
   reviews:{title:'งานทบทวน',route:'review-queue',icon:ClipboardCheck,detail:'ค้นคำเตือนหรือเลือกงานที่มอบหมายให้ฉัน เปิดหลักฐานแล้วบันทึกสถานะ ผลวินิจฉัย และเหตุผลตามสิทธิ์'},
   alerts:{title:'การแจ้งเตือน',route:'notifications',icon:Bell,feature:'views',detail:'กดกระดิ่งเพื่อดูงานล่าสุด หรือเปิดกล่องเต็มเพื่ออ่านแจ้งเตือนและกลับไปงานต้นทาง'},
   cases:{title:'เคสคำเตือน',route:'cases',icon:ClipboardList,feature:'cases',detail:'เลือกคำเตือนเพื่อจัดเป็นเคส หรือเปิดเคสเดิมเพื่อตรวจสมาชิก ประวัติ ผลสรุป และสถานะ'},
   exports:{title:'รายงาน PDF และ CSV',route:'exports',icon:FileText,feature:'exports',detail:'เลือกงานที่สิ้นสุดแล้วหรือเคสที่ส่งออกต้นทางได้ครบ จากนั้นเลือกรูปแบบไฟล์และดาวน์โหลดเมื่อพร้อม'},
   reports:{title:'รายงาน JSON',route:'reports',icon:FileText,detail:'เปิดประวัติ JSON ที่สร้างจากผลวิเคราะห์ แล้วดาวน์โหลดรายการที่บัญชีมีสิทธิ์'},
   views:{title:'ชุดตัวกรอง',route:'views',icon:SlidersHorizontal,feature:'views',detail:'เลือกประเภทงาน กำหนดเงื่อนไขแล้วค้นหา หากใช้บ่อยให้ตั้งชื่อและบันทึกเป็นชุดส่วนตัว'},
-  comparisons:{title:'เปรียบเทียบโมเดล',route:'comparisons',icon:FlaskConical,permission:'comparison.run',detail:'เลือกข้อมูลที่มีสิทธิ์และหนึ่ง fold ต่อ RF36, RF44 และ XGBoost44 จากนั้นเปิดผลเปรียบเทียบแถวเดียวกัน'},
+  comparisons:{title:'เปรียบเทียบโมเดล',route:'comparisons',icon:FlaskConical,permission:'comparison.run',detail:'เลือกไฟล์และหนึ่ง fold ต่อ RF36, RF44 และ XGBoost44 เมื่อมีผลให้เปิดแท็บเปรียบเทียบ กดแท่งคำเตือนหรือช่องในตารางรายคู่เพื่อเปิดหลักฐานจากแถวที่ตรงกัน'},
   models:{title:'คลังโมเดล',route:'models',icon:Layers3,permission:'model.detail.read',detail:'เลือก fold เพื่อดูรุ่น จุดตัด และหลักฐานการตรวจ พร้อมตรวจ RF36 ที่ใช้กับงานใหม่'},
   evaluations:{title:'ผลประเมินเดิม',route:'evaluations',icon:BookOpen,permission:'model.detail.read',detail:'อ่านตัวเลขจากชุดประเมินเดิมพร้อมที่มาของข้อมูลและข้อจำกัด ก่อนนำผลไปอ้างอิง'},
   admin:{title:'ผู้ใช้และ Audit',route:'admin',icon:Settings2,permission:'user.manage',detail:'สร้างหรือจัดการบัญชีในไซต์ กำหนดบทบาท และเปิด Audit เพื่อตรวจรายการเปลี่ยนแปลง'},

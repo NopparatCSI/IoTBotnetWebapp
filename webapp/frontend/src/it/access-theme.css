@@ -334,6 +334,8 @@
 .sidebar .brand small { font-size: 11px; letter-spacing: 0; }
 .nav-group a { border-radius: 9px; }
 .topbar { height: 64px; background: var(--sidebar); }
+html:has(.app-shell) { scrollbar-gutter: stable; }
+.topbar .notification-bell-slot { display: inline-flex; flex: 0 0 44px; width: 44px; height: 44px; }
 .breadcrumbs strong { font-weight: 600; font-size: 14px; }
 .topbar .profile-trigger { padding-inline: 6px; max-width: 195px; }
 .profile-name { overflow: hidden; text-overflow: ellipsis; }

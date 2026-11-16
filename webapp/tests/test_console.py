@@ -567,7 +567,11 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual(page.status_code,200,page.text)
         self.assertNotEqual(page.json()['items'][0]['id'],first.json()['items'][0]['id'])
         self.assertEqual(self.users['qa_viewer'].post(search,json={**definition,'cursor':cursor}).json()['code'],'REFRESH_REQUIRED')
-        self.job(compare=False)
+        added,_=self.job(compare=False)
+        # Keep the new item inside the cursor's fixed date range even across a wall-clock second.
+        with db() as c:
+            c.execute('UPDATE analyses SET updated_at=? WHERE id=?',
+                      (first.json()['items'][0]['updated_at'],added['id']))
         self.assertEqual(self.client.post(search,json={**definition,'cursor':cursor}).json()['code'],'REFRESH_REQUIRED')
         another=self.client.post(url,json={**body,'name':'Second default','idempotency_key':uid()})
         self.assertEqual(another.status_code,201,another.text)
@@ -1036,6 +1040,124 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual(transferred.status_code,200,transferred.text)
         self.assertEqual(transferred.json(),{'id':case,'revision':2,'access_lost':True})
         self.assertEqual(analyst.get('/api/v1/cases/'+case).status_code,404)
+
+    @patch.dict(os.environ, {'SENTINEL_PHASE1_NOTIFICATIONS':'1','SENTINEL_PHASE1_CASES':'1'})
+    def test_34_dashboard_full_scope_dates_and_case_grain(self):
+        migrate()
+        endpoint='/api/v1/dashboard/snapshots'
+        job,_=self.job(compare=False,rows=501)
+        identifier=job['id']
+        before='2025-04-03T16:59:59.999999+00:00'
+        start='2025-04-03T17:00:00+00:00'
+        end='2025-04-04T17:00:00+00:00'
+        with db() as c:
+            c.execute('UPDATE analyses SET created_at=? WHERE id=?',(before,identifier))
+            c.execute("UPDATE runs SET status='failed' WHERE analysis_id=?",(identifier,))
+            tasks=[(uid(),identifier,index,before,before) for index in range(1,502)]
+            c.executemany("""INSERT INTO tasks(id,analysis_id,row_index,state,due_at,updated_at)
+                VALUES (?,?,?,'open',?,?)""",tasks)
+            c.executemany("""INSERT INTO analyses
+                (id,dataset_id,owner,site,mode,status,primary_bundle,idempotency_key,request_sha,created_at,updated_at)
+                SELECT ?,dataset_id,owner,site,mode,'failed',primary_bundle,?,request_sha,?,? FROM analyses WHERE id=?""",
+                [(key,key,stamp,stamp,identifier) for key,stamp in [(uid(),start) for _ in range(101)]+[(uid(),end)]])
+            c.execute("""INSERT INTO runs(id,analysis_id,family,snapshot,status,updated_at)
+                SELECT lower(hex(randomblob(16))),a.id,'RF36',r.snapshot,'failed',? FROM analyses a
+                JOIN runs r ON r.analysis_id=? WHERE a.dataset_id=? AND a.id<>?""",
+                (start,identifier,job['dataset_id'],identifier))
+        case=self.client.post('/api/v1/cases',json={'title':'Dashboard fixture','description':'Dashboard test case',
+            'priority_reason':'Test only','task_ids':[task[0] for task in tasks[:2]],'idempotency_key':uid()})
+        self.assertEqual(case.status_code,201,case.text)
+        body={'view':'it','date_from':'2025-04-04','date_to':'2025-04-04'}
+        response=self.client.post(endpoint,json=body)
+        self.assertEqual(response.status_code,201,response.text[:800])
+        self.assertEqual(response.headers['Cache-Control'],'no-store')
+        data=response.json()
+        self.assertEqual(len(data['analyses']),101)
+        self.assertEqual({analysis['created_at'] for analysis in data['analyses']},{start})
+        self.assertTrue(all(analysis['status']=='failed' for analysis in data['analyses']))
+        self.assertEqual({task['id'] for task in data['tasks'] if task['analysis_id']==identifier},
+                         {task[0] for task in tasks})
+        self.assertTrue(all(task['overdue']==1 for task in data['tasks'] if task['analysis_id']==identifier))
+        self.assertEqual(sum(item['id']==case.json()['id'] for item in data['cases']),1)
+        viewer=self.users['qa_viewer']
+        self.assertEqual(viewer.get(endpoint+'/'+data['id']).status_code,404)
+        scoped=viewer.post(endpoint,json=body).json()
+        self.assertEqual(scoped['analyses'],[])
+        self.assertNotIn(case.json()['id'],[item['id'] for item in scoped['cases']])
+
+    def test_35_dashboard_file_frozen_results_and_current_acl(self):
+        endpoint='/api/v1/dashboard/snapshots'
+        job,_=self.job(rows=10)
+        identifier=job['id']
+        analyst=TestClient(app,headers={'X-Sentinel-Local':'1'})
+        credentials={'username':'qa_dashboard_analyst','password':'test-dash-temp-only'}
+        self.assertEqual(self.client.post('/api/v1/users',json={**credentials,'role':'analyst'}).status_code,201)
+        self.assertEqual(analyst.post('/api/v1/auth/login',json=credentials).status_code,200)
+        self.assertEqual(analyst.post('/api/v1/auth/password',json={
+            'current_password':credentials['password'],'new_password':'test-dash-personal-only',
+        }).status_code,200)
+        self.assertEqual(analyst.post('/api/v1/auth/login',json={**credentials,'password':'test-dash-personal-only'}).status_code,200)
+        analyst_id=analyst.get('/api/v1/auth/me').json()['id']
+        viewer=self.users['qa_viewer']
+        viewer_id=viewer.get('/api/v1/auth/me').json()['id']
+        ml=TestClient(app,headers={'X-Sentinel-Local':'1'})
+        self.assertEqual(ml.post('/api/v1/auth/login',json={
+            'username':'qa_ml','password':'test-personal-password',
+        }).status_code,200)
+        run=job['runs'][0]
+        scores=[0.0,0.2,0.4,0.6,0.8,1.0,0.1,0.3]
+        with db() as c:
+            c.execute("UPDATE runs SET status='failed' WHERE analysis_id=?",(identifier,))
+            c.execute("UPDATE runs SET status='completed',completed_rows=8 WHERE id=?",(run['id'],))
+            for index,score in enumerate(scores,1):
+                alert=index in (4,5,6)
+                payload={'attack_score':score,'is_alert':alert,'threshold':0.6,
+                         'attack_candidate_class_id':1,'gated_label':('Fixture A' if index!=6 else 'Fixture B') if alert else 'Benign'}
+                c.execute('INSERT INTO predictions(run_id,row_index,payload) VALUES (?,?,?)',(run['id'],index,dump(payload)))
+            first,second=uid(),uid()
+            c.execute("INSERT INTO tasks(id,analysis_id,row_index,state,assignee,updated_at) VALUES (?,?,4,'open',?,?)",
+                      (first,identifier,analyst_id,now()))
+            c.execute("INSERT INTO tasks(id,analysis_id,row_index,state,updated_at) VALUES (?,?,5,'open',?)",
+                      (second,identifier,now()))
+        body={'view':'analysis','analysis_id':identifier}
+        self.assertEqual(TestClient(app,headers={'X-Sentinel-Local':'1'}).post(endpoint,json=body).status_code,401)
+        self.assertEqual(ml.post(endpoint,json=body).status_code,404)
+        self.assertEqual(viewer.post(endpoint,json=body).status_code,404)
+        assigned=analyst.post(endpoint,json=body)
+        self.assertEqual(assigned.status_code,201,assigned.text[:800])
+        self.assertEqual([row['task']['id'] for row in assigned.json()['rows'] if row['task']],[first])
+        grant='/api/v1/analyses/'+identifier+'/readers'
+        self.assertEqual(self.client.post(grant,json={'user_id':viewer_id}).status_code,200)
+        frozen=viewer.post(endpoint,json=body)
+        self.assertEqual(frozen.status_code,201,frozen.text[:800])
+        data=frozen.json()
+        self.assertFalse(data['analysis']['can_export'])
+        cells=[row['models']['RF36'] for row in data['rows']]
+        self.assertEqual(len(cells),10)
+        self.assertEqual(sum(cell is None for cell in cells),2)
+        self.assertEqual(sum(cell['is_alert'] for cell in cells if cell),3)
+        self.assertEqual(cells[3]['attack_score'],cells[3]['threshold'])
+        self.assertTrue(all(row['models']['RF44'] is None for row in data['rows']))
+        path=endpoint+'/'+data['id']
+        viewer_session=TestClient(app,headers={'X-Sentinel-Local':'1'})
+        self.assertEqual(viewer_session.post('/api/v1/auth/login',json={
+            'username':'qa_viewer','password':'test-personal-password',
+        }).status_code,200)
+        self.assertEqual(viewer_session.get(path).status_code,404)
+        with db() as c:
+            c.execute("UPDATE tasks SET state='acknowledged' WHERE id=?",(first,))
+        self.assertEqual(viewer.get(path).json(),data)
+        updated=viewer.post(endpoint,json=body).json()
+        self.assertEqual(updated['rows'][3]['task']['state'],'acknowledged')
+        self.assertEqual(self.client.delete(grant+'/'+viewer_id).status_code,200)
+        self.assertEqual(viewer.get(path).json()['code'],'DASHBOARD_ACCESS_CHANGED')
+        self.assertEqual(viewer.get(path).status_code,409)
+        with db() as c:
+            c.execute("UPDATE tasks SET assignee=NULL WHERE id=?",(first,))
+        self.assertEqual(analyst.get(endpoint+'/'+assigned.json()['id'],params={'validate_only':True}).status_code,409)
+        with patch('backend.console.dashboard.TTL_SECONDS',0):
+            expired=self.client.post(endpoint,json=body).json()['id']
+        self.assertEqual(self.client.get(endpoint+'/'+expired).json()['code'],'DASHBOARD_STALE')
 
 
 if __name__=='__main__': unittest.main(verbosity=2)

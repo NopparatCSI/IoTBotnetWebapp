@@ -27,6 +27,15 @@ PageOffset = Annotated[int, Query(ge=0)]
 ListQuery = Annotated[str, Query(max_length=150)]
 AnalysisState = Literal['queued','running','completed','partial','failed','cancelled']
 ReviewState = Literal['active','mine','open','acknowledged','in_progress','closed']
+ANALYSIS_READ_SCOPE = """a.site=? AND
+    (a.owner=? OR ?='admin' OR EXISTS(SELECT 1 FROM tasks t WHERE t.analysis_id=a.id AND t.assignee=?)
+     OR EXISTS(SELECT 1 FROM analysis_readers ar WHERE ar.analysis_id=a.id AND ar.user_id=?))"""
+ANALYSIS_STATUS_SQL = """(SELECT CASE WHEN SUM(r.status='running')>0 THEN 'running'
+    WHEN SUM(r.status='queued')>0 THEN 'queued'
+    WHEN SUM(r.status='completed')=COUNT(*) THEN 'completed'
+    WHEN a.cancel THEN 'cancelled'
+    WHEN SUM(r.status='completed' AND r.family='RF36')>0 THEN 'partial' ELSE 'failed' END
+    FROM runs r WHERE r.analysis_id=a.id)"""
 
 def profile(c, site):
     setting = c.execute('SELECT value FROM settings WHERE key=?', ('primary:'+site,)).fetchone()
@@ -193,7 +202,7 @@ class AnalysisCreate(Strict):
     mode: Literal['primary','comparison']='primary'
     bundle_ids: list[str] = Field(default_factory=list,max_length=3)
     idempotency_key: str = Field(min_length=8,max_length=128)
-def summarize(c, job):
+def summarize(c, job, *, persist=True):
     runs=[dict(r) for r in c.execute('SELECT * FROM runs WHERE analysis_id=? ORDER BY CASE family WHEN \'RF36\' THEN 0 WHEN \'RF44\' THEN 1 ELSE 2 END',(job['id'],))]
     for r in runs:
         r['snapshot']=json.loads(r['snapshot']);r.pop('claim',None)
@@ -201,7 +210,8 @@ def summarize(c, job):
     states=[r['status'] for r in runs]
     primary=next(r for r in runs if r['snapshot']['id']==job['primary_bundle'])
     status='running' if 'running' in states else 'queued' if 'queued' in states else 'completed' if all(s=='completed' for s in states) else 'cancelled' if job['cancel'] else 'partial' if primary['status']=='completed' else 'failed'
-    c.execute('UPDATE analyses SET status=? WHERE id=?',(status,job['id']))
+    if persist:
+        c.execute('UPDATE analyses SET status=? WHERE id=?',(status,job['id']))
     d=dict(c.execute('SELECT name,source,rows,sha256 FROM datasets WHERE id=?',(job['dataset_id'],)).fetchone())
     return {**job,'status':status,'dataset':d,'runs':runs,'primary_available':primary['status']=='completed','complete_models':sum(s=='completed' for s in states),'alert_rows':primary['alert_rows'] if primary['status']=='completed' else None}
 @router.post('/analyses',status_code=201)
@@ -246,19 +256,11 @@ def create_analysis(body: AnalysisCreate,u=Depends(actor)):
 def analyses(u=Depends(actor), q: ListQuery = '', status: AnalysisState | None = None,
              limit: PageLimit = 100, offset: PageOffset = 0):
     with db() as c:
-        assignee = u['id'] if 'review.update' in u['permissions'] else None
-        scope = """FROM analyses a JOIN datasets d ON d.id=a.dataset_id WHERE a.site=? AND
-            (a.owner=? OR ?='admin' OR EXISTS(SELECT 1 FROM tasks t WHERE t.analysis_id=a.id AND t.assignee=?)
-             OR EXISTS(SELECT 1 FROM analysis_readers ar WHERE ar.analysis_id=a.id AND ar.user_id=?))
-            AND (instr(lower(d.name),lower(?))>0 OR instr(lower(a.id),lower(?))>0)"""
-        args = [u['site'],u['id'],u['role'],assignee,u['id'],q.strip(),q.strip()]
+        scope = 'FROM analyses a JOIN datasets d ON d.id=a.dataset_id WHERE '+ANALYSIS_READ_SCOPE
+        scope += ' AND (instr(lower(d.name),lower(?))>0 OR instr(lower(a.id),lower(?))>0)'
+        args = [*review_scope_params(u),q.strip(),q.strip()]
         if status:
-            scope += """ AND (SELECT CASE WHEN SUM(r.status='running')>0 THEN 'running'
-                WHEN SUM(r.status='queued')>0 THEN 'queued'
-                WHEN SUM(r.status='completed')=COUNT(*) THEN 'completed'
-                WHEN a.cancel THEN 'cancelled'
-                WHEN SUM(r.status='completed' AND r.family='RF36')>0 THEN 'partial' ELSE 'failed' END
-                FROM runs r WHERE r.analysis_id=a.id)=?"""
+            scope += ' AND '+ANALYSIS_STATUS_SQL+'=?'
             args.append(status)
         count = c.execute('SELECT COUNT(*) '+scope,args).fetchone()[0]
         rows = c.execute('SELECT a.* '+scope+' ORDER BY a.created_at DESC,a.id DESC LIMIT ? OFFSET ?',
@@ -348,9 +350,16 @@ def revoke_export(identifier: str, reader_id: str, u=Depends(admin)):
         c.execute('DELETE FROM analysis_exporters WHERE analysis_id=? AND user_id=?',(identifier,reader_id))
         audit(c,u['id'],'analysis.export_revoked',identifier,{'user_id':reader_id})
     return {'revoked': True}
-def result_snapshot(c,job,offset,limit):
+def result_snapshot(c,job,offset,limit,*,user=None):
     identifier=job['id']
     maps={r['family']:{p['row_index']:json.loads(p['payload']) for p in c.execute('SELECT row_index,payload FROM predictions WHERE run_id=?',(r['id'],))} if r['status']=='completed' else {} for r in job['runs']}
+    task_sql = 'SELECT t.row_index,t.id,t.state,t.disposition FROM tasks t JOIN analyses a ON a.id=t.analysis_id WHERE t.analysis_id=? AND t.row_index BETWEEN ? AND ?'
+    task_args = (identifier,offset+1,offset+limit)
+    if user is not None:
+        task_sql += ' AND '+REVIEW_READ_SCOPE
+        task_args += review_scope_params(user)
+    visible_tasks = {row['row_index']: {k: row[k] for k in ('id','state','disposition')}
+                     for row in c.execute(task_sql,task_args)}
     items=[]
     for i in range(offset+1,min(job['dataset']['rows'],offset+limit)+1):
         cells={r['family']:maps[r['family']].get(i) for r in job['runs']}
@@ -358,14 +367,13 @@ def result_snapshot(c,job,offset,limit):
         verdicts=[p['is_alert'] for p in cells.values() if p]
         candidates=[p['attack_candidate_class_id'] for p in cells.values() if p and p['is_alert']]
         type_agreement=(len(set(candidates))==1) if complete and len(cells)==3 and len(candidates)>=2 else None
-        task=c.execute('SELECT id,state,disposition FROM tasks WHERE analysis_id=? AND row_index=?',(identifier,i)).fetchone()
-        items.append(dict(row_index=i,source=job['dataset']['source'],models=cells,complete=complete,available_models=[f for f,p in cells.items() if p],all_required_complete=complete,alert_agreement=len(set(verdicts))==1 if complete and len(cells)==3 else None,type_agreement_when_alerting=type_agreement,alert_disagreement=len(set(verdicts))>1 if complete and len(cells)==3 else None,type_disagreement=None if type_agreement is None else not type_agreement,task=dict(task) if task else None))
+        items.append(dict(row_index=i,source=job['dataset']['source'],models=cells,complete=complete,available_models=[f for f,p in cells.items() if p],all_required_complete=complete,alert_agreement=len(set(verdicts))==1 if complete and len(cells)==3 else None,type_agreement_when_alerting=type_agreement,alert_disagreement=len(set(verdicts))>1 if complete and len(cells)==3 else None,type_disagreement=None if type_agreement is None else not type_agreement,task=visible_tasks.get(i)))
     return dict(items=items,total=job['dataset']['rows'],offset=offset,limit=limit,dataset_id=job['dataset_id'],no_ground_truth=True)
 @router.get('/analyses/{identifier}/rows')
 def results(identifier: str,offset: int=Query(default=0,ge=0),limit: int=Query(default=100,ge=1,le=1000),u=Depends(actor)):
     with db() as c:
         job=summarize(c,owned(c,'analyses',identifier,u))
-        return result_snapshot(c,job,offset,limit)
+        return result_snapshot(c,job,offset,limit,user=u)
 @router.post('/analyses/{identifier}/cancel')
 def cancel(identifier: str,u=Depends(actor)):
     with db() as c:

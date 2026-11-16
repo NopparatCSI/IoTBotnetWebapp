@@ -360,10 +360,12 @@ def demo():
 
 
 from .console.api import router as console_router
+from .console.dashboard import router as dashboard_router
 from .console.access import session_user
 from .console.queue import start as start_console_queue, stop as stop_console_queue
 from .console import cases, notifications, report_exports, saved_views
 app.include_router(console_router)
+app.include_router(dashboard_router)
 for phase1_router in (cases.router, report_exports.router, saved_views.router):
     app.include_router(phase1_router, prefix="/api/v1")
 

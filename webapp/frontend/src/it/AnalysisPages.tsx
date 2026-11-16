@@ -5,6 +5,10 @@ import {date,number,terminal} from './types';
 import {ApiError,errorText,post,request} from './api';
 import {appPath} from './routes';
 import {useListPage} from './listPage';
+import {DashboardError,useDashboard} from './DashboardCommon';
+import type {AnalysisSnapshot} from './dashboardData';
+import {FileDashboard} from './FileDashboard';
+import {ComparisonDashboard} from './ComparisonDashboard';
 import {Badge,Dialog,Empty,LinkButton,ListPagination,Loading,Notice,Panel,Source,Status} from './ui';
 
 export function NewAnalysis({catalog,profile,existing=[],user,onLogin,onCreated,comparison=false}:{catalog?:ComparisonOptions|null;profile?:AnalysisProfile|null;existing?:ComparisonDataset[];user:User|null;onLogin:()=>void;onCreated:(job:Analysis)=>void;comparison?:boolean}){
@@ -79,57 +83,47 @@ export function HistoryPage({user,version}:{user:User;version:number}){
  </>;
 }
 
-export function ScoreChart({rows,threshold}:{rows:ResultRow[];threshold:number}){
- const values=rows.flatMap(row=>{
-   const score=row.models.RF36?.attack_score;
-   return score==null?[]:[{index:row.row_index,score}];
- }).sort((a,b)=>a.index-b.index);
- if(!values.length)return <div className="chart-empty"><span>ยังไม่มีผล RF36 ที่ประเมินครบ</span><small>กราฟจะแสดงคะแนนตามเลขแถวจากข้อมูลจริง</small></div>;
- const first=values[0].index,last=values[values.length-1].index;
- const x=(index:number)=>48+(index-first)/Math.max(1,last-first)*800;
- const y=(score:number)=>180-score*150;
- return <>
-   <div className="chart-wrap"><svg viewBox="0 0 890 215" role="img" aria-label={`คะแนน RF36 ตามเลขแถว ${first} ถึง ${last} มีเส้น cutoff ${threshold}`}>
-     {[0,.5,1].map(n=><g key={n}><line x1="48" x2="850" y1={y(n)} y2={y(n)} stroke="var(--border)"/>
-       <text x="8" y={y(n)+5} fill="var(--muted-foreground)" fontSize="13">{n.toFixed(1)}</text></g>)}
-     <line x1="48" x2="850" y1={y(threshold)} y2={y(threshold)} stroke="var(--iot-warning)" strokeDasharray="6 5"/>
-     {values.map(({index,score},i)=>{
-       const previous=values[i-1];
-       return <g key={index}>
-         {previous?.index===index-1&&<line x1={x(previous.index)} x2={x(index)} y1={y(previous.score)} y2={y(score)} stroke="var(--chart-1)" strokeWidth="2.5"/>}
-         <circle cx={x(index)} cy={y(score)} r={values.length>100?1.5:3} fill="var(--chart-1)">
-           <title>{`แถว ${index} · score ${score.toPrecision(16)} · cutoff ${threshold.toPrecision(16)}`}</title>
-         </circle>
-       </g>;
-     })}
-     <text x="48" y="207" fill="var(--muted-foreground)" fontSize="13">แถว {first}</text>
-     {first!==last&&<text x="848" y="207" textAnchor="end" fill="var(--muted-foreground)" fontSize="13">แถว {last}</text>}
-   </svg></div>
-   <div className="chart-legend"><span><i className="legend-line"/> RF36 score</span><span><i className="legend-line cutoff"/> cutoff {threshold.toPrecision(8)}</span><span>แกน X = เลขแถว · เว้นช่องที่ประเมินไม่ได้</span></div>
- </>;
+type AnalysisDetailProps = {id:string;user:User|null;users:User[];version:number;onRefresh:()=>void;exportsEnabled:boolean};
+
+export function AnalysisDetail({id,version,onRefresh,...props}:AnalysisDetailProps) {
+ const [attempt,setAttempt] = useState(0);
+ const {data,error,validate,refreshing} = useDashboard<AnalysisSnapshot>(JSON.stringify({view:'analysis',analysis_id:id}),version+attempt);
+ if(error)return <DashboardError message={error} retry={()=>setAttempt(value=>value+1)}/>;
+ if(!data)return <Loading/>;
+ return <AnalysisSnapshotDetail key={id} snapshot={data} id={id} onRefresh={onRefresh} refreshing={refreshing}
+   validate={()=>validate(data.id)} {...props}/>;
 }
 
-export function AnalysisDetail({id,user,users,version,onRefresh,exportsEnabled}:{id:string;user:User|null;users:User[];version:number;onRefresh:()=>void;exportsEnabled:boolean}){
- const [job,setJob]=useState<Analysis|null>(null),[rows,setRows]=useState<ResultRow[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[filter,setFilter]=useState('all'),[selected,setSelected]=useState<ResultRow|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[page,setPage]=useState(0);
- useEffect(()=>{let alive=true;setLoading(true);setError('');Promise.all([request<Analysis>('/analyses/'+id),request<{items:ResultRow[]}>('/analyses/'+id+'/rows?limit=1000')]).then(([j,r])=>{if(alive){setJob(j);setRows(r.items)}}).catch(e=>{if(alive)setError(errorText(e))}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[id,version]);
- if(loading)return <Loading/>;if(error)return <Notice tone="danger">{error} <button className="button" onClick={onRefresh}>ลองโหลดใหม่</button></Notice>;if(!job)return null;
- const current=job;
+function AnalysisSnapshotDetail({id,user,users,onRefresh,exportsEnabled,snapshot,validate,refreshing}:Omit<AnalysisDetailProps,'version'>&{
+ snapshot:AnalysisSnapshot;validate:()=>Promise<boolean>;refreshing:boolean;
+}){
+ const [evidence,setEvidence] = useState<{snapshotId:string;row:ResultRow}|null>(null);
+ const selected = evidence?.snapshotId===snapshot.id ? evidence.row : null;
+ const [busy,setBusy] = useState(false);
+ const [notice,setNotice] = useState('');
+ const [view,setView] = useState<'file'|'comparison'>('file');
+ const {analysis:job,rows} = snapshot;
+ const current = job;
  const canWrite=user&&(user.role==='admin'||(user.id===job.owner&&user.permissions.includes(job.mode==='comparison'?'comparison.run':'analysis.create')));
- const visible=rows.filter(r=>filter==='all'||(filter==='alerts'&&r.models.RF36?.is_alert)||(filter==='different'&&r.alert_disagreement)||(filter==='types'&&r.type_disagreement)||(filter==='missing'&&!r.complete));
- const primary=job.runs.find(r=>r.family==='RF36')!;
- async function action(path:string){setBusy(true);setError('');try{await post(path);onRefresh()}catch(e){setError(errorText(e))}finally{setBusy(false)}}
+ async function openRow(row:ResultRow){if(await validate())setEvidence({snapshotId:snapshot.id,row});}
+ async function action(path:string){setBusy(true);setNotice('');try{await post(path);onRefresh()}catch(e){setNotice(errorText(e))}finally{setBusy(false)}}
  async function report(){setBusy(true);try{const r=await post<{id:string}>('/reports',{analysis_id:id});setNotice('สร้างรายงาน snapshot แล้ว เก็บได้ 7 วัน');window.location.assign('/api/v1/reports/'+r.id+'/download')}catch(e){setNotice(errorText(e))}finally{setBusy(false)}}
- return <><a className="back-link" href={appPath('analyses')}><ArrowLeft size={16}/> กลับประวัติงาน</a><div className="page-title"><div><p className="eyebrow">{job.mode==='comparison'?'MODEL COMPARISON':'ANALYSIS RESULT'}</p><h1>{job.dataset.name}</h1><p>รหัส {id.slice(0,12)} · รับข้อมูล {date(job.created_at)}</p></div><div className="inline-actions"><button className="button" disabled={busy} onClick={onRefresh}><RefreshCw size={16}/> รีเฟรช</button>{terminal(job.status)?job.can_export&&<>
+ return <><a className="back-link" href={appPath('analyses')}><ArrowLeft size={16}/> กลับประวัติงาน</a><div className="page-title"><div><p className="eyebrow">{job.mode==='comparison'?'MODEL COMPARISON':'ANALYSIS RESULT'}</p><h1>{job.dataset.name}</h1><p>รหัส {id.slice(0,12)} · รับข้อมูล {date(job.created_at)}</p></div><div className="inline-actions"><button className="button" disabled={busy} aria-disabled={refreshing} onClick={()=>{if(!refreshing)onRefresh();}}><RefreshCw size={16}/> รีเฟรช</button>{terminal(job.status)?job.can_export&&<>
    {exportsEnabled&&<LinkButton to={'exports?analysis='+encodeURIComponent(id)} primary>ส่งออก PDF หรือ CSV</LinkButton>}
    <button className={'button'+(exportsEnabled?'':' primary')} disabled={busy} onClick={report}><Download size={16}/> {exportsEnabled?'ดาวน์โหลด JSON':'รายงาน'}</button>
  </>:canWrite&&<button className="button" disabled={busy} onClick={()=>action('/analyses/'+id+'/cancel')}>ยกเลิกงาน</button>}</div></div>
  <div className="job-meta"><Source value={job.dataset.source}/><Status value={job.status}/><Badge>{job.complete_models}/{job.runs.length} โมเดลครบ</Badge><span className="muted">{number(job.dataset.rows)} แถว · ไม่มี ground-truth labels</span></div>{!job.primary_available&&<Notice tone="warning">RF36 primary ยังไม่พร้อม — ยังสรุปคำเตือนหลักไม่ได้ แม้ challenger จะมีผลแล้ว</Notice>}{notice&&<Notice>{notice}</Notice>}
- <div className={'grid run-grid count-'+job.runs.length}>{job.runs.map(r=><div className={'panel run-card family-'+r.family} key={r.id}><div className="spread"><h3>{r.family}</h3><Badge>{r.family==='RF36'?'Primary':'Challenger'}</Badge></div><Status value={r.status}/><p className="run-score">{r.status==='completed'?number(r.alert_rows):'—'}<span>คำเตือนจากโมเดลนี้</span></p><dl><div><dt>Checkpoint</dt><dd>{r.completed_rows}/{job.dataset.rows} แถว · ครั้งที่ {r.attempt}</dd></div></dl>{r.error&&<Notice tone="danger">{r.error}</Notice>}{['failed','cancelled'].includes(r.status)&&canWrite&&<button className="button" disabled={busy} onClick={()=>action('/runs/'+r.id+'/retry')}><RefreshCw size={15}/> ลองเฉพาะโมเดลนี้ใหม่</button>}<details><summary>รายละเอียดโมเดล</summary><code>{r.snapshot.id}</code><p>Cutoff {r.snapshot.threshold.toPrecision(17)}</p><code className="hash">{r.snapshot.model_sha256}</code><code>{r.snapshot.threshold_hex}</code></details></div>)}</div>
- <Panel title="คะแนนตามลำดับข้อมูล" eyebrow="PRIMARY / RF36" action={<Badge>score ≥ cutoff = คำเตือน</Badge>}><ScoreChart rows={rows.slice(0,200)} threshold={primary.snapshot.threshold}/>{rows.length>200&&<p className="caption">กราฟแสดง 200 แถวแรก ตารางและรายงานเก็บผลครบทุกแถว</p>}</Panel>
- <Panel title={job.mode==='comparison'?'ผลเปรียบเทียบในแถวเดียวกัน':'ผลการประเมินแต่ละแถว'} action={<Badge>{visible.length} แถว</Badge>}><div className="toolbar"><div className="filter-tabs" aria-label="กรองผล">{[['all','ทั้งหมด'],['alerts','คำเตือนหลัก'],...(job.mode==='comparison'?[['different','คำเตือนต่างกัน'],['types','ชนิดต่างกัน']]:[]),['missing','ประเมินไม่ครบ']].map(([v,l])=><button key={v} className={filter===v?'selected':''} onClick={()=>{setFilter(v);setPage(0)}}>{l}</button>)}</div></div>{visible.length?<><div className="table-scroll"><table><thead><tr><th>แถว</th>{job.runs.map(r=><th key={r.id}><span className={'model-mark '+r.family}/>{r.family} {r.family==='RF36'&&<small>Primary</small>}</th>)}{job.mode==='comparison'&&<th>ความเห็นต่าง</th>}<th>รายละเอียด</th></tr></thead><tbody>{visible.slice(page*25,page*25+25).map(row=><tr key={row.row_index}><td className="row-id">#{row.row_index}</td>{job.runs.map(r=>{const p=row.models[r.family];return <td key={r.id}>{p?<><Badge tone={p.is_alert?'warning':'blue'}>{p.is_alert?'แจ้งเตือน':'ไม่แจ้งเตือน'}</Badge><strong className="score" title={String(p.attack_score)}>{p.attack_score.toFixed(6)}</strong><small>{p.gated_label}</small></>:<><Badge>ประเมินไม่ได้</Badge><small>{r.status==='failed'?'โมเดลล้มเหลว':'รอผลที่สมบูรณ์'}</small></>}</td>})}{job.mode==='comparison'&&<td>{!row.complete?<Badge>ไม่ครบ {Object.values(row.models).filter(Boolean).length}/3</Badge>:row.alert_disagreement?<Badge tone="warning">คำเตือนต่างกัน</Badge>:<Badge>คำเตือนตรงกัน</Badge>}{row.type_disagreement&&<small>ชนิดต่างกันในโมเดลที่เตือน</small>}</td>}<td><button className="text-link" onClick={()=>setSelected(row)}>ตรวจรายละเอียด <ArrowRight size={15}/></button>{row.task&&<a href={appPath('review-queue/'+row.task.id)} className="small-link">เปิดรายการทบทวน</a>}</td></tr>)}</tbody></table></div><div className="pagination"><span>{page*25+1}–{Math.min((page+1)*25,visible.length)} จาก {visible.length} แถว</span><div><button className="icon-button" aria-label="หน้าก่อนหน้า" disabled={page===0} onClick={()=>setPage(p=>p-1)}><ArrowLeft size={18}/></button><button className="icon-button" aria-label="หน้าถัดไป" disabled={(page+1)*25>=visible.length} onClick={()=>setPage(p=>p+1)}><ArrowRight size={18}/></button></div></div></>:<Empty title="ไม่พบแถวที่ตรงกับตัวกรอง" detail="ลองเลือกทั้งหมด หรือรอโมเดลประมวลผลให้เสร็จแล้วรีเฟรช"/>}</Panel>
+ <div className={'grid run-grid count-'+job.runs.length}>{job.runs.map(r=><div className={'panel run-card family-'+r.family} key={r.id}><div className="spread"><h3>{r.family}</h3><Badge>{r.family==='RF36'?'Primary':'Challenger'}</Badge></div><Status value={r.status}/><dl><div><dt>Checkpoint</dt><dd>{r.completed_rows}/{job.dataset.rows} แถว · ครั้งที่ {r.attempt}</dd></div></dl>{r.error&&<Notice tone="danger">{r.error}</Notice>}{['failed','cancelled'].includes(r.status)&&canWrite&&<button className="button" disabled={busy} onClick={()=>action('/runs/'+r.id+'/retry')}><RefreshCw size={15}/> ลองเฉพาะโมเดลนี้ใหม่</button>}<details><summary>รายละเอียดโมเดล</summary><code>{r.snapshot.id}</code><p>Cutoff {r.snapshot.threshold.toPrecision(17)}</p><code className="hash">{r.snapshot.model_sha256}</code><code>{r.snapshot.threshold_hex}</code></details></div>)}</div>
+ <p className="muted" role="status">{refreshing?'กำลังอัปเดตข้อมูล…':`ข้อมูลแดชบอร์ด ณ ${date(snapshot.as_of)}`}{terminal(job.status)&&job.can_export&&' · รายงานใช้ผลทั้งไฟล์'}</p>
+ {job.mode==='comparison'&&<div className="filter-tabs" aria-label="มุมมองผลวิเคราะห์">
+   <button type="button" aria-pressed={view==='file'} className={view==='file'?'selected':''} onClick={()=>setView('file')}>ผลวิเคราะห์ไฟล์</button>
+   <button type="button" aria-pressed={view==='comparison'} className={view==='comparison'?'selected':''} onClick={()=>setView('comparison')}>เปรียบเทียบโมเดล</button>
+ </div>}
+ {view==='comparison'?<ComparisonDashboard rows={rows} open={row=>void openRow(row)}/>:
+   <FileDashboard job={job} rows={rows} open={row=>void openRow(row)}/>}
  {user?.role==='admin'&&<><AccessPanel id={id} users={users}/><ComparisonAccess datasetId={job.dataset_id} users={users}/></>}
  <Notice tone="neutral">ไม่มี Accuracy / Recall / FPR สำหรับไฟล์นี้ เพราะไม่มี labels ที่ยืนยันแล้ว · คะแนนระหว่างโมเดลไม่ใช่ค่าความเสี่ยงที่นำมาเฉลี่ยกันได้</Notice>
- {selected&&<Dialog title={'รายละเอียดแถว #'+selected.row_index} onClose={()=>setSelected(null)} wide><div className="dialog-body"><Source value={selected.source}/><p className="muted">จับคู่ด้วย dataset {current.dataset_id.slice(0,12)} + row_index {selected.row_index}</p>{Object.entries(selected.models).map(([family,p])=><section className="detail-model" key={family}><h3>{family}</h3>{p?<dl className="detail-list"><div><dt>คำตัดสิน</dt><dd>{p.is_alert?'แจ้งเตือน':'ไม่แจ้งเตือน'}</dd></div><div><dt>Attack score</dt><dd><code>{p.attack_score.toPrecision(17)}</code></dd></div><div><dt>Cutoff (≥)</dt><dd><code>{p.threshold.toPrecision(17)}</code></dd></div><div><dt>Closed-set / gated</dt><dd>{p.closed_set_label} / {p.gated_label}</dd></div><div><dt>Attack candidate</dt><dd>{p.attack_candidate_label}</dd></div><div><dt>Candidate score / margin</dt><dd>{p.attack_candidate_score.toPrecision(12)} / {p.attack_class_margin.toPrecision(12)}</dd></div><div><dt>Bundle</dt><dd><code>{p.bundle_id}</code></dd></div><div><dt>Model SHA-256</dt><dd><code className="hash">{p.model_sha256}</code></dd></div></dl>:<Notice tone="warning">ประเมินไม่ได้ — ไม่คืน benign หรือคะแนน 0 แทน</Notice>}</section>)}<Notice>Attack candidate คือชนิดที่โมเดลเสนอในกลุ่มโจมตี ยังต้องตรวจบริบทประกอบ โดยเฉพาะเมื่อคะแนนใกล้ cutoff หรือ margin ต่ำ</Notice>{selected.task&&<LinkButton to={'review-queue/'+selected.task.id}>ทบทวนคำเตือนหลัก</LinkButton>}</div></Dialog>}
+ {selected&&<Dialog title={'รายละเอียดแถว #'+selected.row_index} onClose={()=>setEvidence(null)} wide><div className="dialog-body"><Source value={selected.source}/><p className="muted">จับคู่ด้วย dataset {current.dataset_id.slice(0,12)} + row_index {selected.row_index}</p>{Object.entries(selected.models).map(([family,p])=><section className="detail-model" key={family}><h3>{family}</h3>{p?<dl className="detail-list"><div><dt>คำตัดสิน</dt><dd>{p.is_alert?'แจ้งเตือน':'ไม่แจ้งเตือน'}</dd></div><div><dt>Attack score</dt><dd><code>{p.attack_score.toPrecision(17)}</code></dd></div><div><dt>Cutoff (≥)</dt><dd><code>{p.threshold.toPrecision(17)}</code></dd></div><div><dt>Closed-set / gated</dt><dd>{p.closed_set_label} / {p.gated_label}</dd></div><div><dt>Attack candidate</dt><dd>{p.attack_candidate_label}</dd></div><div><dt>Candidate score / margin</dt><dd>{p.attack_candidate_score.toPrecision(12)} / {p.attack_class_margin.toPrecision(12)}</dd></div><div><dt>Bundle</dt><dd><code>{p.bundle_id}</code></dd></div><div><dt>Model SHA-256</dt><dd><code className="hash">{p.model_sha256}</code></dd></div></dl>:<Notice tone="warning">ประเมินไม่ได้ — ไม่คืน benign หรือคะแนน 0 แทน</Notice>}</section>)}<Notice>Attack candidate คือชนิดที่โมเดลเสนอในกลุ่มโจมตี ยังต้องตรวจบริบทประกอบ โดยเฉพาะเมื่อคะแนนใกล้ cutoff หรือ margin ต่ำ</Notice>{selected.task&&<LinkButton to={'review-queue/'+selected.task.id}>ทบทวนคำเตือนหลัก</LinkButton>}</div></Dialog>}
  </>;
 }
 
